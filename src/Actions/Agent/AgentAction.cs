@@ -52,7 +52,7 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// Gets or sets the messages.
         /// </summary>
         [JsonProperty(Required = Required.Default)]
-        public object Messages { get; set; }
+        public AgentPromptMessageDefinition[] Messages { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AgentAction"/> class.
@@ -67,7 +67,7 @@ namespace Microsoft.Azure.Workflows.Sdk
             string deploymentId,
             AgentModelSettings agentModelSettings,
             string connectionName,
-            object messages)
+            AgentPromptMessageDefinition[] messages)
         {
             this.AgentModelType = agentModelType;
             this.DeploymentId = deploymentId;

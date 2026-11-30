@@ -35,7 +35,7 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// Gets or sets the headers for the request.
         /// </summary>
         [JsonProperty(Required = Required.Default)]
-        public object Headers { get; set; }
+        public Dictionary<string, string> Headers { get; set; }
 
         /// <summary>
         /// Gets or sets the body of the request.
@@ -52,7 +52,7 @@ namespace Microsoft.Azure.Workflows.Sdk
         internal NestedWorkflowAction(
             string workflowReferenceName,
             object requestBody = null,
-            object headers = null)
+            Dictionary<string, string> headers = null)
         {
             this.WorkflowReferenceName = workflowReferenceName;
             this.RequestBody = requestBody;
@@ -101,7 +101,7 @@ namespace Microsoft.Azure.Workflows.Sdk
         internal NestedWorkflowAction(
             string workflowReferenceName,
             object requestBody = null,
-            object headers = null)
+            Dictionary<string, string> headers = null)
             : base(workflowReferenceName, requestBody, headers)
         {
         }

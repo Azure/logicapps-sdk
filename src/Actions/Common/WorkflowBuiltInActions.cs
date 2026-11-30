@@ -84,13 +84,13 @@ namespace Microsoft.Azure.Workflows.Sdk
 
             return new DeferredBodyAction<JToken, NestedWorkflowActionConfiguration>(() =>
             {
-                JObject serializedHeaders = null;
+                Dictionary<string, string> serializedHeaders = null;
                 if (headerDescriptors != null)
                 {
-                    serializedHeaders = new JObject();
+                    serializedHeaders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                     foreach (var header in headerDescriptors)
                     {
-                        serializedHeaders[header.Key] = ExpressionConverter.ConvertO(header.Value);
+                        serializedHeaders[header.Key] = ExpressionConverter.Convert(header.Value);
                     }
                 }
 
@@ -231,13 +231,14 @@ namespace Microsoft.Azure.Workflows.Sdk
 
             return new DeferredAgentAction<AgentActionConfiguration>(() =>
             {
-                var serializedMessages = new JArray(
-                    messageDescriptors.Select(message =>
-                        new JObject
+                var serializedMessages = messageDescriptors
+                    .Select(message =>
+                        new AgentPromptMessageDefinition
                         {
-                            ["role"] = message.Key.ToString(),
-                            ["content"] = ExpressionConverter.ConvertO(message.Value),
-                        }));
+                            Role = message.Key,
+                            Content = ExpressionConverter.Convert(message.Value),
+                        })
+                    .ToArray();
 
                 return new AgentAction(
                     agentModelType,

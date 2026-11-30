@@ -4,6 +4,7 @@
 
 namespace Microsoft.Azure.Workflows.Sdk
 {
+    using System.Collections.Generic;
     using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
 
@@ -28,6 +29,6 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// Gets or sets the headers for the request.
         /// </summary>
         [JsonProperty(Required = Required.Default)]
-        internal object Headers { get; set; }
+        internal Dictionary<string, string> Headers { get; set; }
     }
 }
