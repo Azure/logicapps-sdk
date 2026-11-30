@@ -172,9 +172,13 @@ public class WeatherAgentWorkflow : IWorkflowProvider
                 DeploymentModelProperties = new AgentDeploymentModelProperties { Name = "gpt-4o", Format = "OpenAI", Version = "2024-11-20" }
             },
             connectionName: "agent",
-            messages: () => new AgentPromptMessage[]
+            messages: new AgentPromptMessage[]
             {
-                new AgentPromptMessage { Role = MessageRole.System, Content = "You are an agent to respond with the weather and send an email." }
+                new AgentPromptMessage
+                {
+                    Role = MessageRole.System,
+                    Content = () => "You are an agent to respond with the weather and send an email."
+                }
             }
         ).WithName("WeatherAgent");
 

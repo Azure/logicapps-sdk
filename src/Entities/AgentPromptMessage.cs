@@ -4,7 +4,8 @@
 
 namespace Microsoft.Azure.Workflows.Sdk
 {
-    using Newtonsoft.Json;
+    using System;
+    using System.Linq.Expressions;
 
     /// <summary>
     /// The workflow agent prompt message.
@@ -14,13 +15,11 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// <summary>
         /// Gets or sets the message role name.
         /// </summary>
-        [JsonProperty(Required = Required.Always)]
         public MessageRole Role { get; set; }
 
         /// <summary>
-        /// Gets or sets the message content.
+        /// Gets or sets an expression for the message content.
         /// </summary>
-        [JsonProperty(Required = Required.Default)]
-        public string Content { get; set; }
+        public Expression<Func<string>> Content { get; set; }
     }
 }

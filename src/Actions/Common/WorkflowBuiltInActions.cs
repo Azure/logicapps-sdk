@@ -5,6 +5,7 @@ namespace Microsoft.Azure.Workflows.Sdk
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Linq.Expressions;
     using System.Net;
     using Microsoft.Azure.Workflows.Sdk.Expressions;
@@ -43,7 +44,10 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// <param name = "workflowReferenceName">The reference name of the workflow to call.</param>
         /// <param name = "requestBody">The request body to send to the workflow (optional).</param>
         /// <param name = "headers">The request headers to include in the workflow call (optional).</param>
-        public IBodyWorkflowAction<JToken, NestedWorkflowActionConfiguration> NestedWorkflow(string workflowReferenceName, Expression<Func<object>> requestBody = null, Expression<Func<Dictionary<string, string>>> headers = null)
+        public IBodyWorkflowAction<JToken, NestedWorkflowActionConfiguration> NestedWorkflow(
+            string workflowReferenceName,
+            Expression<Func<object>> requestBody = null,
+            IReadOnlyDictionary<string, Expression<Func<string>>> headers = null)
         {
             if (string.IsNullOrWhiteSpace(workflowReferenceName))
             {
@@ -52,14 +56,48 @@ namespace Microsoft.Azure.Workflows.Sdk
 
             var requestBodyDescriptor = WorkflowExpression.Compile(
                 requestBody, nameof(requestBody), required: false);
-            var headersDescriptor = WorkflowExpression.Compile(
-                headers, nameof(headers), required: false);
+            var headerDescriptors = headers?
+                .Select(header =>
+                {
+                    if (string.IsNullOrWhiteSpace(header.Key))
+                    {
+                        throw new ArgumentException("Header names must be provided.", nameof(headers));
+                    }
+
+                    return new KeyValuePair<string, WorkflowExpression<string>>(
+                        header.Key,
+                        WorkflowExpression.Compile(
+                            header.Value,
+                            $"{nameof(headers)}[{header.Key}]",
+                            required: true));
+                })
+                .ToArray();
+
+            if (headerDescriptors != null &&
+                headerDescriptors
+                    .Select(header => header.Key)
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Count() != headerDescriptors.Length)
+            {
+                throw new ArgumentException("Header names must be unique.", nameof(headers));
+            }
+
             return new DeferredBodyAction<JToken, NestedWorkflowActionConfiguration>(() =>
             {
+                JObject serializedHeaders = null;
+                if (headerDescriptors != null)
+                {
+                    serializedHeaders = new JObject();
+                    foreach (var header in headerDescriptors)
+                    {
+                        serializedHeaders[header.Key] = ExpressionConverter.ConvertO(header.Value);
+                    }
+                }
+
                 return new NestedWorkflowAction<JToken>(
                     workflowReferenceName,
                     requestBodyDescriptor != null ? ExpressionConverter.ConvertO(requestBodyDescriptor) : null,
-                    headersDescriptor != null ? ExpressionConverter.ConvertO(headersDescriptor) : null);
+                    serializedHeaders);
             });
         }
 
@@ -157,16 +195,57 @@ namespace Microsoft.Azure.Workflows.Sdk
             });
         }
 
-        public IAgentWorkflowAction<AgentActionConfiguration> Agent(AgentModelType agentModelType, string deploymentId, AgentModelSettings agentModelSettings, string connectionName, Expression<Func<AgentPromptMessage[]>> messages)
+        public IAgentWorkflowAction<AgentActionConfiguration> Agent(
+            AgentModelType agentModelType,
+            string deploymentId,
+            AgentModelSettings agentModelSettings,
+            string connectionName,
+            AgentPromptMessage[] messages)
         {
-            var messagesDescriptor = WorkflowExpression.Compile(messages, nameof(messages), required: true);
+            if (messages == null)
+            {
+                throw new ArgumentNullException(nameof(messages));
+            }
+
+            if (messages.Length == 0)
+            {
+                throw new ArgumentException("At least one agent message must be provided.", nameof(messages));
+            }
+
+            var messageDescriptors = messages
+                .Select((message, index) =>
+                {
+                    if (message == null)
+                    {
+                        throw new ArgumentException("Agent messages cannot contain null values.", nameof(messages));
+                    }
+
+                    return new KeyValuePair<MessageRole, WorkflowExpression<string>>(
+                        message.Role,
+                        WorkflowExpression.Compile(
+                            message.Content,
+                            $"{nameof(messages)}[{index}].{nameof(AgentPromptMessage.Content)}",
+                            required: true));
+                })
+                .ToArray();
+
             return new DeferredAgentAction<AgentActionConfiguration>(() =>
-                new AgentAction(
+            {
+                var serializedMessages = new JArray(
+                    messageDescriptors.Select(message =>
+                        new JObject
+                        {
+                            ["role"] = message.Key.ToString(),
+                            ["content"] = ExpressionConverter.ConvertO(message.Value),
+                        }));
+
+                return new AgentAction(
                     agentModelType,
                     deploymentId,
                     agentModelSettings,
                     connectionName,
-                    ExpressionConverter.ConvertO(messagesDescriptor)));
+                    serializedMessages);
+            });
         }
     }
 

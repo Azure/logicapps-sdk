@@ -535,7 +535,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Tests
                 deploymentId: "deployment",
                 agentModelSettings: new AgentModelSettings(),
                 connectionName: "connection",
-                messages: () => Array.Empty<AgentPromptMessage>());
+                messages: new[]
+                {
+                    new AgentPromptMessage
+                    {
+                        Role = MessageRole.System,
+                        Content = () => "system",
+                    },
+                });
             IAgentWorkflowAction<AgentActionConfiguration> configuredAgentAction =
                 agentAction.WithRetryPolicy(RetryPolicy.None());
 
