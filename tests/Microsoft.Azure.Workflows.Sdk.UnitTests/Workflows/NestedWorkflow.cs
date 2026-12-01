@@ -41,12 +41,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Tests
                     }
                 },
                 connectionName: "agent",
-                messages: () => new AgentPromptMessage[]
+                messages: new AgentPromptMessage[]
                 {
                     new AgentPromptMessage
                     {
                         Role = MessageRole.System,
-                        Content = "You are an agent to respond the weather to the user and send an email"
+                        Content = () => "You are an agent to respond the weather to the user and send an email"
                     }
                 }
             );
@@ -54,7 +54,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Tests
             agent.AddTool(toolContext =>
                 {
                     var nestedWorkflow = WorkflowActions.BuiltIn.NestedWorkflow(
-                        workflowReferenceName: () => "HttpRequestResponse",
+                        workflowReferenceName: "HttpRequestResponse",
                         requestBody: () => toolContext.Parameters.Location);
                     return nestedWorkflow;
                 },
