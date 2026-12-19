@@ -1,7 +1,7 @@
 // -----------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 // -----------------------------------------------------------
-namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus
+namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.LimitConcurrentRuns
 {
     using Microsoft.Azure.Workflows.Sdk;
 

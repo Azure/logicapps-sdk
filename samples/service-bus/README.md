@@ -2,23 +2,25 @@
 
 These samples are codeful versions of the workflows in [Service Bus message processing with Logic Apps Standard](https://learn.microsoft.com/azure/logic-apps/scalability-patterns/messaging-patterns/overview). The JSON versions are in [Azure/logicapps](https://github.com/Azure/logicapps/tree/master/scalability-patterns/messaging-patterns).
 
-| Sample | Workflows | Pattern |
+Each folder is a standalone Logic Apps Standard project. Open its `.code-workspace` file in Visual Studio Code, or build and run it from the command line. See the project README for setup.
+
+| Project | Workflows | Pattern |
 |---|---|---|
-| [ProcessOrderWorkflow.cs](ProcessOrderWorkflow.cs) | `process-order` | Shared child workflow that transforms an order and writes it to Cosmos DB. The other samples call it. |
-| [ParallelProcessingWorkflows.cs](ParallelProcessingWorkflows.cs) | `orders-auto-complete`, `orders-peek-lock` | Process a batch of messages in parallel with auto-complete or peek-lock settlement. |
-| [LimitConcurrentRunsWorkflow.cs](LimitConcurrentRunsWorkflow.cs) | `orders-limited` | Limit concurrent runs to protect a downstream system. |
-| [StrictOrderSessionWorkflow.cs](StrictOrderSessionWorkflow.cs) | `orders-strict-order-session` | Process each session's messages in order and stop at the first failure. |
-| [ClaimCheckWorkflow.cs](ClaimCheckWorkflow.cs) | `orders-claim-check` | Read a large payload from Blob Storage by using the reference in the message. |
-| [LongRunningPeekLockWorkflows.cs](LongRunningPeekLockWorkflows.cs) | `long-running-settle-early`, `long-running-peeklock-stateful` | Handle work that outlasts the message lock: settle early, or renew the lock until the work finishes. |
+| [ParallelProcessing](ParallelProcessing) | `orders-auto-complete`, `orders-peek-lock` | Process a batch of messages in parallel with auto-complete or peek-lock settlement. |
+| [LimitConcurrentRuns](LimitConcurrentRuns) | `orders-limited` | Limit concurrent runs to protect a downstream system. |
+| [StrictOrderSession](StrictOrderSession) | `orders-strict-order-session` | Process each session's messages in order and stop at the first failure. |
+| [ClaimCheck](ClaimCheck) | `orders-claim-check` | Read a large payload from Blob Storage by using the reference in the message. |
+| [LongRunningPeekLock](LongRunningPeekLock) | `long-running-settle-early`, `long-running-peeklock-stateful` | Handle work that outlasts the message lock: settle early, or renew the lock until the work finishes. |
+
+Every project also includes `process-order`, a child workflow that transforms an order and writes it to Cosmos DB.
 
 ## Connections
 
 | Name | Service |
 |---|---|
 | `serviceBus` | Azure Service Bus |
-| `blob` | Azure Blob Storage (claim check only) |
-| `cosmos` | Azure Cosmos DB (`process-order` only) |
-
+| `cosmos` | Azure Cosmos DB (`process-order`) |
+| `blob` | Azure Blob Storage (ClaimCheck only) |
 ## Differences from the JSON samples
 
 | JSON sample | Codeful sample |
