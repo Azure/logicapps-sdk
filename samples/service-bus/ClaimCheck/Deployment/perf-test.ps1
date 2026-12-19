@@ -87,7 +87,7 @@ do {
 $ends = $children + $parents | Where-Object { $_.properties.endTime } | ForEach-Object { ([DateTime]$_.properties.endTime).ToUniversalTime() }
 $lastEnd = ($ends | Measure-Object -Maximum).Maximum
 $seconds = ($lastEnd - $start).TotalSeconds
-$durations = $done | ForEach-Object { (([DateTime]$_.properties.endTime) - ([DateTime]$_.properties.startTime)).TotalMilliseconds } | Sort-Object
+$durations = $done | Where-Object { $_.properties.endTime } | ForEach-Object { (([DateTime]$_.properties.endTime) - ([DateTime]$_.properties.startTime)).TotalMilliseconds } | Sort-Object
 $queueCounts = az servicebus queue show -g $ResourceGroup --namespace-name $namespace -n $Queue --query countDetails | ConvertFrom-Json
 
 [pscustomobject]@{
