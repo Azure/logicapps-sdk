@@ -63,25 +63,25 @@ The default resource group is `rg-lasdk-sb-longrunningpeeklock` in East US 2. Us
 `perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
 
 ```powershell
-.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-longrunningpeeklock -Workflow long-running-settle-early -Queue orders-early -MessageCount 100
-.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-longrunningpeeklock -Workflow long-running-peeklock-stateful -Queue orders-lock-stateful -MessageCount 20
+.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-longrunningpeeklock -Workflow long-running-settle-early -Queue orders-early -RatePerSecond 2 -DurationMinutes 5
+.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-longrunningpeeklock -Workflow long-running-peeklock-stateful -Queue orders-lock-stateful -RatePerSecond 1 -DurationMinutes 3
 ```
 
 ## Results
 
-Measured on one WS1 instance in East US 2.
+Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
-| Workflow | Messages | Succeeded/failed | Parent runs | End to end (s) | Messages/s | Child P50/P95 (ms) |
-|---|---|---|---|---|---|---|
-| `long-running-settle-early` | 100 | 100/0 | 5 | 201.2 | 0.5 | 7883/9695 |
-| `long-running-peeklock-stateful` | 20 | 20/0 | 20 | 189 | 0.1 | 1086/1252 |
+| Workflow | Load | Child runs succeeded/failed | Parent runs (failed) | End to end (s) | Messages/s (peak) | Child P50/P95 (ms) | Max instances | Left on queue |
+|---|---|---|---|---|---|---|---|---|
+| `long-running-settle-early` | 2/s for 5 min, 600 | 600/0 | 299 (0) | 746 | 0.8 (3.4) | 32,484/219,373 | 1 | 0 |
+| `long-running-peeklock-stateful` (1-minute lock) | 1/s for 3 min, 180 | 84/0, 264 stuck in Accepted | 1,820 (1,679 still running) | 654 | 0.1 (0.3) | 95,267/361,706 | 1 | 180 dead-lettered |
 
-Both end-to-end times include the workflow's 180-second delay.
-
-Every run left no active or dead-lettered messages on the queue.
+The JSON samples processed 602 of 602 messages in 183 seconds on 2 instances (settle early), and 0.52 messages/s with 1,086 lock renewals on 4 instances (renew lock). These samples didn't scale past 1 instance.
 
 ## Known issues
 
+- The SDK has no Delay action, so the workflows wait with a blocking `Thread.Join`. Under load this starves the host's threads: a 30-second wait took about 106 seconds, and the app didn't scale out.
+- In `long-running-peeklock-stateful`, the lock expires during the slow wait, so the renew fails and every message is dead-lettered. Renew the lock before each wait, and use a non-blocking delay when the SDK adds one.
 - The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
 - Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
-- The runs list API can return `GatewayTimeout` under load. `perf-test.ps1` retries.
+- The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.

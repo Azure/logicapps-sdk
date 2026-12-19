@@ -62,21 +62,21 @@ The default resource group is `rg-lasdk-sb-limitconcurrentruns` in East US 2. Us
 `perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
 
 ```powershell
-.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-limitconcurrentruns -Workflow orders-limited -MessageCount 1000
+.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-limitconcurrentruns -Workflow orders-limited -RatePerSecond 100 -DurationMinutes 4
 ```
 
 ## Results
 
-Measured on one WS1 instance in East US 2.
+Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
-| Workflow | Messages | Succeeded/failed | Parent runs | End to end (s) | Messages/s | Child P50/P95 (ms) |
-|---|---|---|---|---|---|---|
-| `orders-limited` | 1000 | 1000/0 | 20 | 58.1 | 17.2 | 2276/4914 |
+| Workflow | Load | Child runs succeeded/failed | Parent runs (failed) | End to end (s) | Messages/s (peak) | Child P50/P95 (ms) | Max instances | Left on queue |
+|---|---|---|---|---|---|---|---|---|
+| `orders-limited` | 100/s for 4 min, 24,000 | 24,000/0 | 480 (0) | 1,021 | 23.5 (26.5) | 1,762/4,318 | 3 | 0 |
 
-Every run left no active or dead-lettered messages on the queue.
+The concurrency limit held: the backlog peaked at 15,000 messages and drained at about 24 messages/s.
 
 ## Known issues
 
 - The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
 - Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
-- The runs list API can return `GatewayTimeout` under load. `perf-test.ps1` retries.
+- The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.

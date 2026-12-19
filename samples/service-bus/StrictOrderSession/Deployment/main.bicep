@@ -98,7 +98,10 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
   location: location
   sku: { name: 'WS1', tier: 'WorkflowStandard' }
   kind: 'elastic'
-  properties: { maximumElasticWorkerCount: 20 }
+  properties: {
+    elasticScaleEnabled: true
+    maximumElasticWorkerCount: 20
+  }
 }
 
 // Session settlement actions in stateful workflows need VNet integration and at least 2 private ports.
@@ -134,6 +137,8 @@ resource logicApp 'Microsoft.Web/sites@2023-12-01' = {
     httpsOnly: true
     virtualNetworkSubnetId: vnet.properties.subnets[0].id
     siteConfig: {
+      minimumElasticInstanceCount: 1
+      functionsRuntimeScaleMonitoringEnabled: true
       vnetPrivatePortsCount: 2
       netFrameworkVersion: 'v8.0'
       use32BitWorkerProcess: false
@@ -155,6 +160,7 @@ resource logicApp 'Microsoft.Web/sites@2023-12-01' = {
         { name: 'serviceBus_fullyQualifiedNamespace', value: '${serviceBus.name}.servicebus.windows.net' }
         { name: 'cosmos_endpoint', value: cosmos.properties.documentEndpoint }
         { name: 'blob_endpoint', value: storage.properties.primaryEndpoints.blob }
+        { name: 'Microsoft.Azure.Workflows.ServiceProviders.ServiceBus.MessageReceiverPoolSizePerProcessorCount', value: '1024' }
       ]
     }
   }

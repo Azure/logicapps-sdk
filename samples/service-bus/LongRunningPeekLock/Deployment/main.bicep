@@ -8,7 +8,7 @@ param location string = resourceGroup().location
 var suffix = uniqueString(resourceGroup().id, prefix)
 var storageName = take('${prefix}${suffix}', 24)
 var queues = [
-    { name: 'orders-early', sessions: false, lock: 'PT1M' }
+    { name: 'orders-early', sessions: false, lock: 'PT5M' }
     { name: 'orders-lock-stateful', sessions: false, lock: 'PT1M' }
 ]
 
@@ -99,7 +99,10 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
   location: location
   sku: { name: 'WS1', tier: 'WorkflowStandard' }
   kind: 'elastic'
-  properties: { maximumElasticWorkerCount: 20 }
+  properties: {
+    elasticScaleEnabled: true
+    maximumElasticWorkerCount: 20
+  }
 }
 
 var storageConnection = 'DefaultEndpointsProtocol=https;AccountName=${storage.name};AccountKey=${storage.listKeys().keys[0].value};EndpointSuffix=${environment().suffixes.storage}'
@@ -116,6 +119,7 @@ resource logicApp 'Microsoft.Web/sites@2023-12-01' = {
     serverFarmId: plan.id
     httpsOnly: true
     siteConfig: {
+      minimumElasticInstanceCount: 1
       netFrameworkVersion: 'v8.0'
       use32BitWorkerProcess: false
       ftpsState: 'Disabled'

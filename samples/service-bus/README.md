@@ -42,22 +42,26 @@ Every project also includes `process-order`, a child workflow that transforms an
 
 ## Performance results
 
-Measured on one WS1 instance in East US 2. Every run left no active or dead-lettered messages.
+Measured in East US 2 on WS1 with elastic scale out to 20 instances (3 for `orders-limited`). `perf-test.ps1` sent orders at a fixed rate. See each project's README for details.
 
-| Workflow | Messages | End to end (s) | Messages/s | Child P50/P95 (ms) |
-|---|---|---|---|---|
-| `orders-auto-complete` | 1000 | 100.6 | 9.9 | 32294/58884 |
-| `orders-peek-lock` (warm) | 1000 | 47.5 | 21 | 6852/11121 |
-| `orders-limited` | 1000 | 58.1 | 17.2 | 2276/4914 |
-| `orders-claim-check` | 1000 | 63.5 | 15.7 | 8593/37425 |
-| `orders-strict-order-session` | 200 in 20 sessions | 107.9 | 2.2 | 916/3732 |
-| `long-running-settle-early` | 100 | 201.2 | 0.5 | 7883/9695 |
-| `long-running-peeklock-stateful` | 20 | 189 | 0.1 | 1086/1252 |
+| Workflow | Load | Result | Messages/s | Max instances | JSON sample |
+|---|---|---|---|---|---|
+| `orders-auto-complete` | 200/s for 10 min | 120,092 succeeded, 22 failed, 117 duplicates | 75.5 | 20 | About 150.8 messages/s, 89 instances |
+| `orders-peek-lock` | 200/s for 10 min | Didn't drain; locks expired and messages were redelivered | About 60-75 completes | 20 | About 150.8 messages/s, 89 instances |
+| `orders-limited` | 100/s for 4 min | 24,000 succeeded | 23.5 | 3 | |
+| `orders-claim-check` | 2/s for 10 min | 1,200 succeeded | 2 | 2 | |
+| `orders-strict-order-session` | 100/s for 5 min, 100 sessions | 30,000 processed, 615 duplicates, 589 of 651 runs failed | 24.4 | 10 | About 5 messages/s, 2-3 instances |
+| `long-running-settle-early` | 2/s for 5 min | 600 succeeded, P95 219 s | 0.8 | 1 | 602 of 602 in 183 s, 2 instances |
+| `long-running-peeklock-stateful` | 1/s for 3 min | All 180 dead-lettered | 0.1 | 1 | 0.52 messages/s, 4 instances |
 
-Both long-running times include a 180-second delay.
+These runs differ from the JSON sample tests: a different region, a lower instance limit, a REST sender instead of Locust, no Application Insights, and all samples tested at the same time from one machine.
 
 ## Known issues
 
+- `orders-peek-lock` loses message locks under load, because each batch of 100 messages waits for 100 child runs.
+- `orders-strict-order-session` holds a session for longer than its lock, so closing the session fails. The SDK has no action to renew a session lock.
+- The SDK has no Delay action. The long-running samples use a blocking wait that starves the host's threads under load.
+- C# expressions can fail with `InvalidTemplate` or `ExecutionTimeout` under load.
 - The SDK custom code action fails in Azure with a `NullReferenceException`. `process-order` uses a Compose action instead.
 - Session actions in stateful workflows need regional virtual network integration with `vnetPrivatePortsCount` set to 2 or more.
 - If you change a workflow from stateful to stateless or back, the host can fail to register it. Delete the workflow's `FLOWIDENTIFIER`, `FLOWLOOKUP`, and `FLOWVERSION` rows from the storage account's flow tables, then restart the app.

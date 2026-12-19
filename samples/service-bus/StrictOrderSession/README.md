@@ -63,23 +63,22 @@ The default resource group is `rg-lasdk-sb-strictordersession` in East US 2. Use
 `perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
 
 ```powershell
-.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-strictordersession -Workflow orders-strict-order-session -MessageCount 200 -SessionCount 20
+.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-strictordersession -Workflow orders-strict-order-session -RatePerSecond 100 -DurationMinutes 5 -SessionCount 100
 ```
 
 ## Results
 
-Measured on one WS1 instance in East US 2.
+Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
-| Workflow | Messages | Succeeded/failed | Parent runs | End to end (s) | Messages/s | Child P50/P95 (ms) |
-|---|---|---|---|---|---|---|
-| `orders-strict-order-session` | 200 in 20 sessions | 240/0 child runs | 20 | 107.9 | 2.2 | 916/3732 |
+| Workflow | Load | Child runs succeeded/failed | Parent runs (failed) | End to end (s) | Messages/s (peak) | Child P50/P95 (ms) | Max instances | Left on queue |
+|---|---|---|---|---|---|---|---|---|
+| `orders-strict-order-session` (1-minute session lock) | 100/s for 5 min, 30,000 in 100 sessions | 30,615/0 | 651 (589) | 1,253 | 24.4 (39.8) | 580/1,690 | 10 | 0 |
 
-The child run count is higher than the message count because earlier test attempts left redelivered messages on the queue. All 20 parent runs succeeded.
-
-Every run left no active or dead-lettered messages on the queue.
+The JSON sample processed about 5 messages/s on 2-3 instances. This sample is faster but less reliable: 589 parent runs failed and 615 messages were processed twice.
 
 ## Known issues
 
+- A run can take a session's 50 messages and process them one at a time for about 66 seconds. The 1-minute session lock expires first, so `Close_the_session` fails with session not found and Service Bus redelivers the remaining messages. Lower `maxMessages`, or use a longer session lock. The SDK has no action to renew a session lock.
 - The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
 - Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
-- The runs list API can return `GatewayTimeout` under load. `perf-test.ps1` retries.
+- The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.

@@ -63,21 +63,21 @@ The default resource group is `rg-lasdk-sb-claimcheck` in East US 2. Use `-Resou
 `perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
 
 ```powershell
-.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-claimcheck -Workflow orders-claim-check -MessageCount 1000 -ClaimCheck
+.\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-claimcheck -Workflow orders-claim-check -RatePerSecond 2 -DurationMinutes 10 -ClaimCheck
 ```
 
 ## Results
 
-Measured on one WS1 instance in East US 2.
+Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
-| Workflow | Messages | Succeeded/failed | Parent runs | End to end (s) | Messages/s | Child P50/P95 (ms) |
-|---|---|---|---|---|---|---|
-| `orders-claim-check` | 1000 | 1000/0 | 100 | 63.5 | 15.7 | 8593/37425 |
+| Workflow | Load | Child runs succeeded/failed | Parent runs (failed) | End to end (s) | Messages/s (peak) | Child P50/P95 (ms) | Max instances | Left on queue |
+|---|---|---|---|---|---|---|---|---|
+| `orders-claim-check` | 2/s for 10 min, 1,200 | 1,200/0 | 600 (0) | 601 | 2 (2) | 278/566 | 2 | 0 |
 
-Every run left no active or dead-lettered messages on the queue.
+The app kept up with the send rate, so the backlog never exceeded 2 messages.
 
 ## Known issues
 
 - The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
 - Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
-- The runs list API can return `GatewayTimeout` under load. `perf-test.ps1` retries.
+- The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.
