@@ -1,6 +1,7 @@
 {
   "folders": [
-    { "path": "." }
+    { "name": "LogicApp", "path": "./LogicApp" },
+    { "name": "Deployment", "path": "./Deployment" }
   ],
   "settings": {
     "azureLogicAppsStandard.deploySubpath": ".",
