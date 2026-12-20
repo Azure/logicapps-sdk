@@ -39,6 +39,22 @@ namespace Microsoft.Azure.Workflows.Sdk
         public WorkflowVariableActions Variables { get; } = new WorkflowVariableActions();
 
         /// <summary>
+        /// Creates a durable delay without blocking a worker thread.
+        /// </summary>
+        /// <param name="duration">The positive duration in whole seconds.</param>
+        public IWorkflowAction<DelayActionConfiguration> Delay(TimeSpan duration)
+        {
+            if (duration <= TimeSpan.Zero ||
+                duration.Ticks % TimeSpan.TicksPerSecond != 0 ||
+                duration.TotalSeconds > int.MaxValue)
+            {
+                throw new ArgumentOutOfRangeException(nameof(duration), "Delay must be a positive whole number of seconds no greater than Int32.MaxValue.");
+            }
+
+            return new DelayAction((int)duration.TotalSeconds);
+        }
+
+        /// <summary>
         /// Creates a nested workflow action that calls another workflow.
         /// </summary>
         /// <param name = "workflowReferenceName">The reference name of the workflow to call.</param>

@@ -30,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Tests
                     services.AddWorkflowProvider<WeatherWorkflow>();
                     services.AddWorkflowProvider<ServiceNowWorkflow>();
                     services.AddWorkflowProvider<NullableNodeWorkflow>();
+                    services.AddWorkflowProvider<DelayWorkflow>();
                 })
                 .Build();
 

@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_INPROC_NET8_ENABLED": "1",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+    "APP_KIND": "workflowapp",
+    "AzureWebJobsFeatureFlags": "EnableMultiLanguageWorker",
+    "WORKFLOW_CODEFUL_ENABLED": "true",
+    "serviceBus_fullyQualifiedNamespace": "",
+    "cosmos_endpoint": "",
+    "UAMI_RESOURCE_ID": ""
+  }
+}
