@@ -56,6 +56,13 @@ jobs:
         projects: tests/Microsoft.Azure.Workflows.Sdk.Tests/Microsoft.Azure.Workflows.Sdk.Tests.csproj
         arguments: -c $(configuration) -v m --no-build --no-restore
 
+    - task: PowerShell@2
+      displayName: Test Service Bus performance runners
+      inputs:
+        targetType: filePath
+        filePath: tests/ServiceBusPerfRunner.Tests.ps1
+        pwsh: true
+
     - ${{ if eq(parameters.official, true) }}:
       - template: ci/sign-files.yml@eng
         parameters:

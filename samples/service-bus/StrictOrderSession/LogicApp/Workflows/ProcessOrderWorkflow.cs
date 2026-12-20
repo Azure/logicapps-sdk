@@ -13,11 +13,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.StrictOrderSession
     /// </summary>
     public class ProcessOrderWorkflow : IWorkflowProvider
     {
-        public const string Name = "process-order";
+        public const string Name = "process-order-stateless";
 
         public FlowDefinition[] GetWorkflows()
         {
             var trigger = WorkflowTriggers.BuiltIn.CreateHttpTrigger().WithName("manual");
+            trigger.WithClientTrackingId(() => trigger.TriggerOutput.Body["messageId"].ToString());
 
             // NOTE: Parents send the order as a JSON string (Service Bus content) or as an object (claim check).
             var order = WorkflowActions.BuiltIn.Compose<JToken>(() =>
@@ -66,7 +67,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.StrictOrderSession
                     parent.Then(failure, runAfter: new[] { FlowStatus.Failed, FlowStatus.TimedOut, FlowStatus.Skipped }),
                 });
 
-            return new[] { WorkflowFactory.CreateStatefulWorkflow(ProcessOrderWorkflow.Name, trigger) };
+            return new[] { WorkflowFactory.CreateStatelessWorkflow(ProcessOrderWorkflow.Name, trigger) };
         }
     }
 }

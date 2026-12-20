@@ -4,9 +4,9 @@
 Sends order messages to a deployed sample at a fixed rate and measures how the app processes them.
 .DESCRIPTION
 Run deploy.ps1 first. Your account needs Azure Service Bus Data Sender on the namespace, Reader on the resource
-group, and for -ClaimCheck, Storage Blob Data Contributor on the storage account. Every message starts one
-process-order run. The script sends at -RatePerSecond for -DurationMinutes, waits up to -DrainMinutes for the queue
-and runs to finish, samples queue depth and instance count every 15 seconds, then counts the runs.
+group, Cosmos DB Built-in Data Reader on msgpat/items, and for -ClaimCheck, Storage Blob Data Contributor.
+The script sends at -RatePerSecond for -DurationMinutes, waits up to -DrainMinutes for the queue and parent runs
+to finish, samples queue depth and instance count, and validates test-specific stored orders.
 #>
 param(
     [string]$ResourceGroup = 'rg-lasdk-sb-longrunningpeeklock',
@@ -17,7 +17,8 @@ param(
     [double]$DrainMinutes = 8,
     [int]$SessionCount = 0,
     [switch]$ClaimCheck = $false,
-    [int[]]$PayloadSizesKB = @(1024, 2560, 5120)
+    [int[]]$PayloadSizesKB = @(1024, 2560, 5120),
+    [string]$ResultPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,12 +46,47 @@ function Invoke-WithRetry([scriptblock]$Action) {
 }
 
 function Test-RunsActive([hashtable]$Headers) {
-    foreach ($name in 'process-order', $Workflow) {
-        $uri = "$workflowsUri/$name/runs?api-version=2018-11-01&`$top=1&`$filter=status eq 'Running'"
-        if ((Invoke-WithRetry { Invoke-RestMethod -Uri $uri -Headers $Headers }).value.Count) { return $true }
+    $from = $start.ToString('yyyy-MM-ddTHH:mm:ssZ')
+    $uri = "$workflowsUri/$Workflow/runs?api-version=2018-11-01&`$top=250&`$filter=startTime ge $from"
+    while ($uri) {
+        $page = Invoke-WithRetry { Invoke-RestMethod -Uri $uri -Headers $Headers }
+        if (@($page.value | Where-Object { $_.properties.status -in 'Accepted', 'Waiting', 'Running' }).Count) { return $true }
+        $uri = $page.nextLink
     }
 
     $false
+}
+
+function Get-StoredOrders {
+    $account = az cosmosdb list -g $ResourceGroup --query "[0].name" -o tsv
+    $endpoint = az cosmosdb show -g $ResourceGroup -n $account --query documentEndpoint -o tsv
+    $token = az account get-access-token --resource https://cosmos.azure.com/ --query accessToken -o tsv
+    $headers = @{
+        authorization = [Uri]::EscapeDataString("type=aad&ver=1.0&sig=$token")
+        'x-ms-date' = [DateTime]::UtcNow.ToString('r')
+        'x-ms-version' = '2018-12-31'
+        'x-ms-documentdb-isquery' = 'true'
+        'x-ms-documentdb-query-enablecrosspartition' = 'true'
+        'x-ms-max-item-count' = '1000'
+    }
+    $query = @{ query = 'SELECT c.id, c.total, c.processedAtUtc FROM c WHERE STARTSWITH(c.id, @prefix)'; parameters = @(@{ name = '@prefix'; value = "$testId-" }) } | ConvertTo-Json -Depth 5
+    do {
+        $response = Invoke-WithRetry {
+            $body = Invoke-RestMethod -Method Post -Uri "${endpoint}dbs/msgpat/colls/items/docs" -Headers $headers -ContentType 'application/query+json' -Body $query -ResponseHeadersVariable responseHeaders
+            @{ Body = $body; Headers = $responseHeaders }
+        }
+        foreach ($order in $response.Body.Documents) {
+            if ($order.id -notmatch "^$testId-(\d+)$") { throw 'Stored order has an unexpected message ID.' }
+            $index = [int]$Matches[1]
+            $expectedTotal = $ClaimCheck ? 9.99 : (1 + $index % 5) * 9.99
+            if ($index -ge $messageCount -or [Math]::Abs([double]$order.total - $expectedTotal) -gt 0.000001) {
+                throw "Stored order '$($order.id)' has unexpected content."
+            }
+            $order
+        }
+        $continuation = $response.Headers['x-ms-continuation']
+        if ($continuation) { $headers['x-ms-continuation'] = [string]$continuation }
+    } while ($continuation)
 }
 
 function Get-Runs([string]$Name, [DateTime]$From, [DateTime]$To, [hashtable]$Headers) {
@@ -68,6 +104,15 @@ function Get-Runs([string]$Name, [DateTime]$From, [DateTime]$To, [hashtable]$Hea
             $uri = $page.nextLink
         }
     }
+}
+
+$initialCounts = az servicebus queue show -g $ResourceGroup --namespace-name $namespace -n $Queue --query countDetails -o json | ConvertFrom-Json
+if (@($initialCounts.activeMessageCount, $initialCounts.scheduledMessageCount, $initialCounts.transferMessageCount) | Where-Object { $_ -ne 0 }) {
+    throw 'The queue has an existing backlog. Drain it before starting an isolated test.'
+}
+foreach ($status in 'Running', 'Waiting') {
+    $existing = Invoke-WithRetry { Invoke-RestMethod -Uri "$workflowsUri/$Workflow/runs?api-version=2018-11-01&`$top=1&`$filter=status eq '$status'" -Headers (Get-ArmHeaders) }
+    if ($existing.value.Count) { throw 'The workflow has active runs. Wait for them before starting an isolated test.' }
 }
 
 if ($ClaimCheck) {
@@ -100,11 +145,14 @@ if ($ClaimCheck) {
 
 $samples = [System.Collections.Concurrent.ConcurrentBag[object]]::new()
 $stop = [System.Threading.ManualResetEventSlim]::new($false)
+try {
 $monitor = Start-ThreadJob -ArgumentList $ResourceGroup, $app, $namespace, $Queue, $samples, $stop -ScriptBlock {
     param($ResourceGroup, $App, $Namespace, $Queue, $Samples, $Stop)
     do {
         $instances = @(az webapp list-instances -g $ResourceGroup -n $App -o json 2>$null | ConvertFrom-Json).Count
+        if ($LASTEXITCODE) { throw 'Failed to sample app instances.' }
         $counts = az servicebus queue show -g $ResourceGroup --namespace-name $Namespace -n $Queue --query countDetails -o json 2>$null | ConvertFrom-Json
+        if ($LASTEXITCODE) { throw 'Failed to sample queue depth.' }
         $Samples.Add([pscustomobject]@{ Time = [DateTime]::UtcNow; Instances = $instances; Active = $counts.activeMessageCount })
     } while (-not $Stop.Wait(15000))
 }
@@ -112,6 +160,7 @@ $monitor = Start-ThreadJob -ArgumentList $ResourceGroup, $app, $namespace, $Queu
 $sendUri = "https://$namespace.servicebus.windows.net/$Queue/messages"
 $sbHeaders = @{ Authorization = "Bearer $(az account get-access-token --resource https://servicebus.azure.net --query accessToken -o tsv)" }
 $start = [DateTime]::UtcNow
+Write-Host "Test '$testId': '$Workflow', $messageCount messages."
 $sendErrors = 0
 for ($second = 0; $second -lt $DurationMinutes * 60; $second++) {
     $first = $second * $RatePerSecond
@@ -147,37 +196,52 @@ do {
 
 $stop.Set()
 $monitor | Wait-Job -Timeout 60 | Out-Null
+if ($monitor.State -eq 'Failed') { Receive-Job $monitor -ErrorAction Stop | Out-Null }
 $armHeaders = Get-ArmHeaders
 $end = [DateTime]::UtcNow.AddMinutes(1)
-$children = @(Get-Runs 'process-order' $start.AddMinutes(-1) $end $armHeaders | Where-Object { [DateTime]$_.Start -ge $start })
+$orders = @(Get-StoredOrders)
 $parents = @(Get-Runs $Workflow $start.AddMinutes(-1) $end $armHeaders | Where-Object { [DateTime]$_.Start -ge $start })
-$done = @($children | Where-Object { $_.Status -ne 'Running' -and $_.End })
-$durations = $done | ForEach-Object { (([DateTime]$_.End) - ([DateTime]$_.Start)).TotalMilliseconds } | Sort-Object
-$lastEnd = ($done + $parents | Where-Object End | ForEach-Object { ([DateTime]$_.End).ToUniversalTime() } | Measure-Object -Maximum).Maximum
+$lastEnd = ($parents | Where-Object End | ForEach-Object { ([DateTime]$_.End).ToUniversalTime() } | Measure-Object -Maximum).Maximum
 $seconds = $lastEnd ? ($lastEnd - $start).TotalSeconds : $null
-$perMinute = $done | Group-Object { ([DateTime]$_.End).ToUniversalTime().ToString('HH:mm') } | ForEach-Object { $_.Count / 60 } | Sort-Object -Descending
 $queueCounts = az servicebus queue show -g $ResourceGroup --namespace-name $namespace -n $Queue --query countDetails | ConvertFrom-Json
 $sampled = @($samples.ToArray() | Sort-Object Time)
 
-[pscustomobject]@{
+$result = [pscustomobject]@{
     Workflow = $Workflow
     RatePerSecond = $RatePerSecond
     MessagesSent = $messageCount - $sendErrors
     SendErrors = $sendErrors
     SendSeconds = [Math]::Round(($sent - $start).TotalSeconds, 1)
-    ChildRuns = $children.Count
-    ChildRunsSucceeded = @($done | Where-Object Status -eq 'Succeeded').Count
-    ChildRunsFailed = @($done | Where-Object Status -ne 'Succeeded').Count
-    ChildRunsRunning = $children.Count - $done.Count
     ParentRuns = $parents.Count
     ParentRunsFailed = @($parents | Where-Object { $_.Status -notin 'Succeeded', 'Running' }).Count
     EndToEndSeconds = $seconds ? [Math]::Round($seconds, 1) : $null
-    MessagesPerSecond = $seconds ? [Math]::Round($done.Count / $seconds, 1) : $null
-    PeakMinuteMessagesPerSecond = $perMinute ? [Math]::Round($perMinute[0], 1) : $null
-    ChildRunP50Ms = $durations ? [int]$durations[[int]($durations.Count * 0.5)] : $null
-    ChildRunP95Ms = $durations ? [int]$durations[[Math]::Min([int]($durations.Count * 0.95), $durations.Count - 1)] : $null
+    TestId = $testId
+    StartTimeUtc = $start.ToString('o')
+    MeasurementEndTimeUtc = [DateTime]::UtcNow.ToString('o')
+    UniqueOrdersStored = @($orders.id | Sort-Object -Unique).Count
+    UniqueOrdersPerSecond = $seconds ? [Math]::Round(@($orders.id | Sort-Object -Unique).Count / $seconds, 1) : $null
     PeakInstances = ($sampled | Measure-Object Instances -Maximum).Maximum
     PeakBacklog = ($sampled | Measure-Object Active -Maximum).Maximum
+    ScaleSamples = $sampled
     ActiveLeft = $queueCounts.activeMessageCount
     DeadLettered = $queueCounts.deadLetterMessageCount
+    NewDeadLettered = $queueCounts.deadLetterMessageCount - $initialCounts.deadLetterMessageCount
+    Passed = $sendErrors -eq 0 -and $orders.Count -eq $messageCount -and $queueCounts.activeMessageCount -eq 0 -and $queueCounts.deadLetterMessageCount -eq $initialCounts.deadLetterMessageCount -and -not $running -and @($parents | Where-Object Status -ne 'Succeeded').Count -eq 0
+}
+if ($ResultPath) { $result | ConvertTo-Json -Depth 5 | Set-Content -Path $ResultPath }
+$result
+if (-not $result.Passed) { throw "Performance test '$testId' failed. Check the result and workflow action history." }
+}
+finally {
+    try {
+        $stop.Set()
+        if ($monitor) {
+            if (-not (Wait-Job $monitor -Timeout 60)) { Stop-Job $monitor }
+            Receive-Job $monitor -ErrorAction Stop | Out-Null
+        }
+    }
+    finally {
+        if ($monitor) { Remove-Job $monitor -Force }
+        $stop.Dispose()
+    }
 }

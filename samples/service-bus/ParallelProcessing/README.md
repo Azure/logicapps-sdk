@@ -6,9 +6,9 @@ Codeful version of [Process messages in parallel](https://learn.microsoft.com/az
 
 | Workflow | What it does |
 |---|---|
-| `orders-auto-complete` | Receives a batch from `orders` with auto-complete and calls `process-order` for each message in parallel. |
-| `orders-peek-lock` | Peek-locks a batch from `orders-pl`, calls `process-order` for each message, then completes or abandons it. |
-| `process-order` | Stateless child workflow that transforms the order and writes it to Cosmos DB. |
+| `orders-auto-complete` | Receives up to 50 messages from `orders` with auto-complete and calls the stateless processor in parallel. |
+| `orders-peek-lock` | Peek-locks up to 20 messages from `orders-pl`, renews each lock, calls the processor, then completes or abandons the message. |
+| `process-order-stateless` | Stateless child workflow that transforms the order and writes it to Cosmos DB. |
 
 Source: [ProcessOrderWorkflow.cs](LogicApp/Workflows/ProcessOrderWorkflow.cs), [ParallelProcessingWorkflows.cs](LogicApp/Workflows/ParallelProcessingWorkflows.cs).
 
@@ -60,14 +60,25 @@ The default resource group is `rg-lasdk-sb-parallelprocessing` in East US 2. Use
 
 ## Performance test
 
-`perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
+`perf-test.ps1` sends orders, waits for the queue and parent runs to drain, and validates stored order content. It needs PowerShell 7, Azure Service Bus Data Sender, resource-read access, and Cosmos DB Built-in Data Reader on `msgpat/items`. Use `-ResultPath results.json` to save the result.
 
 ```powershell
 .\Deployment\perf-test.ps1 -Workflow orders-auto-complete -Queue orders -RatePerSecond 200 -DurationMinutes 10
 .\Deployment\perf-test.ps1 -Workflow orders-peek-lock -Queue orders-pl -RatePerSecond 200 -DurationMinutes 10 -DrainMinutes 30
 ```
 
-## Results
+## Full-load results after the fixes
+
+Measured on December 19-20, 2026, with the [current test configuration](../README.md#test-configuration). Both tests stored every expected order, drained the queue, and had no failed parent runs or new dead-lettered messages.
+
+| Workflow | Sent / stored | End to end (s) | Stored orders/s | Peak instances | Passed |
+|---|---|---|---|---|---|
+| `orders-auto-complete` | 120,000 / 120,000 | 761.1 | 157.7 | 20 | Yes |
+| `orders-peek-lock` | 120,000 / 120,000 | 1,598.6 | 75.1 | 18 | Yes |
+
+The send rate was 200/s for 600 seconds in each test. The auto-complete test started warm after a separate historical backlog drain. Peak per-instance CPU/memory were 100%/98% for auto-complete and 99%/76% for peek-lock.
+
+## Historical results (before these fixes)
 
 Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
@@ -76,14 +87,14 @@ Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders
 | `orders-auto-complete` | 200/s for 10 min, 120,000 | 120,092/22, 3 still running | 2,415 (4) | 1,590 | 75.5 (169.1) | 104,130/238,485 | 20 | 0 |
 | `orders-peek-lock` | 200/s for 10 min, 120,000 | Didn't finish | Runs kept starting | More than 2,400 | About 60-75 completes/s | About 8,000 | 20 | 120,000 active, 0 dead-lettered |
 
-`orders-auto-complete` created 117 duplicate child runs. The JSON sample reached about 150.8 messages/s with up to 89 instances; this app is capped at 20.
+These counts measure child attempts, not unique messages. The JSON sample reached about 150.8 messages/s with up to 89 instances; the old test capped this app at 20. The current template defaults to a 100-worker ceiling.
 
 `orders-peek-lock` didn't drain. Each run locks 100 messages, but the For Each loop calls `process-order` for up to 43 minutes per batch, so most locks expire before `Complete_the_message` runs. The complete action then fails with `MessageLockLost` and Service Bus redelivers the message. During the run, outgoing messages were about five times the completed count. With 1-minute locks, 75 of 100 completes in a sampled run failed and about 25,000 messages were dead-lettered.
 
-## Known issues
+## Current behavior and limits
 
-- `orders-peek-lock` loses message locks under load, because a batch of 100 messages waits for 100 child runs that queue behind the backlog. Use a smaller `maxMessageBatchSize`, renew the locks, or use `orders-auto-complete` when the app can't keep up.
-- C# expressions in `process-order` fail with `InvalidTemplate` or `ExecutionTimeout` under load, which failed 22 child runs and 4 parent runs.
-- The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
-- Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
+- Peek-lock batches now contain 20 messages, with 20 parallel iterations and up to 100 concurrent parent runs. Each message renews its lock before calling the stateless processor.
+- An individual processing attempt must still finish before its renewed lock expires.
+- `host.json` sets `Runtime.CSharpExpressionTimeoutMs` to 30 seconds. Earlier expression timeouts and custom-code failures are not proof of their cause or resolution.
+- Use `process-order-stateless` when migrating an existing stateful processor. Don't delete workflow history to change its kind.
 - The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.

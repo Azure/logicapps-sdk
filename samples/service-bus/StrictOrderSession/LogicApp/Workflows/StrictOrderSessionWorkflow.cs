@@ -16,7 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.StrictOrderSession
         public FlowDefinition[] GetWorkflows()
         {
             var trigger = WorkflowTriggers.ServiceProviders.ServiceBus("serviceBus")
-                .OnNewMessagesFromQueueSession(queueName: () => "orders", maxMessages: () => 50)
+                .OnNewMessagesFromQueueSession(queueName: () => "orders", maxMessages: () => 10)
                 .WithName("When_messages_are_available_in_a_queue_session");
 
             var sessionStopped = WorkflowActions.BuiltIn.Variables
@@ -41,14 +41,23 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.StrictOrderSession
                             .SetVariable(name: () => "sessionStopped", value: () => true)
                             .WithName("Set_sessionStopped");
 
+                        var stopAfterSettlementFailure = WorkflowActions.BuiltIn.Variables
+                            .SetVariable(name: () => "sessionStopped", value: () => true)
+                            .WithName("Stop_after_settlement_failure");
+
                         var abandon = WorkflowActions.ServiceProviders.ServiceBus("serviceBus")
                             .AbandonMessageInSession(messageId: () => message["messageId"].ToString())
                             .WithName("Abandon_the_message");
 
-                        var handle = process.Then(parent => new[]
+                        var renew = WorkflowActions.ServiceProviders.ServiceBus("serviceBus")
+                            .RenewQueueSession(queueName: () => "orders", sessionId: () => trigger.TriggerBody[0].SessionId)
+                            .WithName("Renew_session");
+
+                        var handle = renew.Then(process).Then(parent => new[]
                         {
-                            parent.Then(complete, runAfter: new[] { FlowStatus.Succeeded }),
-                            parent.Then(stop, runAfter: new[] { FlowStatus.Failed, FlowStatus.TimedOut }).Then(abandon),
+                            parent.Then(complete, runAfter: new[] { FlowStatus.Succeeded })
+                                .Then(stopAfterSettlementFailure, runAfter: new[] { FlowStatus.Failed, FlowStatus.TimedOut }),
+                            parent.Then(stop, runAfter: new[] { FlowStatus.Failed, FlowStatus.TimedOut, FlowStatus.Skipped }).Then(abandon),
                         });
 
                         var skip = WorkflowActions.ServiceProviders.ServiceBus("serviceBus")
@@ -69,10 +78,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.StrictOrderSession
                 .CloseQueueSession(queueName: () => "orders", sessionId: () => trigger.TriggerBody[0].SessionId)
                 .WithName("Close_the_session");
 
+            var renewBeforeClose = WorkflowActions.ServiceProviders.ServiceBus("serviceBus")
+                .RenewQueueSession(queueName: () => "orders", sessionId: () => trigger.TriggerBody[0].SessionId)
+                .WithName("Renew_before_close");
+
             trigger
                 .Then(sessionStopped)
                 .Then(forEach)
-                .Then(close, runAfter: new[] { FlowStatus.Succeeded, FlowStatus.Failed, FlowStatus.TimedOut });
+                .Then(renewBeforeClose, runAfter: new[] { FlowStatus.Succeeded, FlowStatus.Failed, FlowStatus.TimedOut })
+                .Then(close);
 
             return new[] { WorkflowFactory.CreateStatefulWorkflow("orders-strict-order-session", trigger) };
         }

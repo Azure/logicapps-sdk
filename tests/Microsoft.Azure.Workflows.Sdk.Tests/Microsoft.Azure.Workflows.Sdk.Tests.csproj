@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Microsoft.Azure.Workflows.Sdk.csproj" />
+    <Compile Include="..\..\samples\service-bus\**\LogicApp\Workflows\*.cs" Link="ServiceBusSamples\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

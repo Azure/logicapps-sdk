@@ -5,6 +5,10 @@ param prefix string
 
 param location string = resourceGroup().location
 
+@minValue(2)
+@maxValue(100)
+param maximumElasticWorkerCount int = 100
+
 var suffix = uniqueString(resourceGroup().id, prefix)
 var storageName = take('${prefix}${suffix}', 24)
 var queues = [
@@ -32,6 +36,7 @@ resource serviceBus 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
   name: '${prefix}-sb-${suffix}'
   location: location
   sku: { name: 'Standard', tier: 'Standard' }
+  properties: { disableLocalAuth: true }
 }
 
 resource serviceBusQueues 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview' = [for queue in queues: {
@@ -62,7 +67,7 @@ resource cosmos 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
     databaseAccountOfferType: 'Standard'
     locations: [ { locationName: location, failoverPriority: 0 } ]
     capabilities: [ { name: 'EnableServerless' } ]
-    disableLocalAuth: false
+    disableLocalAuth: true
   }
 }
 
@@ -101,7 +106,7 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
   kind: 'elastic'
   properties: {
     elasticScaleEnabled: true
-    maximumElasticWorkerCount: 20
+    maximumElasticWorkerCount: maximumElasticWorkerCount
   }
 }
 
@@ -119,6 +124,7 @@ resource logicApp 'Microsoft.Web/sites@2023-12-01' = {
     serverFarmId: plan.id
     httpsOnly: true
     siteConfig: {
+      functionsRuntimeScaleMonitoringEnabled: true
       minimumElasticInstanceCount: 2
       netFrameworkVersion: 'v8.0'
       use32BitWorkerProcess: false

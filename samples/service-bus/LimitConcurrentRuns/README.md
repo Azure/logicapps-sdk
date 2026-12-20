@@ -7,7 +7,7 @@ Codeful version of [Limit concurrent runs](https://learn.microsoft.com/azure/log
 | Workflow | What it does |
 |---|---|
 | `orders-limited` | Receives messages from `orders` with a cap on concurrent and waiting runs to protect the downstream system. |
-| `process-order` | Stateless child workflow that transforms the order and writes it to Cosmos DB. |
+| `process-order-stateless` | Stateless child workflow that transforms the order and writes it to Cosmos DB. |
 
 Source: [ProcessOrderWorkflow.cs](LogicApp/Workflows/ProcessOrderWorkflow.cs), [LimitConcurrentRunsWorkflow.cs](LogicApp/Workflows/LimitConcurrentRunsWorkflow.cs).
 
@@ -59,13 +59,23 @@ The default resource group is `rg-lasdk-sb-limitconcurrentruns` in East US 2. Us
 
 ## Performance test
 
-`perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
+`perf-test.ps1` sends orders, waits for the queue and parent runs to drain, and validates stored order content. It needs PowerShell 7, Azure Service Bus Data Sender, resource-read access, and Cosmos DB Built-in Data Reader on `msgpat/items`. Use `-ResultPath results.json` to save the result.
 
 ```powershell
 .\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-limitconcurrentruns -Workflow orders-limited -RatePerSecond 100 -DurationMinutes 4
 ```
 
-## Results
+## Full-load results after the fixes
+
+Measured on December 20, 2026, with the [current test configuration](../README.md#test-configuration). The test sent 24,000 messages at 100/s for 240 seconds and stored all 24,000 orders.
+
+| End to end (s) | Stored orders/s | Peak instances | Failed parents | New dead-lettered | Queue left | Passed |
+|---|---|---|---|---|---|---|
+| 578.6 | 41.5 | 5 | 0 | 0 | 0 | Yes |
+
+Peak per-instance CPU was 100%; peak memory was 94%.
+
+## Historical results (before these fixes)
 
 Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
@@ -73,10 +83,11 @@ Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders
 |---|---|---|---|---|---|---|---|---|
 | `orders-limited` | 100/s for 4 min, 24,000 | 24,000/0 | 480 (0) | 1,021 | 23.5 (26.5) | 1,762/4,318 | 3 | 0 |
 
-The concurrency limit held: the backlog peaked at 15,000 messages and drained at about 24 messages/s.
+The old test's backlog peaked at 15,000 messages. It counted stateful child attempts and capped the plan at three workers. The current template defaults to a 100-worker ceiling; the workflow still limits concurrent and waiting runs.
 
-## Known issues
+## Current behavior and limits
 
-- The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
+- Use `process-order-stateless` when migrating an existing stateful processor. Keep the old workflow history.
+- Earlier tests found a custom-code action failure. The sample uses Compose and does not retest that action.
 - Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
 - The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.

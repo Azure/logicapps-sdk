@@ -39,13 +39,18 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.ParallelProcessing
         private static FlowDefinition PeekLock()
         {
             var trigger = WorkflowTriggers.ServiceProviders.ServiceBus("serviceBus")
-                .PeekLockQueueMessagesV2(queueName: () => "orders-pl", maxMessageBatchSize: () => 100)
+                .PeekLockQueueMessagesV2(queueName: () => "orders-pl", maxMessageBatchSize: () => 20)
+                .WithConcurrency(runs: 100, maximumWaitingRuns: 10)
                 .WithName("When_messages_are_available_in_a_queue_peek_lock");
 
             var forEach = WorkflowActions.BuiltIn.Control.ForEach(
                     items: () => trigger.TriggerBody,
                     actions: message =>
                     {
+                        var renew = WorkflowActions.ServiceProviders.ServiceBus("serviceBus")
+                            .RenewLockQueueMessageV2(queueName: () => "orders-pl", lockToken: () => message["lockToken"].ToString())
+                            .WithName("Renew_before_processing");
+
                         var process = WorkflowActions.BuiltIn
                             .NestedWorkflow(
                                 workflowReferenceName: ProcessOrderWorkflow.Name,
@@ -60,13 +65,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Samples.ServiceBus.ParallelProcessing
                             .AbandonQueueMessageV2(queueName: () => "orders-pl", lockToken: () => message["lockToken"].ToString())
                             .WithName("Abandon_the_message");
 
-                        return process.Then(parent => new[]
+                        return renew.Then(process).Then(parent => new[]
                         {
                             parent.Then(complete, runAfter: new[] { FlowStatus.Succeeded }),
                             parent.Then(abandon, runAfter: new[] { FlowStatus.Failed, FlowStatus.TimedOut }),
                         });
                     })
-                .WithIterationConcurrency(50)
+                .WithIterationConcurrency(20)
                 .WithName("For_each_message");
 
             trigger.Then(forEach);

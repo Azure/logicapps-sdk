@@ -7,7 +7,7 @@ Codeful version of [Handle large messages with a claim check](https://learn.micr
 | Workflow | What it does |
 |---|---|
 | `orders-claim-check` | Reads the blob path in each message from `orders`, loads the payload from Blob Storage, processes it, and deletes the blob. |
-| `process-order` | Stateless child workflow that transforms the order and writes it to Cosmos DB. |
+| `process-order-stateless` | Stateless child workflow that transforms the order and writes it to Cosmos DB. |
 
 Source: [ProcessOrderWorkflow.cs](LogicApp/Workflows/ProcessOrderWorkflow.cs), [ClaimCheckWorkflow.cs](LogicApp/Workflows/ClaimCheckWorkflow.cs).
 
@@ -60,13 +60,23 @@ The default resource group is `rg-lasdk-sb-claimcheck` in East US 2. Use `-Resou
 
 ## Performance test
 
-`perf-test.ps1` sends orders to the queue and waits until every `process-order` run finishes. It needs PowerShell 7, and your account needs Azure Service Bus Data Sender on the namespace.
+`perf-test.ps1` stages a separate blob for each message, sends its reference, waits for the queue and parent runs to drain, and validates stored order content. It needs PowerShell 7, Azure Service Bus Data Sender, resource-read access, Cosmos DB Built-in Data Reader on `msgpat/items`, and Storage Blob Data Contributor. Use `-ResultPath results.json` to save the result.
 
 ```powershell
 .\Deployment\perf-test.ps1 -ResourceGroup rg-lasdk-sb-claimcheck -Workflow orders-claim-check -RatePerSecond 2 -DurationMinutes 10 -ClaimCheck
 ```
 
-## Results
+## Full-load results after the fixes
+
+Measured on December 20, 2026, with the [current test configuration](../README.md#test-configuration). The test sent 1,200 references at 2/s for 600 seconds, cycling through 1, 2.5, and 5 MiB payloads.
+
+| Stored orders | End to end (s) | Stored orders/s | Peak instances | Failed parents | New dead-lettered | Queue left | Passed |
+|---|---|---|---|---|---|---|---|
+| 1,200 | 600.0 | 2.0 | 2 | 0 | 0 | 0 | Yes |
+
+All 1,200 payload blobs were deleted; the three staging templates remain. Peak per-instance CPU/memory were 34%/66%.
+
+## Historical results (before these fixes)
 
 Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders at a fixed rate from one machine. Message locks were 5 minutes except where noted.
 
@@ -74,10 +84,12 @@ Measured in East US 2 on WS1 with elastic scale out. `perf-test.ps1` sent orders
 |---|---|---|---|---|---|---|---|---|
 | `orders-claim-check` | 2/s for 10 min, 1,200 | 1,200/0 | 600 (0) | 601 | 2 (2) | 278/566 | 2 | 0 |
 
-The app kept up with the send rate, so the backlog never exceeded 2 messages.
+The old app kept up with the send rate, so the backlog never exceeded 2 messages. These results counted stateful child attempts, not unique stored orders. The current template defaults to a 100-worker ceiling.
 
-## Known issues
+## Current behavior and limits
 
-- The SDK custom code action fails in Azure with a `NullReferenceException`, so `process-order` transforms the order with a Compose action instead.
+- Each message references its own blob. The workflow deletes it only after processing succeeds.
+- Use `process-order-stateless` when migrating an existing stateful processor. Keep the old workflow history.
+- Earlier tests found a custom-code action failure. The sample uses Compose and does not retest that action.
 - Expressions can exceed the default 5-second timeout under load. `host.json` raises `Runtime.CSharpExpressionTimeoutMs` to 30 seconds.
 - The runs list API can return `GatewayTimeout` or `RequestTimeout` under load. `perf-test.ps1` retries.

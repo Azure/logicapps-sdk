@@ -18,14 +18,14 @@ See the project README for setup, deployment, and performance results.
 | [ClaimCheck](ClaimCheck) | `orders-claim-check` | Read a large payload from Blob Storage by using the reference in the message. |
 | [LongRunningPeekLock](LongRunningPeekLock) | `long-running-settle-early`, `long-running-peeklock-stateful` | Handle work that outlasts the message lock: settle early, or renew the lock until the work finishes. |
 
-Every project also includes `process-order`, a child workflow that transforms an order and writes it to Cosmos DB.
+Every project also includes `process-order-stateless`, a stateless child workflow that transforms an order and writes it to Cosmos DB.
 
 ## Connections
 
 | Name | Service |
 |---|---|
 | `serviceBus` | Azure Service Bus |
-| `cosmos` | Azure Cosmos DB (`process-order`) |
+| `cosmos` | Azure Cosmos DB (`process-order-stateless`) |
 | `blob` | Azure Blob Storage (ClaimCheck only) |
 
 ## Differences from the JSON samples
@@ -35,33 +35,60 @@ Every project also includes `process-order`, a child workflow that transforms an
 | Triggers use `splitOn` to start one run per message. | Service provider triggers don't support `splitOn`, so the workflows loop over the trigger output with For Each. |
 | `orders-strict-order-session` is stateless. | Stateful, because the SDK doesn't allow For Each concurrency control in stateless workflows. |
 | `orders-limited` allows 200 waiting runs. | Allows 100, the SDK maximum. |
-| Liquid transform and Azure Functions actions. | Replaced with a Compose action, because the SDK custom code action fails in Azure. |
+| Liquid transform and Azure Functions actions. | Replaced with a Compose action. Earlier tests found a custom-code action failure; these samples don't retest that action. |
 | Batch samples. | Not included. The SDK has no Batch trigger. |
 | Premium large message sample. | Not included. It needs only configuration. |
 | Throughput, child workflow type, and other tuning variants. | Not included. They differ from the included samples only in settings. |
 
-## Performance results
+## Test configuration
 
-Measured in East US 2 on WS1 with elastic scale out to 20 instances (3 for `orders-limited`). `perf-test.ps1` sent orders at a fixed rate. See each project's README for details.
+The templates use WS1 with runtime scale monitoring and a `maximumElasticWorkerCount` default of 100. This is a ceiling, not an instance target. The runtime chooses the instance count. The measured deployments used this ceiling, no lower app-level cap, Service Bus Standard, and Cosmos DB serverless, with local authentication disabled.
 
-| Workflow | Load | Result | Messages/s | Max instances | JSON sample |
+Run one test at a time against an empty queue and a workflow with no active runs. Don't purge an old backlog to make a test pass. The runner validates test-specific Cosmos DB IDs and totals, parent-run status, queue drain, and new dead-lettered messages. Use `-ResultPath` to save the result even when validation fails.
+
+The test account needs Cosmos DB Built-in Data Reader on `msgpat/items`, in addition to the sender and resource-read permissions. ClaimCheck also needs Storage Blob Data Contributor.
+
+`UniqueOrdersPerSecond` measures stored-order throughput. It does not prove exactly-once delivery or settlement. Stateless child workflows have no durable run history, so child-run counts and latency from the earlier stateful tests do not apply.
+
+Earlier results in the project READMEs are historical, not comparisons with the JSON samples. Those tests used stateful children, lower ceilings, simultaneous loads, and child attempts rather than unique stored orders. Matching the load and ceiling still leaves region and sender differences: these tests use East US 2 and a REST sender, while the original tests used Locust.
+
+## Full-load results after the fixes
+
+The seven original load shapes ran separately on December 19-20, 2026. All 295,980 messages produced the expected stored orders and all queues drained, with no new dead-lettered messages. Six tests passed; the session test failed on 26 parent runs.
+
+| Workflow | Messages sent / stored | End to end (s) | Stored orders/s | Peak instances | Failed parents | Passed |
+|---|---|---|---|---|---|---|
+| `orders-auto-complete` | 120,000 / 120,000 | 761.1 | 157.7 | 20 | 0 | Yes |
+| `orders-peek-lock` | 120,000 / 120,000 | 1,598.6 | 75.1 | 18 | 0 | Yes |
+| `orders-limited` | 24,000 / 24,000 | 578.6 | 41.5 | 5 | 0 | Yes |
+| `orders-strict-order-session` | 30,000 / 30,000 | 2,095.7 | 14.3 | 8 | 26 | No |
+| `orders-claim-check` | 1,200 / 1,200 | 600.0 | 2.0 | 2 | 0 | Yes |
+| `long-running-settle-early` | 600 / 600 | 482.6 | 1.2 | 1 | 0 | Yes |
+| `long-running-peeklock-stateful` | 180 / 180 | 712.3 | 0.3 | 1 | 0 | Yes |
+
+The session failures involved lost action context or cached session receivers under elastic scaling. All stored totals were correct, with no reversals in the last persisted session timestamps. This is not a full session pass; see [remaining runtime failures](StrictOrderSession/README.md#remaining-runtime-failures).
+
+The claim-check test deleted all 1,200 payload blobs. The peek-lock tests preserved their historical dead-lettered messages. A separate 109,619-message backlog drained before testing without new dead-lettered messages; the parallel app therefore started warm.
+
+### Resource metrics
+
+These metrics cover each test's send-and-drain window at one-minute resolution. CPU average is the mean of reported per-instance points, not summed app CPU. Peaks are per-instance values.
+
+| Workflow | Average CPU (%) | Peak CPU (%) | Peak memory (%) | Peak working set (MiB) | Peak threads |
 |---|---|---|---|---|---|
-| `orders-auto-complete` | 200/s for 10 min | 120,092 succeeded, 22 failed, 117 duplicates | 75.5 | 20 | About 150.8 messages/s, 89 instances |
-| `orders-peek-lock` | 200/s for 10 min | Didn't drain; locks expired and messages were redelivered | About 60-75 completes | 20 | About 150.8 messages/s, 89 instances |
-| `orders-limited` | 100/s for 4 min | 24,000 succeeded | 23.5 | 3 | |
-| `orders-claim-check` | 2/s for 10 min | 1,200 succeeded | 2 | 2 | |
-| `orders-strict-order-session` | 100/s for 5 min, 100 sessions | 30,000 processed, 615 duplicates, 589 of 651 runs failed | 24.4 | 10 | About 5 messages/s, 2-3 instances |
-| `long-running-settle-early` | 2/s for 5 min | 600 succeeded, P95 219 s | 0.8 | 1 | 602 of 602 in 183 s, 2 instances |
-| `long-running-peeklock-stateful` | 1/s for 3 min | All 180 dead-lettered | 0.1 | 1 | 0.52 messages/s, 4 instances |
+| `orders-auto-complete` | 87.7 | 100 | 98 | 1,508.1 | 324 |
+| `orders-peek-lock` | 42.9 | 99 | 76 | 887.5 | 114 |
+| `orders-limited` | 79.3 | 100 | 94 | 1,530.6 | 136 |
+| `orders-strict-order-session` | 50.4 | 100 | 97 | 1,858.4 | 118 |
+| `orders-claim-check` | 21.8 | 34 | 66 | 794.1 | 59 |
+| `long-running-settle-early` | 9.6 | 22 | 53 | 434.2 | 57 |
+| `long-running-peeklock-stateful` | 19.5 | 51 | 54 | 517.8 | 64 |
 
-These runs differ from the JSON sample tests: a different region, a lower instance limit, a REST sender instead of Locust, no Application Insights, and all samples tested at the same time from one machine.
+## Workflow changes
 
-## Known issues
+- Peek-lock processing uses batches of 20, up to 100 concurrent runs, and lock renewal before processing.
+- Session processing uses batches of 10, renews the session before each message and before closing, and stops after processing or settlement fails.
+- Long-running work uses the SDK's native `Delay(TimeSpan)` action, which emits a durable `Wait`. The peek-lock path renews before each 20-second wait and before completion.
+- All processors are stateless. When migrating an existing deployment, use the new name `process-order-stateless`; the runtime rejects changing an existing workflow's kind. Keep the old workflow history.
 
-- `orders-peek-lock` loses message locks under load, because each batch of 100 messages waits for 100 child runs.
-- `orders-strict-order-session` holds a session for longer than its lock, so closing the session fails. The SDK has no action to renew a session lock.
-- The SDK has no Delay action. The long-running samples use a blocking wait that starves the host's threads under load.
-- C# expressions can fail with `InvalidTemplate` or `ExecutionTimeout` under load.
-- The SDK custom code action fails in Azure with a `NullReferenceException`. `process-order` uses a Compose action instead.
-- Session actions in stateful workflows need regional virtual network integration with `vnetPrivatePortsCount` set to 2 or more.
-- If you change a workflow from stateful to stateless or back, the host can fail to register it. Delete the workflow's `FLOWIDENTIFIER`, `FLOWLOOKUP`, and `FLOWVERSION` rows from the storage account's flow tables, then restart the app.
+Session actions in stateful workflows need regional virtual network integration with `vnetPrivatePortsCount` set to 2 or more. The session template includes it.
