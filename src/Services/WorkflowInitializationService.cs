@@ -69,8 +69,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Agents.Services
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var workflowArtifacts = this.workflowDefinitionCollector.Collect(this.workflowProviders);
-            this.loggerService?.LogDebug($"Retrieving codeful workflow artifacts '{workflowArtifacts.Flows.Count}'");
+            var flows = this.workflowDefinitionCollector.Collect(this.workflowProviders);
+            var workflowArtifacts = new CodefulWorkflowsArtifacts
+            {
+                Flows = flows,
+            };
+            this.loggerService?.LogDebug($"Retrieving codeful workflow artifacts '{flows.Count}'");
             this.loggerService?.LogDebug($"Creating workflows from worker '{workflowArtifacts.ToJson()}'");
 
             var response = this.jobSessionServiceClient.CreateWorkflows(new WorkflowsRequest { Workflows = workflowArtifacts.ToJson() });

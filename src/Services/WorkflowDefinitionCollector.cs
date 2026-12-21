@@ -16,7 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// Collects and validates workflow definitions from the specified providers.
         /// </summary>
         /// <param name="workflowProviders">The workflow providers to collect.</param>
-        public CodefulWorkflowsArtifacts Collect(IEnumerable<IWorkflowProvider> workflowProviders)
+        public Dictionary<string, FlowDefinition> Collect(IEnumerable<IWorkflowProvider> workflowProviders)
         {
             if (workflowProviders == null)
             {
@@ -63,10 +63,7 @@ namespace Microsoft.Azure.Workflows.Sdk
                 }
             }
 
-            return new CodefulWorkflowsArtifacts
-            {
-                Flows = flows,
-            };
+            return flows;
         }
     }
 }

@@ -13,12 +13,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Tests
         {
             var collector = new WorkflowDefinitionCollector();
 
-            var artifacts = collector.Collect(new IWorkflowProvider[]
+            var flows = collector.Collect(new IWorkflowProvider[]
             {
                 new TestWorkflowProvider("first", "second"),
             });
 
-            Assert.Equal(new[] { "first", "second" }, artifacts.Flows.Keys);
+            Assert.Equal(new[] { "first", "second" }, flows.Keys);
         }
 
         [Fact]
