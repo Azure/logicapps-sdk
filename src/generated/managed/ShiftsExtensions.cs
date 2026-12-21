@@ -614,6 +614,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shifts
 
     public class ShiftsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "shifts")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerForOpenShiftChangeRequests(Expression<Func<string>> teamId)
         {
             var __workflow_teamId = WorkflowExpression.Compile(teamId, nameof(teamId), required: true);
@@ -627,6 +628,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shifts
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "shifts")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerForSwapShiftsChangeRequests(Expression<Func<string>> teamId)
         {
             var __workflow_teamId = WorkflowExpression.Compile(teamId, nameof(teamId), required: true);
@@ -640,6 +642,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shifts
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "shifts")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerForOfferShiftRequests(Expression<Func<string>> teamId)
         {
             var __workflow_teamId = WorkflowExpression.Compile(teamId, nameof(teamId), required: true);
@@ -653,6 +656,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shifts
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "shifts")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerForTimeOffRequests(Expression<Func<string>> teamId)
         {
             var __workflow_teamId = WorkflowExpression.Compile(teamId, nameof(teamId), required: true);
@@ -666,6 +670,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shifts
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "shifts")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerForShifts(Expression<Func<string>> teamId)
         {
             var __workflow_teamId = WorkflowExpression.Compile(teamId, nameof(teamId), required: true);
@@ -1232,7 +1237,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shifts
         public bool IsActive { get; set; }
 
         [JsonProperty("userIds")]
-        public string[] UserIDs { get; set; }
+        public string[] UserIds { get; set; }
     }
 
     public class ListTimeOffRequestsResponse

@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Bttnone
 
     public class BttnoneTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "bttnone")]
         public IBodyWorkflowTrigger<BttnWebhookResponse, ApiConnectionPollingTriggerConfiguration> BttnWebhook(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

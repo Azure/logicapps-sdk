@@ -48,6 +48,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Npstoday
 
     public class NpstodayTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "npstoday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> NewResponse(Expression<Func<NewResponseBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -62,6 +63,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Npstoday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "npstoday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> NewCampaignMember(Expression<Func<NewCampaignMemberBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

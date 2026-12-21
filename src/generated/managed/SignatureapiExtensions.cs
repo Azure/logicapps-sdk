@@ -317,6 +317,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
 
     public class SignatureapiTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForEnvelopeCreated(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -330,6 +331,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForEnvelopeStarted(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -343,6 +345,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForEnvelopeCompleted(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -356,6 +359,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForEnvelopeFailed(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -369,6 +373,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForEnvelopeCanceled(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -382,6 +387,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientReleased(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -395,6 +401,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientSent(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -408,6 +415,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientCompleted(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -421,6 +429,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientRejected(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -434,6 +443,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientBounced(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -447,6 +457,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientFailed(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -460,6 +471,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientReplaced(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -473,6 +485,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForRecipientResent(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -486,6 +499,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForDeliverableGenerated(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -499,6 +513,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signatureapi")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateEndpointForDeliverableFailed(Expression<Func<CreateEndpointForDeliverableFailedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1159,7 +1174,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
         public CreateCeremonyEmailLinkBodyInputAuthenticationType Authentication { get; set; } = new CreateCeremonyEmailLinkBodyInputAuthenticationType();
 
         [JsonProperty("redirect_url")]
-        public string RedirectURL { get; set; }
+        public string RedirectUrl { get; set; }
 
         [JsonProperty("extra")]
         public string ExtraProperties { get; set; }
@@ -1188,7 +1203,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
         public CreateCeremonyCustomBodyInputAuthenticationType Authentication { get; set; }
 
         [JsonProperty("redirect_url")]
-        public string RedirectURL { get; set; }
+        public string RedirectUrl { get; set; }
 
         [JsonProperty("extra")]
         public string ExtraProperties { get; set; }
@@ -1251,7 +1266,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signatureapi
         public string[] Topics { get; set; }
 
         [JsonProperty("url", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string EndpointURL { get; set; } = "#{listCallbackUrl()}";
+        internal string EndpointUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

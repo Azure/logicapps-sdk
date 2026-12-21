@@ -131,6 +131,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Netvolution
 
     public class NetvolutionTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "netvolution")]
         public IBodyWorkflowTrigger<OnNewEventResponse, ApiConnectionPollingTriggerConfiguration> OnNewEvent(Expression<Func<OnNewEventEventNameInput>> eventName)
         {
             var __workflow_eventName = WorkflowExpression.Compile(eventName, nameof(eventName), required: true);
@@ -143,6 +144,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Netvolution
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "netvolution")]
         public IBodyWorkflowTrigger<OnNewUserInSegmentResponse, ApiConnectionPollingTriggerConfiguration> OnNewUserInSegment(Expression<Func<string>> id)
         {
             var __workflow_id = WorkflowExpression.Compile(id, nameof(id), required: true);
@@ -189,7 +191,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Netvolution
     public class GetWishListResponseResultsTypeItem
     {
         [JsonProperty("CDPContactID")]
-        public string CDPContactId { get; set; }
+        public string CdpContactId { get; set; }
 
         [JsonProperty("UserID")]
         public int UserId { get; set; }
@@ -217,7 +219,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Netvolution
         public string Timestamp { get; set; }
 
         [JsonProperty("CDPContactID")]
-        public string CDPContactId { get; set; }
+        public string CdpContactId { get; set; }
         public OnNewEventResponseResultsTypeItemBrowserType Browser { get; set; }
         public OnNewEventResponseResultsTypeItemListType List { get; set; }
         public OnNewEventResponseResultsTypeItemProductType Product { get; set; }

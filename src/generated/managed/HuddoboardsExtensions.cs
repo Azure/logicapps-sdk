@@ -285,6 +285,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddoboards
 
     public class HuddoboardsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddoboards")]
         public IBodyWorkflowTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration> AddedToBoard()
         {
             return new DeferredBodyTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -297,6 +298,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddoboards
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddoboards")]
         public IBodyWorkflowTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration> AssignedTask()
         {
             return new DeferredBodyTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -309,6 +311,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddoboards
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddoboards")]
         public IBodyWorkflowTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration> BoardTaskCompleted(Expression<Func<string>> boardId)
         {
             var __workflow_boardId = WorkflowExpression.Compile(boardId, nameof(boardId), required: true);
@@ -322,6 +325,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddoboards
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddoboards")]
         public IBodyWorkflowTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration> CreatedNode(Expression<Func<string>> boardId)
         {
             var __workflow_boardId = WorkflowExpression.Compile(boardId, nameof(boardId), required: true);
@@ -335,6 +339,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddoboards
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddoboards")]
         public IBodyWorkflowTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration> MyTaskCompleted()
         {
             return new DeferredBodyTrigger<NodeSummary, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -589,7 +594,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddoboards
         public string Organisation { get; set; }
 
         [JsonProperty("providerURL")]
-        public string ProviderURL { get; set; }
+        public string ProviderUrl { get; set; }
     }
 
     public class AddedToBoardBodyInput

@@ -980,44 +980,30 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
-        public IBodyWorkflowAction<AICopilotResponse, ApiConnectionActionConfiguration> CopilotAsk(Expression<Func<CopilotAskBodyInput>> body)
+        public IBodyWorkflowAction<AIAssistantAskResponse, ApiConnectionActionConfiguration> AskAIAssistant(Expression<Func<AskAIAssistantBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<AICopilotResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<AIAssistantAskResponse, ApiConnectionActionConfiguration>(() =>
             {
-                var apiCallPath = "/api-proxy/CopilotAsk";
+                var apiCallPath = "/api-proxy/AskAIAssistant";
                 var apiCallHttpMethod = "post";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<AICopilotResponse>(callPayload);
+                return new ApiConnectionAction<AIAssistantAskResponse>(callPayload);
             });
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
-        public IBodyWorkflowAction<AICopilotResponse, ApiConnectionActionConfiguration> AskKnowledgeBase(Expression<Func<AskKnowledgeBaseBodyInput>> body)
+        public IBodyWorkflowAction<AIAssistantStatusResponse, ApiConnectionActionConfiguration> GetAIAssistantStatus(Expression<Func<GetAIAssistantStatusBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<AICopilotResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<AIAssistantStatusResponse, ApiConnectionActionConfiguration>(() =>
             {
-                var apiCallPath = "/api-proxy/AskKnowledgeBase";
+                var apiCallPath = "/api-proxy/GetAIAssistantStatus";
                 var apiCallHttpMethod = "post";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<AICopilotResponse>(callPayload);
-            });
-        }
-
-        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
-        public IBodyWorkflowAction<KnowledgeBaseListResponse, ApiConnectionActionConfiguration> ListKnowledgeBases(Expression<Func<ListKnowledgeBasesBodyInput>> body)
-        {
-            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<KnowledgeBaseListResponse, ApiConnectionActionConfiguration>(() =>
-            {
-                var apiCallPath = "/api-proxy/ListKnowledgeBases";
-                var apiCallHttpMethod = "post";
-                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<KnowledgeBaseListResponse>(callPayload);
+                return new ApiConnectionAction<AIAssistantStatusResponse>(callPayload);
             });
         }
 
@@ -1109,6 +1095,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
 
     public class EgnyteTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FileLocked(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1123,6 +1110,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FileUnlocked(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1137,6 +1125,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FileUpdated(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1151,6 +1140,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FileCreated(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1165,6 +1155,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ShareLinkCreated(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1179,6 +1170,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ShareLinkDeleted(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1193,6 +1185,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FileOrFolderPermissionChange(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1207,6 +1200,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FileOrFolderMetadataChange(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1221,6 +1215,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FolderProjectAdded(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1235,6 +1230,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FolderProjectUnmarked(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1249,6 +1245,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FolderProjectUpdated(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1263,6 +1260,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WorkflowCreated(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1277,6 +1275,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WorkflowCompleted(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1291,6 +1290,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WorkflowApprovalTaskApproved(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1305,6 +1305,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WorkflowApprovalTaskRejected(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1319,6 +1320,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1331,6 +1333,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1343,6 +1346,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1355,6 +1359,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollCreatedFilesResponseItem[], ApiConnectionPollingTriggerConfiguration> PollCreatedFiles(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1368,6 +1373,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollCreatedFoldersResponseItem[], ApiConnectionPollingTriggerConfiguration> PollCreatedFolders(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1381,6 +1387,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollDeletedFilesResponseItem[], ApiConnectionPollingTriggerConfiguration> PollDeletedFiles(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1394,6 +1401,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollDeletedFoldersResponseItem[], ApiConnectionPollingTriggerConfiguration> PollDeletedFolders(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1407,6 +1415,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollRenamedFilesResponseItem[], ApiConnectionPollingTriggerConfiguration> PollRenamedFiles(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1420,6 +1429,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollRenamedFoldersResponseItem[], ApiConnectionPollingTriggerConfiguration> PollRenamedFolders(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1433,6 +1443,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollMovedFilesResponseItem[], ApiConnectionPollingTriggerConfiguration> PollMovedFiles(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1446,6 +1457,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollMovedFoldersResponseItem[], ApiConnectionPollingTriggerConfiguration> PollMovedFolders(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1459,6 +1471,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollCopiedFilesResponseItem[], ApiConnectionPollingTriggerConfiguration> PollCopiedFiles(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1472,6 +1485,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "egnyte")]
         public IBodyWorkflowTrigger<PollCopiedFoldersResponseItem[], ApiConnectionPollingTriggerConfiguration> PollCopiedFolders(Expression<Func<string>> folderPath)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -1501,7 +1515,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     public class CreateGroupResponseMembersTypeItem
     {
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("value")]
         public double Value { get; set; }
@@ -1545,7 +1559,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     public class GroupInfoByIdResponseMembersTypeItem
     {
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("value")]
         public double Value { get; set; }
@@ -2257,7 +2271,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     public class FullGroupUpdateResponseMembersTypeItem
     {
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("value")]
         public double Value { get; set; }
@@ -2305,7 +2319,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     public class PartialGroupUpdateResponseMembersTypeItem
     {
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("value")]
         public double Value { get; set; }
@@ -2929,9 +2943,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum NamespaceItemMetadataScopeTypeType
     {
-        GLOBAL,
+        [EnumMember(Value = "GLOBAL")]
+        Global,
         [EnumMember(Value = "FOLDER_SCOPE")]
-        FOLDERSCOPE
+        FolderScope
     }
 
     public class CreateNamespaceBodyInput
@@ -3190,7 +3205,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
 
     public class MarkFolderAsProjectBodyInput
     {
-        public MarkFolderAsProjectBodyInput(string rootFolderId, string name, CreateProjectFromTemplateBodyInputStatusType status)
+        public MarkFolderAsProjectBodyInput(string rootFolderId, string name, BodyInputStatusType status)
         {
             this.RootFolderId = rootFolderId;
             this.Name = name;
@@ -3207,7 +3222,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public string Description { get; set; }
 
         [JsonProperty("status", DefaultValueHandling = DefaultValueHandling.Include)]
-        public CreateProjectFromTemplateBodyInputStatusType Status { get; set; }
+        public BodyInputStatusType Status { get; set; }
 
         [JsonProperty("startDate")]
         public string StartDate { get; set; }
@@ -3217,7 +3232,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum CreateProjectFromTemplateBodyInputStatusType
+    public enum BodyInputStatusType
     {
         [EnumMember(Value = "pending")]
         Pending,
@@ -3248,7 +3263,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
 
     public class CreateProjectFromTemplateBodyInput
     {
-        public CreateProjectFromTemplateBodyInput(string parentFolderId, string templateFolderId, string folderName, string name, CreateProjectFromTemplateBodyInputStatusType status)
+        public CreateProjectFromTemplateBodyInput(string parentFolderId, string templateFolderId, string folderName, string name, BodyInputStatusType status)
         {
             this.ParentFolderId = parentFolderId;
             this.TemplateFolderId = templateFolderId;
@@ -3279,7 +3294,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public string CustomerName { get; set; }
 
         [JsonProperty("status", DefaultValueHandling = DefaultValueHandling.Include)]
-        public CreateProjectFromTemplateBodyInputStatusType Status { get; set; }
+        public BodyInputStatusType Status { get; set; }
 
         [JsonProperty("startDate")]
         public string StartDate { get; set; }
@@ -3325,7 +3340,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
 
     public class UpdateProjectByIdBodyInput
     {
-        public UpdateProjectByIdBodyInput(string name, string projectId, CreateProjectFromTemplateBodyInputStatusType status)
+        public UpdateProjectByIdBodyInput(string name, string projectId, BodyInputStatusType status)
         {
             this.Name = name;
             this.ProjectId = projectId;
@@ -3351,7 +3366,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public BodyInputLocationType Location { get; set; }
 
         [JsonProperty("status", DefaultValueHandling = DefaultValueHandling.Include)]
-        public CreateProjectFromTemplateBodyInputStatusType Status { get; set; }
+        public BodyInputStatusType Status { get; set; }
 
         [JsonProperty("startDate")]
         public string StartDate { get; set; }
@@ -3514,9 +3529,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum SearchBodyInputTypeType
     {
-        FOLDER,
-        FILE,
-        ALL
+        [EnumMember(Value = "FOLDER")]
+        Folder,
+        [EnumMember(Value = "FILE")]
+        File,
+        [EnumMember(Value = "ALL")]
+        All
     }
 
     public class BodyInputHasKeyTypeItem
@@ -3573,17 +3591,17 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
 
     public class GetEffectivePermissionsBodyInput
     {
-        public GetEffectivePermissionsBodyInput(string path, string username)
+        public GetEffectivePermissionsBodyInput(string path, string userName)
         {
             this.Path = path;
-            this.Username = username;
+            this.UserName = userName;
         }
 
         [JsonProperty("path", DefaultValueHandling = DefaultValueHandling.Include)]
         public string Path { get; set; }
 
         [JsonProperty("username", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string Username { get; set; }
+        public string UserName { get; set; }
     }
 
     public class SetFolderPermissionsBodyInput
@@ -3844,8 +3862,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputProtectionType
     {
-        PREVIEW,
-        NONE
+        [EnumMember(Value = "PREVIEW")]
+        Preview,
+        [EnumMember(Value = "NONE")]
+        None
     }
 
     public class AIQuestionResponse
@@ -3866,10 +3886,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     public class AICitation
     {
         [JsonProperty("filename")]
-        public string Filename { get; set; }
+        public string FileName { get; set; }
 
         [JsonProperty("entryId")]
         public string EntryId { get; set; }
+
+        [JsonProperty("objectId")]
+        public string ObjectId { get; set; }
+
+        [JsonProperty("previewUrl")]
+        public string PreviewUrl { get; set; }
 
         [JsonProperty("chunks")]
         public AICitationChunksTypeItem[] Chunks { get; set; }
@@ -3949,256 +3975,129 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public AIChatHistory ChatHistory { get; set; }
     }
 
-    public class AICopilotResponse
+    public class AIAssistantAskResponse
     {
-        [JsonProperty("response")]
-        public AIResponse Response { get; set; }
-
-        [JsonProperty("citations")]
-        public AICitation[] Citations { get; set; }
-
         [JsonProperty("conversationId")]
         public string ConversationId { get; set; }
+
+        [JsonProperty("executionId")]
+        public string ExecutionId { get; set; }
+
+        [JsonProperty("executionStatus")]
+        public string ExecutionStatus { get; set; }
+
+        [JsonProperty("truncated")]
+        public bool Truncated { get; set; }
     }
 
-    public class CopilotAskBodyInput
+    public class AskAIAssistantBodyInput
     {
-        public CopilotAskBodyInput(string question, AISelectedItems selectedItems)
+        public AskAIAssistantBodyInput(string question)
         {
             this.Question = question;
-            this.SelectedItems = selectedItems;
         }
 
         [JsonProperty("question", DefaultValueHandling = DefaultValueHandling.Include)]
         public string Question { get; set; }
 
         [JsonProperty("selectedItems", DefaultValueHandling = DefaultValueHandling.Include)]
-        public AISelectedItems SelectedItems { get; set; }
-
-        [JsonProperty("includeCitations", DefaultValueHandling = DefaultValueHandling.Include)]
-        public bool? IncludeCitations { get; set; } = false;
+        public AIAssistantSelectedItems SelectedItems { get; set; } = new AIAssistantSelectedItems();
 
         [JsonProperty("chatHistory")]
         public AIChatHistory ChatHistory { get; set; }
+
+        [JsonProperty("conversationId")]
+        public string ConversationId { get; set; }
+
+        [JsonProperty("includeCitations", DefaultValueHandling = DefaultValueHandling.Include)]
+        public bool? IncludeCitations { get; set; } = true;
     }
 
-    public class AISelectedItems
+    public class AIAssistantSelectedItems
     {
         [JsonProperty("folders")]
-        public AISelectedItemsFoldersTypeItem[] Folders { get; set; }
+        public AIAssistantSelectedItemsFoldersTypeItem[] Folders { get; set; }
 
         [JsonProperty("files")]
-        public AISelectedItemsFilesTypeItem[] Files { get; set; }
+        public AIAssistantSelectedItemsFilesTypeItem[] Files { get; set; }
+
+        [JsonProperty("allEgnyteSearch", DefaultValueHandling = DefaultValueHandling.Include)]
+        public bool? AllEgnyteSearch { get; set; } = false;
+
+        [JsonProperty("webSearch", DefaultValueHandling = DefaultValueHandling.Include)]
+        public bool? WebSearch { get; set; } = false;
     }
 
-    public class AISelectedItemsFoldersTypeItem
+    public class AIAssistantSelectedItemsFoldersTypeItem
     {
         [JsonProperty("id")]
         public string Id { get; set; }
     }
 
-    public class AISelectedItemsFilesTypeItem
+    public class AIAssistantSelectedItemsFilesTypeItem
     {
         [JsonProperty("entryId")]
         public string EntryId { get; set; }
     }
 
-    public class AskKnowledgeBaseBodyInput
+    public class AIAssistantStatusResponse
     {
-        public AskKnowledgeBaseBodyInput(string kbId, string question)
-        {
-            this.KbId = kbId;
-            this.Question = question;
-        }
-
-        [JsonProperty("kbId", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string KbId { get; set; }
-
-        [JsonProperty("question", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string Question { get; set; }
-
-        [JsonProperty("includeCitations", DefaultValueHandling = DefaultValueHandling.Include)]
-        public bool? IncludeCitations { get; set; } = false;
-
-        [JsonProperty("chatHistory")]
-        public AIChatHistory ChatHistory { get; set; }
-    }
-
-    public class KnowledgeBaseListResponse
-    {
-        [JsonProperty("content")]
-        public KnowledgeBaseListResponseContentTypeItem[] Content { get; set; }
-
-        [JsonProperty("number")]
-        public int Number { get; set; }
-
-        [JsonProperty("size")]
-        public int Size { get; set; }
-
-        [JsonProperty("first")]
-        public bool First { get; set; }
-
-        [JsonProperty("last")]
-        public bool Last { get; set; }
-
-        [JsonProperty("empty")]
-        public bool Empty { get; set; }
-
-        [JsonProperty("numberOfElements")]
-        public int NumberOfElements { get; set; }
-
-        [JsonProperty("totalElements")]
-        public int TotalElements { get; set; }
-
-        [JsonProperty("totalPages")]
-        public int TotalPages { get; set; }
-
-        [JsonProperty("fileLimit")]
-        public int FileLimit { get; set; }
-    }
-
-    public class KnowledgeBaseListResponseContentTypeItem
-    {
-        [JsonProperty("id")]
-        public string Id { get; set; }
-
-        [JsonProperty("name")]
-        public string Name { get; set; }
-
-        [JsonProperty("description")]
-        public string Description { get; set; }
-
-        [JsonProperty("paths")]
-        public KnowledgeBaseListResponseContentTypeItemPathsTypeItem[] Paths { get; set; }
-
         [JsonProperty("status")]
-        public string Status { get; set; }
+        public AIAssistantStatusResponseStatusType Status { get; set; }
 
+        [JsonProperty("responseText")]
+        public string ResponseText { get; set; }
+
+        [JsonProperty("citations")]
+        public AICitation[] Citations { get; set; }
+
+        [JsonProperty("intent")]
+        public string Intent { get; set; }
+
+        [JsonProperty("lastUpdated")]
+        public int LastUpdated { get; set; }
+
+        [JsonProperty("pendingActions")]
+        public AIAssistantStatusResponsePendingActionsTypeItem[] PendingActions { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum AIAssistantStatusResponseStatusType
+    {
+        [EnumMember(Value = "IN_PROGRESS")]
+        InProgress,
+        [EnumMember(Value = "COMPLETED")]
+        Completed,
+        [EnumMember(Value = "FAILED")]
+        Failed,
+        [EnumMember(Value = "AWAITING_USER_CONFIRMATION")]
+        AwaitingUserConfirmation
+    }
+
+    public class AIAssistantStatusResponsePendingActionsTypeItem
+    {
         [JsonProperty("type")]
         public string Type { get; set; }
 
-        [JsonProperty("createdBy")]
-        public string CreatedBy { get; set; }
+        [JsonProperty("serverId")]
+        public string ServerId { get; set; }
 
-        [JsonProperty("createdByUser")]
-        public KnowledgeBaseListResponseContentTypeItemCreatedByUserType CreatedByUser { get; set; }
-
-        [JsonProperty("createdOn")]
-        public int CreatedOn { get; set; }
-
-        [JsonProperty("noResponseMessage")]
-        public string NoResponseMessage { get; set; }
-
-        [JsonProperty("iconName")]
-        public string IconName { get; set; }
-
-        [JsonProperty("subType")]
-        public string SubType { get; set; }
-
-        [JsonProperty("progress")]
-        public int Progress { get; set; }
-
-        [JsonProperty("lastProcessedAt")]
-        public int LastProcessedAt { get; set; }
-
-        [JsonProperty("pathCount")]
-        public int PathCount { get; set; }
-
-        [JsonProperty("prompts")]
-        public JToken[] Prompts { get; set; }
+        [JsonProperty("toolCallId")]
+        public string ToolCallId { get; set; }
     }
 
-    public class KnowledgeBaseListResponseContentTypeItemPathsTypeItem
+    public class GetAIAssistantStatusBodyInput
     {
-        [JsonProperty("id")]
-        public string Id { get; set; }
+        public GetAIAssistantStatusBodyInput(string executionId)
+        {
+            this.ExecutionId = executionId;
+        }
 
-        [JsonProperty("folderId")]
-        public string FolderId { get; set; }
+        [JsonProperty("executionId", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string ExecutionId { get; set; }
 
-        [JsonProperty("path")]
-        public string Path { get; set; }
-
-        [JsonProperty("permission")]
-        public string Permission { get; set; }
-
-        [JsonProperty("status")]
-        public string Status { get; set; }
-    }
-
-    public class KnowledgeBaseListResponseContentTypeItemCreatedByUserType
-    {
-        [JsonProperty("firstName")]
-        public string FirstName { get; set; }
-
-        [JsonProperty("lastName")]
-        public string LastName { get; set; }
-
-        [JsonProperty("userName")]
-        public string UserName { get; set; }
-
-        [JsonProperty("userId")]
-        public int UserId { get; set; }
-    }
-
-    public class ListKnowledgeBasesBodyInput
-    {
-        [JsonProperty("sortBy", DefaultValueHandling = DefaultValueHandling.Include)]
-        public ListAgentsBodyInputSortByType SortBy { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte.ListAgentsBodyInputSortByType.CreatedOn;
-
-        [JsonProperty("sortDirection", DefaultValueHandling = DefaultValueHandling.Include)]
-        public ListKnowledgeBasesBodyInputSortDirectionType SortDirection { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte.ListKnowledgeBasesBodyInputSortDirectionType.ASC;
-
-        [JsonProperty("status", DefaultValueHandling = DefaultValueHandling.Include)]
-        public ListKnowledgeBasesBodyInputStatusType Status { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte.ListKnowledgeBasesBodyInputStatusType.ACTIVE;
-
-        [JsonProperty("page")]
-        public int? Page { get; set; }
-
-        [JsonProperty("size")]
-        public int? Size { get; set; }
-
-        [JsonProperty("createdBy")]
-        public string CreatedBy { get; set; }
-
-        [JsonProperty("createdAfter")]
-        public int? CreatedAfter { get; set; }
-
-        [JsonProperty("createdBefore")]
-        public int? CreatedBefore { get; set; }
-
-        [JsonProperty("includePlaceholderData", DefaultValueHandling = DefaultValueHandling.Include)]
-        public bool? IncludePlaceholderData { get; set; } = false;
-
-        [JsonProperty("includeProcessingStatistics", DefaultValueHandling = DefaultValueHandling.Include)]
-        public bool? IncludeProcessingStatistics { get; set; } = false;
-
-        [JsonProperty("includePrompts", DefaultValueHandling = DefaultValueHandling.Include)]
-        public bool? IncludePrompts { get; set; } = false;
-    }
-
-    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum ListAgentsBodyInputSortByType
-    {
-        [EnumMember(Value = "name")]
-        Name,
-        [EnumMember(Value = "createdOn")]
-        CreatedOn
-    }
-
-    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum ListKnowledgeBasesBodyInputSortDirectionType
-    {
-        ASC,
-        DESC
-    }
-
-    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum ListKnowledgeBasesBodyInputStatusType
-    {
-        ACTIVE,
-        DELETED,
-        CREATED
+        [JsonProperty("includeCitations", DefaultValueHandling = DefaultValueHandling.Include)]
+        public bool? IncludeCitations { get; set; } = true;
     }
 
     public class HybridSearchResponse
@@ -4210,7 +4109,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     public class HybridSearchResponseResultsTypeItem
     {
         [JsonProperty("filename")]
-        public string Filename { get; set; }
+        public string FileName { get; set; }
 
         [JsonProperty("entryId")]
         public string EntryId { get; set; }
@@ -4322,6 +4221,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum ListAgentsBodyInputSortByType
+    {
+        [EnumMember(Value = "name")]
+        Name,
+        [EnumMember(Value = "createdOn")]
+        CreatedOn
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputSortOrderType
     {
         [EnumMember(Value = "asc")]
@@ -4369,6 +4277,27 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public AISelectedItems SelectedItems { get; set; }
     }
 
+    public class AISelectedItems
+    {
+        [JsonProperty("folders")]
+        public AISelectedItemsFoldersTypeItem[] Folders { get; set; }
+
+        [JsonProperty("files")]
+        public AISelectedItemsFilesTypeItem[] Files { get; set; }
+    }
+
+    public class AISelectedItemsFoldersTypeItem
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+    }
+
+    public class AISelectedItemsFilesTypeItem
+    {
+        [JsonProperty("entryId")]
+        public string EntryId { get; set; }
+    }
+
     public class AgentExecutionStatusResponse
     {
         [JsonProperty("status")]
@@ -4387,10 +4316,22 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AgentExecutionStatusResponseStatusType
     {
-        PENDING,
-        RUNNING,
-        COMPLETED,
-        FAILED
+        [EnumMember(Value = "PENDING")]
+        Pending,
+        [EnumMember(Value = "RUNNING")]
+        Running,
+        [EnumMember(Value = "PLANNING")]
+        Planning,
+        [EnumMember(Value = "IN_PROGRESS")]
+        InProgress,
+        [EnumMember(Value = "COMPLETED")]
+        Completed,
+        [EnumMember(Value = "FAILED")]
+        Failed,
+        [EnumMember(Value = "COMPLETED_FAILED")]
+        CompletedFailed,
+        [EnumMember(Value = "AWAITING_USER_CONFIRMATION")]
+        AwaitingUserConfirmation
     }
 
     public class AgentExecutionStatusResponseCitationsTypeItem
@@ -4480,7 +4421,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public string Path { get; set; }
 
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("createdBefore")]
         public string CreatedBefore { get; set; }
@@ -4562,7 +4503,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public string UploadedBy { get; set; }
 
         [JsonProperty("uploaded_by_username")]
-        public string UploadedByUsername { get; set; }
+        public string UploadedByUserName { get; set; }
 
         [JsonProperty("num_versions")]
         public int NumVersions { get; set; }
@@ -4636,7 +4577,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
         public SearchBodyInputSortByType? SortBy { get; set; }
 
         [JsonProperty("sortDirection")]
-        public SearchBodyInputSortDirectionType? SortDirection { get; set; }
+        public BodyInputSortDirectionType? SortDirection { get; set; }
 
         [JsonProperty("fileQueryFields")]
         public BodyInputFileQueryFieldsTypeItem[] FileQueryFields { get; set; }
@@ -4668,7 +4609,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum SearchBodyInputSortDirectionType
+    public enum BodyInputSortDirectionType
     {
         [EnumMember(Value = "ascending")]
         Ascending,
@@ -4679,25 +4620,34 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Egnyte
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputFileQueryFieldsTypeItem
     {
-        ALL,
-        FILENAME,
-        COMMENTS,
-        CONTENT
+        [EnumMember(Value = "ALL")]
+        All,
+        [EnumMember(Value = "FILENAME")]
+        FileName,
+        [EnumMember(Value = "COMMENTS")]
+        Comments,
+        [EnumMember(Value = "CONTENT")]
+        Content
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputFolderQueryFieldsTypeItem
     {
-        ALL,
-        FOLDERNAME,
-        DESCRIPTION
+        [EnumMember(Value = "ALL")]
+        All,
+        [EnumMember(Value = "FOLDERNAME")]
+        Foldername,
+        [EnumMember(Value = "DESCRIPTION")]
+        Description
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputQueryOperatorType
     {
-        ANY,
-        ALL
+        [EnumMember(Value = "ANY")]
+        Any,
+        [EnumMember(Value = "ALL")]
+        All
     }
 
     public class FileCreatedBodyInput

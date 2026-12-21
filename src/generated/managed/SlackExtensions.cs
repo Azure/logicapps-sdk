@@ -13,17 +13,90 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Slack
     public class SlackActions([ConnectionName] string connectionId)
     {
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "slack")]
-        public IBodyWorkflowAction<SetDNDResponse, ApiConnectionActionConfiguration> SetDND(Expression<Func<string>> numMinutes = null)
+        public IBodyWorkflowAction<SetDndResponse, ApiConnectionActionConfiguration> SetDnd(Expression<Func<string>> numMinutes = null)
         {
             var __workflow_numMinutes = WorkflowExpression.Compile(numMinutes, nameof(numMinutes), required: false);
-            return new DeferredBodyAction<SetDNDResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<SetDndResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/dnd.setSnooze";
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 if (__workflow_numMinutes != null)
                     callPayload.Queries["num_minutes"] = ExpressionConverter.Convert(__workflow_numMinutes);
-                return new ApiConnectionAction<SetDNDResponse>(callPayload);
+                return new ApiConnectionAction<SetDndResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "slack")]
+        public IBodyWorkflowAction<ListMessagesResponse, ApiConnectionActionConfiguration> ListConversationMessages(Expression<Func<string>> channel, Expression<Func<int>> limit = null, Expression<Func<string>> oldest = null, Expression<Func<string>> latest = null, Expression<Func<bool>> inclusive = null, Expression<Func<bool>> includeAllMetadata = null)
+        {
+            var __workflow_channel = WorkflowExpression.Compile(channel, nameof(channel), required: true);
+            var __workflow_limit = WorkflowExpression.Compile(limit, nameof(limit), required: false);
+            var __workflow_oldest = WorkflowExpression.Compile(oldest, nameof(oldest), required: false);
+            var __workflow_latest = WorkflowExpression.Compile(latest, nameof(latest), required: false);
+            var __workflow_inclusive = WorkflowExpression.Compile(inclusive, nameof(inclusive), required: false);
+            var __workflow_includeAllMetadata = WorkflowExpression.Compile(includeAllMetadata, nameof(includeAllMetadata), required: false);
+            return new DeferredBodyAction<ListMessagesResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/conversations.history";
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["channel"] = ExpressionConverter.Convert(__workflow_channel);
+                callPayload.Queries["limit"] = Convert.ToString(100);
+                if (__workflow_limit != null)
+                    callPayload.Queries["limit"] = ExpressionConverter.Convert(__workflow_limit);
+                if (__workflow_oldest != null)
+                    callPayload.Queries["oldest"] = ExpressionConverter.Convert(__workflow_oldest);
+                if (__workflow_latest != null)
+                    callPayload.Queries["latest"] = ExpressionConverter.Convert(__workflow_latest);
+                if (__workflow_inclusive != null)
+                    callPayload.Queries["inclusive"] = ExpressionConverter.Convert(__workflow_inclusive);
+                if (__workflow_includeAllMetadata != null)
+                    callPayload.Queries["include_all_metadata"] = ExpressionConverter.Convert(__workflow_includeAllMetadata);
+                return new ApiConnectionAction<ListMessagesResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "slack")]
+        public IBodyWorkflowAction<ListMessagesResponse, ApiConnectionActionConfiguration> ListMessageReplies(Expression<Func<string>> channel, Expression<Func<string>> ts, Expression<Func<int>> limit = null, Expression<Func<string>> oldest = null, Expression<Func<string>> latest = null, Expression<Func<bool>> inclusive = null)
+        {
+            var __workflow_channel = WorkflowExpression.Compile(channel, nameof(channel), required: true);
+            var __workflow_ts = WorkflowExpression.Compile(ts, nameof(ts), required: true);
+            var __workflow_limit = WorkflowExpression.Compile(limit, nameof(limit), required: false);
+            var __workflow_oldest = WorkflowExpression.Compile(oldest, nameof(oldest), required: false);
+            var __workflow_latest = WorkflowExpression.Compile(latest, nameof(latest), required: false);
+            var __workflow_inclusive = WorkflowExpression.Compile(inclusive, nameof(inclusive), required: false);
+            return new DeferredBodyAction<ListMessagesResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/conversations.replies";
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["channel"] = ExpressionConverter.Convert(__workflow_channel);
+                callPayload.Queries["ts"] = ExpressionConverter.Convert(__workflow_ts);
+                callPayload.Queries["limit"] = Convert.ToString(100);
+                if (__workflow_limit != null)
+                    callPayload.Queries["limit"] = ExpressionConverter.Convert(__workflow_limit);
+                if (__workflow_oldest != null)
+                    callPayload.Queries["oldest"] = ExpressionConverter.Convert(__workflow_oldest);
+                if (__workflow_latest != null)
+                    callPayload.Queries["latest"] = ExpressionConverter.Convert(__workflow_latest);
+                if (__workflow_inclusive != null)
+                    callPayload.Queries["inclusive"] = ExpressionConverter.Convert(__workflow_inclusive);
+                return new ApiConnectionAction<ListMessagesResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "slack")]
+        public IBodyWorkflowAction<GetUserProfileResponse, ApiConnectionActionConfiguration> GetUserProfile(Expression<Func<string>> user)
+        {
+            var __workflow_user = WorkflowExpression.Compile(user, nameof(user), required: true);
+            return new DeferredBodyAction<GetUserProfileResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/users.info";
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["user"] = ExpressionConverter.Convert(__workflow_user);
+                return new ApiConnectionAction<GetUserProfileResponse>(callPayload);
             });
         }
 
@@ -89,6 +162,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Slack
 
     public class SlackTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "slack")]
         public IBodyWorkflowTrigger<OnNewFileResponseItem[], ApiConnectionPollingTriggerConfiguration> OnNewFile(Expression<Func<string>> channel)
         {
             var __workflow_channel = WorkflowExpression.Compile(channel, nameof(channel), required: true);
@@ -103,10 +177,91 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Slack
         }
     }
 
-    public class SetDNDResponse
+    public class SetDndResponse
     {
         [JsonProperty("snooze_enabled")]
         public bool SnoozeEnabled { get; set; }
+    }
+
+    public class ListMessagesResponse
+    {
+        [JsonProperty("value")]
+        public SlackMessage[] Value { get; set; }
+
+        [JsonProperty("@odata.nextLink")]
+        public string NextLink { get; set; }
+    }
+
+    public class SlackMessage
+    {
+        [JsonProperty("ts")]
+        public string MessageId { get; set; }
+
+        [JsonProperty("user")]
+        public string AuthorId { get; set; }
+
+        [JsonProperty("text")]
+        public string MessageText { get; set; }
+
+        [JsonProperty("type")]
+        public string MessageType { get; set; }
+
+        [JsonProperty("thread_ts")]
+        public string ThreadId { get; set; }
+
+        [JsonProperty("reply_count")]
+        public int ReplyCount { get; set; }
+    }
+
+    public class GetUserProfileResponse
+    {
+        [JsonProperty("ok")]
+        public bool Ok { get; set; }
+
+        [JsonProperty("user")]
+        public SlackUser User { get; set; }
+
+        [JsonProperty("error")]
+        public string Error { get; set; }
+    }
+
+    public class SlackUser
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("name")]
+        public string UserName { get; set; }
+
+        [JsonProperty("real_name")]
+        public string RealName { get; set; }
+
+        [JsonProperty("is_bot")]
+        public bool IsBot { get; set; }
+
+        [JsonProperty("deleted")]
+        public bool IsDeactivated { get; set; }
+
+        [JsonProperty("tz")]
+        public string TimeZone { get; set; }
+
+        [JsonProperty("profile")]
+        public SlackUserProfile Profile { get; set; }
+    }
+
+    public class SlackUserProfile
+    {
+        [JsonProperty("display_name")]
+        public string DisplayName { get; set; }
+
+        [JsonProperty("real_name")]
+        public string RealName { get; set; }
+
+        [JsonProperty("email")]
+        public string Email { get; set; }
+
+        [JsonProperty("image_72")]
+        public string AvatarUrl { get; set; }
     }
 
     public class CreateChannelResponse
@@ -122,6 +277,33 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Slack
 
         [JsonProperty("name")]
         public string Name { get; set; }
+
+        [JsonProperty("is_channel")]
+        public bool IsPublicChannel { get; set; }
+
+        [JsonProperty("is_group")]
+        public bool IsPrivateChannel { get; set; }
+
+        [JsonProperty("is_im")]
+        public bool IsDirectMessage { get; set; }
+
+        [JsonProperty("is_mpim")]
+        public bool IsGroupDirectMessage { get; set; }
+
+        [JsonProperty("is_private")]
+        public bool IsPrivate { get; set; }
+
+        [JsonProperty("is_archived")]
+        public bool IsArchived { get; set; }
+
+        [JsonProperty("is_member")]
+        public bool IsMember { get; set; }
+
+        [JsonProperty("user")]
+        public string UserId { get; set; }
+
+        [JsonProperty("num_members")]
+        public int MemberCount { get; set; }
     }
 
     public class JoinChannelResponseV2
@@ -185,6 +367,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Slack
 
         [JsonProperty("text", DefaultValueHandling = DefaultValueHandling.Include)]
         public string MessageText { get; set; }
+
+        [JsonProperty("thread_ts")]
+        public string ParentMessageTimestamp { get; set; }
+
+        [JsonProperty("reply_broadcast")]
+        public bool? BroadcastToChannel { get; set; }
 
         [JsonProperty("username")]
         public string BotName { get; set; }

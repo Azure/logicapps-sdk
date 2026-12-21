@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Receptful
 
     public class ReceptfulTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "receptful")]
         public IBodyWorkflowTrigger<VisitEventsResponse, ApiConnectionPollingTriggerConfiguration> VisitEvents(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

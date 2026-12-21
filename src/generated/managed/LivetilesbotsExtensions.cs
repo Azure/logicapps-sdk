@@ -141,6 +141,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Livetilesbots
 
     public class LivetilesbotsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "livetilesbots")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> IntentRecognized(Expression<Func<SubscriptionInput>> subscription)
         {
             var __workflow_subscription = WorkflowExpression.Compile(subscription, nameof(subscription), required: true);

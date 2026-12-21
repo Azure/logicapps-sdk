@@ -118,6 +118,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Rowshare
 
     public class RowshareTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "rowshare")]
         public IBodyWorkflowTrigger<NewOrUpdatedRowResponse, ApiConnectionPollingTriggerConfiguration> NewOrUpdatedRow(Expression<Func<string>> listId)
         {
             var __workflow_listId = WorkflowExpression.Compile(listId, nameof(listId), required: true);
@@ -131,6 +132,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Rowshare
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "rowshare")]
         public IBodyWorkflowTrigger<RowStatusChangedResponse, ApiConnectionPollingTriggerConfiguration> RowStatusChanged(Expression<Func<RowStatusChangedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -144,6 +146,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Rowshare
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "rowshare")]
         public IBodyWorkflowTrigger<ColumnChangedResponse, ApiConnectionPollingTriggerConfiguration> ColumnChanged(Expression<Func<ColumnChangedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -157,6 +160,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Rowshare
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "rowshare")]
         public IBodyWorkflowTrigger<NewRowResponse, ApiConnectionPollingTriggerConfiguration> NewRow(Expression<Func<string>> listId)
         {
             var __workflow_listId = WorkflowExpression.Compile(listId, nameof(listId), required: true);

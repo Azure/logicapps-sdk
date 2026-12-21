@@ -187,6 +187,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Alkymi
 
     public class AlkymiTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "alkymi")]
         public IBodyWorkflowTrigger<WebHookCreatedResponse, ApiConnectionPollingTriggerConfiguration> EventListener(Expression<Func<BodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);

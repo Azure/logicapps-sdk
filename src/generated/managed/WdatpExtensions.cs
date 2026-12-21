@@ -532,6 +532,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Wdatp
 
     public class WdatpTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "wdatp")]
         public IBodyWorkflowTrigger<WebHookSubscriptionTableEntity, ApiConnectionPollingTriggerConfiguration> WebHooksCreateWebHook()
         {
             return new DeferredBodyTrigger<WebHookSubscriptionTableEntity, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -544,6 +545,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Wdatp
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "wdatp")]
         public IBodyWorkflowTrigger<OnNewRemediationActivityResponse, ApiConnectionPollingTriggerConfiguration> OnNewRemediationActivity()
         {
             return new DeferredBodyTrigger<OnNewRemediationActivityResponse, ApiConnectionPollingTriggerConfiguration>(() =>

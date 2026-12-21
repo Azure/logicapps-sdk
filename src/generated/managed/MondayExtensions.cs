@@ -297,6 +297,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
 
     public class MondayTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookCreateItem(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -310,6 +311,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookCreateUpdate(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -323,6 +325,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookChangeName(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -336,6 +339,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookChangeSubitemName(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -349,6 +353,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookCreateSubitem(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -362,6 +367,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookColumnChanges(Expression<Func<WebhookColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -375,6 +381,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookAnyColumnChanges(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -388,6 +395,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Monday
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "monday")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> WebhookSubitemColumnChanges(Expression<Func<WebhookAnyColumnChangesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

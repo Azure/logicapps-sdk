@@ -114,6 +114,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Uservoice
 
     public class UservoiceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "uservoice")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnNewItems(Expression<Func<string>> table, Expression<Func<string>> filter = null, Expression<Func<string>> orderby = null, Expression<Func<int>> skip = null, Expression<Func<int>> top = null)
         {
             var __workflow_table = WorkflowExpression.Compile(table, nameof(table), required: true);
@@ -138,6 +139,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Uservoice
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "uservoice")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnUpdatedItems(Expression<Func<string>> table, Expression<Func<string>> filter = null, Expression<Func<string>> orderby = null, Expression<Func<int>> skip = null, Expression<Func<int>> top = null)
         {
             var __workflow_table = WorkflowExpression.Compile(table, nameof(table), required: true);

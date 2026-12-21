@@ -88,6 +88,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Motawordtranslations
 
     public class MotawordtranslationsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "motawordtranslations")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenTranslationProjectCompleted(Expression<Func<int>> projectId)
         {
             var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);

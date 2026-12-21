@@ -1086,6 +1086,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
 
     public class ServiceBusTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<ReceiveQueueMessagesOutputItem[], ReceiveQueueMessagesTriggerConfiguration> ReceiveQueueMessages(Expression<Func<string>> queueName, Expression<Func<bool>> isSessionsEnabled = null, Expression<Func<double>> maxMessageBatchSize = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -1118,6 +1119,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<ReceiveTopicMessagesOutputItem[], ReceiveTopicMessagesTriggerConfiguration> ReceiveTopicMessages(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<bool>> isSessionsEnabled = null, Expression<Func<double>> maxMessageBatchSize = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
@@ -1152,12 +1154,13 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
-        public IWorkflowTrigger<ReceiveQueueMessagesForReplicationTriggerConfiguration> ReceiveQueueMessagesForReplication(Expression<Func<string>> queueName, Expression<Func<bool>> isSessionsEnabled = null, Expression<Func<double>> maxMessageBatchSize = null)
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
+        public IBodyWorkflowTrigger<JToken, ReceiveQueueMessagesForReplicationTriggerConfiguration> ReceiveQueueMessagesForReplication(Expression<Func<string>> queueName, Expression<Func<bool>> isSessionsEnabled = null, Expression<Func<double>> maxMessageBatchSize = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
             var __workflow_isSessionsEnabled = WorkflowExpression.Compile(isSessionsEnabled, nameof(isSessionsEnabled), required: false);
             var __workflow_maxMessageBatchSize = WorkflowExpression.Compile(maxMessageBatchSize, nameof(maxMessageBatchSize), required: false);
-            return new DeferredWorkflowTrigger<ReceiveQueueMessagesForReplicationTriggerConfiguration>(() =>
+            return new DeferredBodyTrigger<JToken, ReceiveQueueMessagesForReplicationTriggerConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["queueName"] = ExpressionConverter.ConvertO(__workflow_queueName);
@@ -1180,17 +1183,18 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/serviceBus", operationId: "receiveQueueMessagesForReplication", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderTrigger<ReceiveQueueMessagesForReplicationTriggerConfiguration>(serviceProviderInput);
+                return new ServiceProviderBodyTrigger<JToken, ReceiveQueueMessagesForReplicationTriggerConfiguration>(serviceProviderInput);
             });
         }
 
-        public IWorkflowTrigger<ReceiveTopicMessagesForReplicationTriggerConfiguration> ReceiveTopicMessagesForReplication(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<bool>> isSessionsEnabled = null, Expression<Func<double>> maxMessageBatchSize = null)
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
+        public IBodyWorkflowTrigger<JToken, ReceiveTopicMessagesForReplicationTriggerConfiguration> ReceiveTopicMessagesForReplication(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<bool>> isSessionsEnabled = null, Expression<Func<double>> maxMessageBatchSize = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
             var __workflow_subscriptionName = WorkflowExpression.Compile(subscriptionName, nameof(subscriptionName), required: true);
             var __workflow_isSessionsEnabled = WorkflowExpression.Compile(isSessionsEnabled, nameof(isSessionsEnabled), required: false);
             var __workflow_maxMessageBatchSize = WorkflowExpression.Compile(maxMessageBatchSize, nameof(maxMessageBatchSize), required: false);
-            return new DeferredWorkflowTrigger<ReceiveTopicMessagesForReplicationTriggerConfiguration>(() =>
+            return new DeferredBodyTrigger<JToken, ReceiveTopicMessagesForReplicationTriggerConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["topicName"] = ExpressionConverter.ConvertO(__workflow_topicName);
@@ -1214,10 +1218,11 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/serviceBus", operationId: "receiveTopicMessagesForReplication", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderTrigger<ReceiveTopicMessagesForReplicationTriggerConfiguration>(serviceProviderInput);
+                return new ServiceProviderBodyTrigger<JToken, ReceiveTopicMessagesForReplicationTriggerConfiguration>(serviceProviderInput);
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<PeekLockQueueMessagesV2OutputItem[], PeekLockQueueMessagesV2TriggerConfiguration> PeekLockQueueMessagesV2(Expression<Func<string>> queueName, Expression<Func<double>> maxMessageBatchSize = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -1240,6 +1245,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<PeekLockTopicMessagesV2OutputItem[], PeekLockTopicMessagesV2TriggerConfiguration> PeekLockTopicMessagesV2(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<double>> maxMessageBatchSize = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
@@ -1264,6 +1270,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<OnNewMessagesFromQueueSessionOutputItem[], OnNewMessagesFromQueueSessionTriggerConfiguration> OnNewMessagesFromQueueSession(Expression<Func<string>> queueName, Expression<Func<string>> sessionId = null, Expression<Func<int>> maxMessages = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -1292,6 +1299,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<OnNewMessagesFromTopicSessionOutputItem[], OnNewMessagesFromTopicSessionTriggerConfiguration> OnNewMessagesFromTopicSession(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<string>> sessionId = null, Expression<Func<int>> maxMessages = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
@@ -1322,6 +1330,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<OnSingleNewMessageFromQueueSessionOutput, OnSingleNewMessageFromQueueSessionTriggerConfiguration> OnSingleNewMessageFromQueueSession(Expression<Func<string>> queueName, Expression<Func<string>> sessionId = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -1344,6 +1353,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ServiceBus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "serviceBus")]
         public IBodyWorkflowTrigger<OnSingleNewMessageFromTopicSessionOutput, OnSingleNewMessageFromTopicSessionTriggerConfiguration> OnSingleNewMessageFromTopicSession(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<string>> sessionId = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);

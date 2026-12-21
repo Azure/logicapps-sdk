@@ -76,6 +76,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Docugami
 
     public class DocugamiTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "docugami")]
         public IBodyWorkflowTrigger<RegisterWebhookResponse, ApiConnectionPollingTriggerConfiguration> RegisterWebhook(Expression<Func<string>> xDocugamiOrganizationId, Expression<Func<BodyInput>> body)
         {
             var __workflow_xDocugamiOrganizationId = WorkflowExpression.Compile(xDocugamiOrganizationId, nameof(xDocugamiOrganizationId), required: true);

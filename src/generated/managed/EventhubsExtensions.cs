@@ -50,6 +50,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventhubs
 
     public class EventhubsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eventhubs")]
         public IBodyWorkflowTrigger<Event[], ApiConnectionPollingTriggerConfiguration> OnNewEvents(Expression<Func<string>> eventHubName, Expression<Func<string>> contentType = null, Expression<Func<string>> contentSchema = null, Expression<Func<string>> consumerGroupName = null, Expression<Func<string>> minimumPartitionKey = null, Expression<Func<string>> maximumPartitionKey = null, Expression<Func<int>> maximumEventsCount = null)
         {
             var __workflow_eventHubName = WorkflowExpression.Compile(eventHubName, nameof(eventHubName), required: true);
@@ -108,7 +109,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventhubs
     public class SystemProperties
     {
         [JsonProperty("EnqueuedTimeUtc")]
-        public string EnqueuedTimeInUTC { get; set; }
+        public string EnqueuedTimeInUtc { get; set; }
         public string Offset { get; set; }
         public string PartitionKey { get; set; }
         public int SequenceNumber { get; set; }

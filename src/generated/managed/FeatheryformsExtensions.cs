@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Featheryforms
 
     public class FeatheryformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "featheryforms")]
         public IBodyWorkflowTrigger<FormCompletionResponse, ApiConnectionPollingTriggerConfiguration> FormCompletion(Expression<Func<string>> formKey)
         {
             var __workflow_formKey = WorkflowExpression.Compile(formKey, nameof(formKey), required: true);
@@ -29,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Featheryforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "featheryforms")]
         public IBodyWorkflowTrigger<DataReceivedResponse, ApiConnectionPollingTriggerConfiguration> DataReceived(Expression<Func<string>> formKey)
         {
             var __workflow_formKey = WorkflowExpression.Compile(formKey, nameof(formKey), required: true);
@@ -42,6 +44,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Featheryforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "featheryforms")]
         public IBodyWorkflowTrigger<NewFileResponse, ApiConnectionPollingTriggerConfiguration> NewFile(Expression<Func<string>> formKey)
         {
             var __workflow_formKey = WorkflowExpression.Compile(formKey, nameof(formKey), required: true);

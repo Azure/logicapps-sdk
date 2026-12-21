@@ -284,6 +284,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sql
 
     public class SqlTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sql")]
         public IBodyWorkflowTrigger<JToken[], WhenARowIsUpdatedTriggerConfiguration> WhenARowIsUpdated(Expression<Func<string>> tableName)
         {
             var __workflow_tableName = WorkflowExpression.Compile(tableName, nameof(tableName), required: true);
@@ -300,6 +301,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sql
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sql")]
         public IBodyWorkflowTrigger<JToken[], WhenARowIsDeletedTriggerConfiguration> WhenARowIsDeleted(Expression<Func<string>> tableName)
         {
             var __workflow_tableName = WorkflowExpression.Compile(tableName, nameof(tableName), required: true);
@@ -316,6 +318,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sql
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sql")]
         public IBodyWorkflowTrigger<JToken[], WhenARowIsInsertedTriggerConfiguration> WhenARowIsInserted(Expression<Func<string>> tableName)
         {
             var __workflow_tableName = WorkflowExpression.Compile(tableName, nameof(tableName), required: true);
@@ -332,6 +335,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sql
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sql")]
         public IBodyWorkflowTrigger<JToken[], WhenARowIsModifiedTriggerConfiguration> WhenARowIsModified(Expression<Func<string>> tableName)
         {
             var __workflow_tableName = WorkflowExpression.Compile(tableName, nameof(tableName), required: true);

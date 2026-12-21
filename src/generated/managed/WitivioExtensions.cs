@@ -120,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Witivio
 
     public class WitivioTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "witivio")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookTrigger(Expression<Func<string>> licenceId, Expression<Func<string>> botId, Expression<Func<string>> language, Expression<Func<string>> profileId, Expression<Func<string>> questionId)
         {
             var __workflow_licenceId = WorkflowExpression.Compile(licenceId, nameof(licenceId), required: true);
@@ -139,6 +140,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Witivio
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "witivio")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookEscalationTrigger(Expression<Func<string>> licenceId, Expression<Func<string>> botId, Expression<Func<string>> language, Expression<Func<string>> profileId, Expression<Func<string>> escalationId)
         {
             var __workflow_licenceId = WorkflowExpression.Compile(licenceId, nameof(licenceId), required: true);

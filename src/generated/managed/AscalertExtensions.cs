@@ -16,7 +16,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ascalert
 
     public class AscalertTriggers([ConnectionName] string connectionId)
     {
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ASCAlertTriggerSubscribe()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ascalert")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AscAlertTriggerSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {

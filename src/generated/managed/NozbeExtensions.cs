@@ -104,6 +104,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nozbe
 
     public class NozbeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nozbe")]
         public IBodyWorkflowTrigger<PollNewTasksResponseItem[], ApiConnectionPollingTriggerConfiguration> PollNewTasks(Expression<Func<string>> projectId = null, Expression<Func<string>> responsibleId = null)
         {
             var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: false);
@@ -122,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nozbe
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nozbe")]
         public IBodyWorkflowTrigger<PollUpdatedTasksResponseItem[], ApiConnectionPollingTriggerConfiguration> PollUpdatedTasks(Expression<Func<string>> projectId = null, Expression<Func<string>> responsibleId = null)
         {
             var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: false);

@@ -85,6 +85,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Groupmgr
 
     public class GroupmgrTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "groupmgr")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupMgrGroupRequested(Expression<Func<GroupMgrGroupRequestedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -98,6 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Groupmgr
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "groupmgr")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupMgrGroupCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -110,6 +112,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Groupmgr
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "groupmgr")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupMgrGroupUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -122,6 +125,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Groupmgr
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "groupmgr")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupMgrGroupDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

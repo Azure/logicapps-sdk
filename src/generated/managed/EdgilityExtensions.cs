@@ -41,6 +41,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Edgility
 
     public class EdgilityTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "edgility")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> InboundMessage(Expression<Func<ConfigInput>> config)
         {
             var __workflow_config = WorkflowExpression.Compile(config, nameof(config), required: true);

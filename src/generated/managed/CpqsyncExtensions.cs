@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cpqsync
 
     public class CpqsyncTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cpqsync")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ProductUpdated(Expression<Func<string>> tenantId)
         {
             var __workflow_tenantId = WorkflowExpression.Compile(tenantId, nameof(tenantId), required: true);
@@ -31,6 +32,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cpqsync
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cpqsync")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ProductCreated(Expression<Func<string>> tenantId)
         {
             var __workflow_tenantId = WorkflowExpression.Compile(tenantId, nameof(tenantId), required: true);

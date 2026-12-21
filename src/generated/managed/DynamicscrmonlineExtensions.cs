@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dynamicscrmonline
 
     public class DynamicscrmonlineTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dynamicscrmonline")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnNewItems(Expression<Func<string>> dataset, Expression<Func<string>> table)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);

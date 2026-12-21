@@ -115,6 +115,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Boldsign
 
     public class BoldsignTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "boldsign")]
         public IBodyWorkflowTrigger<AddWebHooksResponse, ApiConnectionPollingTriggerConfiguration> WebHooks(Expression<Func<EventsInput>> events, Expression<Func<BodyInput>> body)
         {
             var __workflow_events = WorkflowExpression.Compile(events, nameof(events), required: true);

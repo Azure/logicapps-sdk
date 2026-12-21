@@ -87,6 +87,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Sparkpost
 
     public class SparkpostTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "sparkpost")]
         public IBodyWorkflowTrigger<ListRecipientListsResponse, ApiConnectionPollingTriggerConfiguration> OnNewRecipientList()
         {
             return new DeferredBodyTrigger<ListRecipientListsResponse, ApiConnectionPollingTriggerConfiguration>(() =>

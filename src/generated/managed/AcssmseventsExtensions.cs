@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acssmsevents
 
     public class AcssmseventsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acssmsevents")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateSmsReceivedEventSubscription(Expression<Func<string>> subscriptionId, Expression<Func<string>> resourceGroupName, Expression<Func<string>> resourceName, Expression<Func<BodyInput>> body)
         {
             var __workflow_subscriptionId = WorkflowExpression.Compile(subscriptionId, nameof(subscriptionId), required: true);
@@ -70,7 +71,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acssmsevents
     public class BodyInputPropertiesTypeDestinationTypePropertiesType
     {
         [JsonProperty("endpointUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string EndpointURL { get; set; } = "#{listCallbackUrl()}";
+        internal string EndpointUrl { get; set; } = "#{listCallbackUrl()}";
     }
 
     public class BodyInputPropertiesTypeFilterType

@@ -101,6 +101,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Amazons3
 
     public class Amazons3Triggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "amazons3")]
         public IBodyWorkflowTrigger<S3ObjectDeepMetadata, ApiConnectionPollingTriggerConfiguration> OnObjectUpdate(Expression<Func<string>> bucketName, Expression<Func<string>> objectKey, Expression<Func<string>> bucketRegion = null)
         {
             var __workflow_bucketName = WorkflowExpression.Compile(bucketName, nameof(bucketName), required: true);

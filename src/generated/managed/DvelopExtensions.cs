@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dvelop
 
     public class DvelopTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dvelop")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> DynamicWebhookTrigger(Expression<Func<string>> triggerId, Expression<Func<BodyInput>> body)
         {
             var __workflow_triggerId = WorkflowExpression.Compile(triggerId, nameof(triggerId), required: true);

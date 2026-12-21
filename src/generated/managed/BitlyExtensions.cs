@@ -29,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Bitly
 
     public class BitlyTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "bitly")]
         public IBodyWorkflowTrigger<OnBitlinkCreatedResponse, ApiConnectionPollingTriggerConfiguration> OnBitlinkCreated(Expression<Func<string>> id)
         {
             var __workflow_id = WorkflowExpression.Compile(id, nameof(id), required: true);
@@ -45,21 +46,21 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Bitly
     public class BitlinkV2
     {
         [JsonProperty("link")]
-        public string URL { get; set; }
+        public string Url { get; set; }
 
         [JsonProperty("long_url")]
-        public string LongURL { get; set; }
+        public string LongUrl { get; set; }
     }
 
     public class BodyInput
     {
-        public BodyInput(string uRL)
+        public BodyInput(string url)
         {
-            this.URL = uRL;
+            this.Url = url;
         }
 
         [JsonProperty("long_url", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string URL { get; set; }
+        public string Url { get; set; }
     }
 
     public class OnBitlinkCreatedResponse

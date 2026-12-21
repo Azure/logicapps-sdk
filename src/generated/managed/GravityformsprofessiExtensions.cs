@@ -225,6 +225,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
 
     public class GravityformsprofessiTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnEntryUpdate(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -238,6 +239,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnFormSubmission(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -251,6 +253,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnEntryUpdateStatus(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -264,6 +267,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnEntryDelete(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -277,6 +281,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnPaymentAction(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -290,6 +295,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnNoteAdded(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -303,6 +309,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gravityformsprofessi
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gravityformsprofessi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerOnEntryEntryApprovalUpdate(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

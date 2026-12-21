@@ -208,6 +208,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Azurequeues
 
     public class AzurequeuesTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "azurequeues")]
         public IBodyWorkflowTrigger<ReceiveQueueMessagesOutput, ReceiveQueueMessagesTriggerConfiguration> ReceiveQueueMessages(Expression<Func<object>> queueName)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -224,6 +225,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Azurequeues
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "azurequeues")]
         public IBodyWorkflowTrigger<int, SpecifiedNumberOfMessagesAvailableTriggerConfiguration> SpecifiedNumberOfMessagesAvailable(Expression<Func<object>> queueName, Expression<Func<int>> threshold)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);

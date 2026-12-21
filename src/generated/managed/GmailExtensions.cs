@@ -87,6 +87,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gmail
 
     public class GmailTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gmail")]
         public IBodyWorkflowTrigger<DetailedReceiveMessage, ApiConnectionPollingTriggerConfiguration> OnNewEmail(Expression<Func<string>> label = null, Expression<Func<string>> to = null, Expression<Func<string>> from = null, Expression<Func<string>> subject = null, Expression<Func<ImportanceInput>> importance = null, Expression<Func<StarredInput>> starred = null, Expression<Func<bool>> fetchOnlyWithAttachments = null, Expression<Func<bool>> includeAttachments = null)
         {
             var __workflow_label = WorkflowExpression.Compile(label, nameof(label), required: false);
@@ -131,30 +132,22 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gmail
     public class DetailedReceiveMessage
     {
         public string From { get; set; }
-
-        [JsonProperty("SenderName")]
-        public string SenderSName { get; set; }
+        public string SenderName { get; set; }
         public string To { get; set; }
 
         [JsonProperty("Cc")]
         public string CC { get; set; }
-
-        [JsonProperty("Bcc")]
-        public string BCC { get; set; }
+        public string Bcc { get; set; }
         public string Subject { get; set; }
         public string Body { get; set; }
         public string Snippet { get; set; }
-
-        [JsonProperty("LabelIds")]
-        public string[] LabelIDs { get; set; }
+        public string[] LabelIds { get; set; }
 
         [JsonProperty("DateTimeReceived")]
         public string ReceivedDateTime { get; set; }
         public int EstimatedSize { get; set; }
         public bool IsRead { get; set; }
-
-        [JsonProperty("IsHtml")]
-        public bool IsHTML { get; set; }
+        public bool IsHtml { get; set; }
         public bool HasAttachments { get; set; }
         public GetEmailAttachmentResponse[] Attachments { get; set; }
 
@@ -178,9 +171,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gmail
 
         [JsonProperty("Cc")]
         public string CC { get; set; }
-
-        [JsonProperty("Bcc")]
-        public string BCC { get; set; }
+        public string Bcc { get; set; }
         public string Subject { get; set; }
         public string Body { get; set; }
         public bool? ReplyAll { get; set; }
@@ -224,9 +215,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gmail
 
         [JsonProperty("Cc")]
         public string CC { get; set; }
-
-        [JsonProperty("Bcc")]
-        public string BCC { get; set; }
+        public string Bcc { get; set; }
         public string Subject { get; set; }
         public string Body { get; set; }
         public EmailMessageInputImportanceType? Importance { get; set; }

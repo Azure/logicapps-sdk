@@ -217,6 +217,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
 
     public class InstapaperTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration> OnBookmarkAdded(Expression<Func<string>> folderId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -230,6 +231,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<int[], ApiConnectionPollingTriggerConfiguration> OnBookmarkRemoved(Expression<Func<string>> folderId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -243,6 +245,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration> OnBookmarkArchived()
         {
             return new DeferredBodyTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -254,6 +257,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration> OnBookmarkLiked()
         {
             return new DeferredBodyTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -265,6 +269,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<FoldersResponse, ApiConnectionPollingTriggerConfiguration> OnFolderCreated()
         {
             return new DeferredBodyTrigger<FoldersResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -276,6 +281,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration> OnBookmarkProgressUpdated(Expression<Func<string>> folderId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -289,6 +295,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<BookmarksResponse, ApiConnectionPollingTriggerConfiguration> OnBookmarkProgressRead(Expression<Func<string>> folderId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -302,6 +309,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Instapaper
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "instapaper")]
         public IBodyWorkflowTrigger<HighlighstResponse, ApiConnectionPollingTriggerConfiguration> OnHighlightAdded(Expression<Func<string>> folderId, Expression<Func<string>> bookmarkId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);

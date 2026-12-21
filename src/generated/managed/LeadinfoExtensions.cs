@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leadinfo
 
     public class LeadinfoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "leadinfo")]
         public IBodyWorkflowTrigger<TriggerCompanyResponse, ApiConnectionPollingTriggerConfiguration> TriggerCompany()
         {
             return new DeferredBodyTrigger<TriggerCompanyResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -29,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leadinfo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "leadinfo")]
         public IBodyWorkflowTrigger<ShareContactResponse, ApiConnectionPollingTriggerConfiguration> ShareContact()
         {
             return new DeferredBodyTrigger<ShareContactResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -42,6 +44,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leadinfo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "leadinfo")]
         public IBodyWorkflowTrigger<TriggerContactResponse, ApiConnectionPollingTriggerConfiguration> TriggerContact()
         {
             return new DeferredBodyTrigger<TriggerContactResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -55,6 +58,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leadinfo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "leadinfo")]
         public IBodyWorkflowTrigger<ShareCompanyResponse, ApiConnectionPollingTriggerConfiguration> ShareCompany()
         {
             return new DeferredBodyTrigger<ShareCompanyResponse, ApiConnectionPollingTriggerConfiguration>(() =>

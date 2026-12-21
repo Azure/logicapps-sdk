@@ -13,6 +13,56 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
     public class AvepointcloudgovernanceActions([ConnectionName] string connectionId)
     {
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
+        public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> FlowGetDynamicRequest(Expression<Func<string>> servicesId, Expression<Func<string>> requestId)
+        {
+            var __workflow_servicesId = WorkflowExpression.Compile(servicesId, nameof(servicesId), required: true);
+            var __workflow_requestId = WorkflowExpression.Compile(requestId, nameof(requestId), required: true);
+            return new DeferredBodyAction<JToken, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/flow/dynamic/request/{0}", __workflow_requestId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["servicesId"] = ExpressionConverter.Convert(__workflow_servicesId);
+                return new ApiConnectionAction<JToken>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
+        public IBodyWorkflowAction<string, ApiConnectionActionConfiguration> FlowSubmitDynamicRequest(Expression<Func<string>> servicesId, Expression<Func<object>> body)
+        {
+            var __workflow_servicesId = WorkflowExpression.Compile(servicesId, nameof(servicesId), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<string, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/flow/dynamic/request";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["servicesId"] = ExpressionConverter.Convert(__workflow_servicesId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<string>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> FlowUpdateDynamicRequest(Expression<Func<string>> servicesId, Expression<Func<string>> galleryName, Expression<Func<string>> requestId, Expression<Func<object>> body)
+        {
+            var __workflow_servicesId = WorkflowExpression.Compile(servicesId, nameof(servicesId), required: true);
+            var __workflow_galleryName = WorkflowExpression.Compile(galleryName, nameof(galleryName), required: true);
+            var __workflow_requestId = WorkflowExpression.Compile(requestId, nameof(requestId), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/flow/dynamic/request/{0}/update", __workflow_requestId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["servicesId"] = ExpressionConverter.Convert(__workflow_servicesId);
+                callPayload.Queries["galleryName"] = ExpressionConverter.Convert(__workflow_galleryName);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> FlowGetOffice365Setting(Expression<Func<string>> actionType, Expression<Func<object>> body)
         {
             var __workflow_actionType = WorkflowExpression.Compile(actionType, nameof(actionType), required: true);
@@ -163,6 +213,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
 
     public class AvepointcloudgovernanceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForCommon(Expression<Func<string>> flowTriggerType)
         {
             var __workflow_flowTriggerType = WorkflowExpression.Compile(flowTriggerType, nameof(flowTriggerType), required: true);
@@ -177,6 +228,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForErrorTaskCreated()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -189,6 +241,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForErrorTaskRetried()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -201,6 +254,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForRequestCancelled()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -213,6 +267,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForRequestCompleted()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -225,6 +280,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForRequestSubmitted()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -237,6 +293,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForTaskApproved()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -249,6 +306,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForFullyAutoImportCompleted()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -261,6 +319,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForConfirmDetailCompleted()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -273,6 +332,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForTaskCreated()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -285,6 +345,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForTaskRejected()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -297,6 +358,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForRenewalTaskCompleted()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -309,6 +371,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForRenewalTaskException()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -321,6 +384,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForRenewalTaskOverdue()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -333,6 +397,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Avepointcloudgovernance
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "avepointcloudgovernance")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> FlowCreateHookForErrorTaskSkipped()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>

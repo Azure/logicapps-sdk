@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Medium
 
     public class MediumTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "medium")]
         public IBodyWorkflowTrigger<Publications, ApiConnectionPollingTriggerConfiguration> TriggerPublicationAdded()
         {
             return new DeferredBodyTrigger<Publications, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -46,7 +47,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Medium
         public string Description { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
 
         [JsonProperty("imageUrl")]
         public string ImageUrl { get; set; }

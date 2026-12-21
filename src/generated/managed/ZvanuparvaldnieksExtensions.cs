@@ -160,6 +160,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
 
     public class ZvanuparvaldnieksTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetCallRecordingsResponse, ApiConnectionPollingTriggerConfiguration> GetCallRecordings(Expression<Func<int>> recordId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null, Expression<Func<string>> destination = null, Expression<Func<string>> source = null, Expression<Func<string>> direction = null, Expression<Func<int>> contactId = null, Expression<Func<string>> dateFrom = null, Expression<Func<string>> dateTo = null)
         {
             var __workflow_recordId = WorkflowExpression.Compile(recordId, nameof(recordId), required: false);
@@ -199,6 +200,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetCallHistoryResponse, ApiConnectionPollingTriggerConfiguration> GetCallHistory(Expression<Func<int>> callId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null, Expression<Func<string>> destination = null, Expression<Func<string>> source = null, Expression<Func<string>> direction = null, Expression<Func<int>> contactId = null, Expression<Func<string>> dateFrom = null, Expression<Func<string>> dateTo = null)
         {
             var __workflow_callId = WorkflowExpression.Compile(callId, nameof(callId), required: false);
@@ -238,6 +240,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetVoicemailBoxesResponse, ApiConnectionPollingTriggerConfiguration> GetVoicemailBoxes(Expression<Func<int>> boxId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null)
         {
             var __workflow_boxId = WorkflowExpression.Compile(boxId, nameof(boxId), required: false);
@@ -259,6 +262,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetVoicemailsResponse, ApiConnectionPollingTriggerConfiguration> GetVoicemails(Expression<Func<int>> voicemailId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null, Expression<Func<string>> source = null, Expression<Func<int>> contactId = null, Expression<Func<int>> boxId = null, Expression<Func<string>> dateFrom = null, Expression<Func<string>> dateTo = null)
         {
             var __workflow_voicemailId = WorkflowExpression.Compile(voicemailId, nameof(voicemailId), required: false);
@@ -295,6 +299,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetAudioPromptsResponse, ApiConnectionPollingTriggerConfiguration> GetAudioPrompts(Expression<Func<int>> promptId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null)
         {
             var __workflow_promptId = WorkflowExpression.Compile(promptId, nameof(promptId), required: false);
@@ -316,6 +321,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetVoipEndpointsResponse, ApiConnectionPollingTriggerConfiguration> GetVoipEndpoints(Expression<Func<int>> endpointId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null)
         {
             var __workflow_endpointId = WorkflowExpression.Compile(endpointId, nameof(endpointId), required: false);
@@ -337,6 +343,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<CallConnectedResponse, ApiConnectionPollingTriggerConfiguration> CallConnected()
         {
             return new DeferredBodyTrigger<CallConnectedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -349,6 +356,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<CallCompletedResponse, ApiConnectionPollingTriggerConfiguration> CallCompleted()
         {
             return new DeferredBodyTrigger<CallCompletedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -361,6 +369,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<VoicemailCreatedResponse, ApiConnectionPollingTriggerConfiguration> VoicemailCreated()
         {
             return new DeferredBodyTrigger<VoicemailCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -373,6 +382,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<VoicemailDeletedResponse, ApiConnectionPollingTriggerConfiguration> VoicemailDeleted()
         {
             return new DeferredBodyTrigger<VoicemailDeletedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -385,6 +395,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<LostCallerAddedResponse, ApiConnectionPollingTriggerConfiguration> LostCallerAdded()
         {
             return new DeferredBodyTrigger<LostCallerAddedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -397,6 +408,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<LostCallerUpdatedResponse, ApiConnectionPollingTriggerConfiguration> LostCallerUpdated()
         {
             return new DeferredBodyTrigger<LostCallerUpdatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -409,6 +421,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<LostCallerRemovedResponse, ApiConnectionPollingTriggerConfiguration> LostCallerRemoved()
         {
             return new DeferredBodyTrigger<LostCallerRemovedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -421,6 +434,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<CallRecordedResponse, ApiConnectionPollingTriggerConfiguration> CallRecorded()
         {
             return new DeferredBodyTrigger<CallRecordedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -433,6 +447,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<CallTransferedResponse, ApiConnectionPollingTriggerConfiguration> CallTransfered()
         {
             return new DeferredBodyTrigger<CallTransferedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -445,6 +460,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<CallStartedResponse, ApiConnectionPollingTriggerConfiguration> CallStarted()
         {
             return new DeferredBodyTrigger<CallStartedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -457,6 +473,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetGroupsResponse, ApiConnectionPollingTriggerConfiguration> GetGroups(Expression<Func<int>> groupId = null, Expression<Func<int>> contactId = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: false);
@@ -481,6 +498,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zvanuparvaldnieks")]
         public IBodyWorkflowTrigger<GetContactsResponse, ApiConnectionPollingTriggerConfiguration> GetContacts(Expression<Func<int>> limit = null, Expression<Func<int>> offset = null, Expression<Func<int>> contactId = null)
         {
             var __workflow_limit = WorkflowExpression.Compile(limit, nameof(limit), required: false);
@@ -668,7 +686,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
         public int ContactId { get; set; }
 
         [JsonProperty("recordingURL")]
-        public string RecordingURL { get; set; }
+        public string RecordingUrl { get; set; }
     }
 
     public class GetCallHistoryItemByIdResponse
@@ -797,7 +815,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
         public string VoicemailBoxName { get; set; }
 
         [JsonProperty("messageURL")]
-        public string MessageURL { get; set; }
+        public string MessageUrl { get; set; }
     }
 
     public class GetAudioPromptByIdResponse
@@ -980,7 +998,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
         public int ContactId { get; set; }
 
         [JsonProperty("recordingURL")]
-        public string RecordingURL { get; set; }
+        public string RecordingUrl { get; set; }
     }
 
     public class GetCallHistoryResponse
@@ -1109,7 +1127,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zvanuparvaldnieks
         public string VoicemailBoxName { get; set; }
 
         [JsonProperty("messageURL")]
-        public string MessageURL { get; set; }
+        public string MessageUrl { get; set; }
     }
 
     public class GetAudioPromptsResponse

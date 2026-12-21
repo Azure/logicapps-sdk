@@ -550,6 +550,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
 
     public class MaximizercrmTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<AbEntryTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerAbEntryUpdated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -563,6 +564,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<AbEntryTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerAbEntryCreated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -576,6 +578,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<AbEntryTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerAbEntryDateNotification(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -589,6 +592,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<AppointmentTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerAppointmentUpdated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -602,6 +606,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<AppointmentTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerAppointmentCreated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -615,6 +620,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<AppointmentTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerAppointmentDateNotification(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -628,6 +634,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<CaseTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerCaseUpdated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -641,6 +648,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<CaseTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerCaseDateNotification(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -654,6 +662,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<CaseTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerCaseCreated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -667,6 +676,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<HotlistTaskTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerHTaskCreated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -680,6 +690,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<LeadTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerLeadDateNotification(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -693,6 +704,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<LeadTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerLeadUpdated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -706,6 +718,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<LeadTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerLeadCreated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -719,6 +732,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<WebhookCreated, ApiConnectionPollingTriggerConfiguration> WebhookOppStageChanged(Expression<Func<object>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -733,6 +747,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<OpportunityTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerOppCreated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -746,6 +761,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<OpportunityTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerOppUpdated(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -759,6 +775,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "maximizercrm")]
         public IBodyWorkflowTrigger<OpportunityTriggerSchema, ApiConnectionPollingTriggerConfiguration> TriggerOpportunityDateNotification(Expression<Func<object>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1168,7 +1185,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string WithOpportunityLeaderKeyValue { get; set; }
 
         [JsonProperty("withOpportunityLeaderKeyUID")]
-        public string WithOpportunityLeaderKeyUId { get; set; }
+        public string WithOpportunityLeaderKeyUid { get; set; }
 
         [JsonProperty("withOpportunityLeaderDisplayValue")]
         public string WithOpportunityLeaderDisplayValue { get; set; }
@@ -1760,7 +1777,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string Key { get; set; }
 
         [JsonProperty("assignedToKeyUID")]
-        public string AssignedToKeyUId { get; set; }
+        public string AssignedToKeyUid { get; set; }
 
         [JsonProperty("assignedToKeyValue")]
         public string AssignedToKeyValue { get; set; }
@@ -1796,7 +1813,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string LastModifyDate { get; set; }
 
         [JsonProperty("creatorKeyUID")]
-        public string CreatorKeyUId { get; set; }
+        public string CreatorKeyUid { get; set; }
 
         [JsonProperty("creatorKeyValue")]
         public string CreatorKeyValue { get; set; }
@@ -1805,7 +1822,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string CreatorDisplayValue { get; set; }
 
         [JsonProperty("modifiedByKeyUID")]
-        public string ModifiedByKeyUId { get; set; }
+        public string ModifiedByKeyUid { get; set; }
 
         [JsonProperty("modifiedByKeyValue")]
         public string ModifiedByKeyValue { get; set; }
@@ -2462,7 +2479,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string[] PartnerKeys { get; set; }
 
         [JsonProperty("partnerIDs")]
-        public string[] PartnerIDs { get; set; }
+        public string[] PartnerIds { get; set; }
 
         [JsonProperty("partnerInfo")]
         public OpportunityPartner[] PartnerInfo { get; set; }
@@ -3332,7 +3349,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string DateTime { get; set; }
 
         [JsonProperty("creatorKeyUID")]
-        public string CreatorKeyUId { get; set; }
+        public string CreatorKeyUid { get; set; }
 
         [JsonProperty("creatorKeyValue")]
         public string CreatorKeyValue { get; set; }
@@ -3383,7 +3400,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string Key { get; set; }
 
         [JsonProperty("assignedToKeyUID")]
-        public string AssignedToKeyUId { get; set; }
+        public string AssignedToKeyUid { get; set; }
 
         [JsonProperty("assignedToKeyValue")]
         public string AssignedToKeyValue { get; set; }
@@ -3419,7 +3436,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string LastModifyDate { get; set; }
 
         [JsonProperty("creatorKeyUID")]
-        public string CreatorKeyUId { get; set; }
+        public string CreatorKeyUid { get; set; }
 
         [JsonProperty("creatorKeyValue")]
         public string CreatorKeyValue { get; set; }
@@ -3428,7 +3445,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string CreatorDisplayValue { get; set; }
 
         [JsonProperty("modifiedByKeyUID")]
-        public string ModifiedByKeyUId { get; set; }
+        public string ModifiedByKeyUid { get; set; }
 
         [JsonProperty("modifiedByKeyValue")]
         public string ModifiedByKeyValue { get; set; }
@@ -3860,7 +3877,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string WithOpportunityLeaderKeyValue { get; set; }
 
         [JsonProperty("withOpportunityLeaderKeyUID")]
-        public string WithOpportunityLeaderKeyUId { get; set; }
+        public string WithOpportunityLeaderKeyUid { get; set; }
 
         [JsonProperty("withOpportunityLeaderDisplayValue")]
         public string WithOpportunityLeaderDisplayValue { get; set; }
@@ -4280,7 +4297,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string Key { get; set; }
 
         [JsonProperty("assignedToKeyUID")]
-        public string AssignedToKeyUId { get; set; }
+        public string AssignedToKeyUid { get; set; }
 
         [JsonProperty("assignedToKeyValue")]
         public string AssignedToKeyValue { get; set; }
@@ -4316,7 +4333,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string LastModifyDate { get; set; }
 
         [JsonProperty("creatorKeyUID")]
-        public string CreatorKeyUId { get; set; }
+        public string CreatorKeyUid { get; set; }
 
         [JsonProperty("creatorKeyValue")]
         public string CreatorKeyValue { get; set; }
@@ -4325,7 +4342,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string CreatorDisplayValue { get; set; }
 
         [JsonProperty("modifiedByKeyUID")]
-        public string ModifiedByKeyUId { get; set; }
+        public string ModifiedByKeyUid { get; set; }
 
         [JsonProperty("modifiedByKeyValue")]
         public string ModifiedByKeyValue { get; set; }
@@ -4817,7 +4834,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Maximizercrm
         public string[] PartnerKeys { get; set; }
 
         [JsonProperty("partnerIDs")]
-        public string[] PartnerIDs { get; set; }
+        public string[] PartnerIds { get; set; }
 
         [JsonProperty("partnerInfo")]
         public OpportunityPartner[] PartnerInfo { get; set; }

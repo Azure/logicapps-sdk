@@ -414,6 +414,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sftp
 
     public class SftpTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "Sftp")]
         public IBodyWorkflowTrigger<WhenFilesAreAddedOrModifiedOutputItem[], WhenFilesAreAddedOrModifiedTriggerConfiguration> WhenFilesAreAddedOrModified(Expression<Func<string>> folderPath, Expression<Func<bool>> includeFileContent = null, Expression<Func<int>> maxFileCount = null, Expression<Func<string>> oldFilesCutoffTimestamp = null, Expression<Func<string[]>> ignoreFileExtensions = null)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -458,6 +459,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sftp
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "Sftp")]
         public IBodyWorkflowTrigger<WhenFileIsAddedOrModifiedOutput, WhenFileIsAddedOrModifiedTriggerConfiguration> WhenFileIsAddedOrModified(Expression<Func<string>> folderPath, Expression<Func<bool>> includeFileContent = null, Expression<Func<string>> oldFilesCutoffTimestamp = null, Expression<Func<string[]>> ignoreFileExtensions = null)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);
@@ -599,7 +601,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sftp
         public int Size { get; set; }
 
         [JsonProperty("filename")]
-        public string Filename { get; set; }
+        public string FileName { get; set; }
 
         [JsonProperty("pathRelativeToRootDirectory")]
         public string PathRelativeToRootDirectory { get; set; }

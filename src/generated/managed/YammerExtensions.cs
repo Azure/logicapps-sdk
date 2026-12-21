@@ -194,6 +194,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yammer
 
     public class YammerTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yammer")]
         public IBodyWorkflowTrigger<MessageListV2, ApiConnectionPollingTriggerConfiguration> OnNewMessagesFollowing(Expression<Func<string>> networkId = null)
         {
             var __workflow_networkId = WorkflowExpression.Compile(networkId, nameof(networkId), required: false);
@@ -209,6 +210,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yammer
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yammer")]
         public IBodyWorkflowTrigger<MessageListV2, ApiConnectionPollingTriggerConfiguration> OnNewMessagesInGroup(Expression<Func<int>> groupId, Expression<Func<string>> networkId = null)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -253,7 +255,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yammer
     public class User
     {
         [JsonProperty("name")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("job_title")]
         public string JobTitle { get; set; }
@@ -337,7 +339,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yammer
         public string ClientId { get; set; }
 
         [JsonProperty("client_url")]
-        public string ClientURL { get; set; }
+        public string ClientUrl { get; set; }
 
         [JsonProperty("language")]
         public string Language { get; set; }

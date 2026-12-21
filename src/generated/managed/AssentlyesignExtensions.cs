@@ -217,6 +217,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Assentlyesign
 
     public class AssentlyesignTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "assentlyesign")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CaseEventTrigger(Expression<Func<string>> eventPath)
         {
             var __workflow_eventPath = WorkflowExpression.Compile(eventPath, nameof(eventPath), required: true);

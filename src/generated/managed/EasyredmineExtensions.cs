@@ -109,6 +109,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Easyredmine
 
     public class EasyredmineTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "easyredmine")]
         public IBodyWorkflowTrigger<ListProjectsResponse, ApiConnectionPollingTriggerConfiguration> OnNewProject()
         {
             return new DeferredBodyTrigger<ListProjectsResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -120,6 +121,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Easyredmine
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "easyredmine")]
         public IBodyWorkflowTrigger<ListIssuesResponse, ApiConnectionPollingTriggerConfiguration> OnNewIssue(Expression<Func<string>> projectId)
         {
             var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
@@ -133,6 +135,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Easyredmine
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "easyredmine")]
         public IBodyWorkflowTrigger<ListIssuesResponse, ApiConnectionPollingTriggerConfiguration> OnUpdatedIssue(Expression<Func<string>> projectId)
         {
             var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
@@ -486,7 +489,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Easyredmine
         public string LastLogin { get; set; }
 
         [JsonProperty("api_key")]
-        public string APIKey { get; set; }
+        public string ApiKey { get; set; }
 
         [JsonProperty("status")]
         public int Status { get; set; }

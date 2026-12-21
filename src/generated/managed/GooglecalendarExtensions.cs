@@ -111,6 +111,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
 
     public class GooglecalendarTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "googlecalendar")]
         public IBodyWorkflowTrigger<CalendarEventList, ApiConnectionPollingTriggerConfiguration> OnNewEventInCalendar(Expression<Func<string>> calendarId)
         {
             var __workflow_calendarId = WorkflowExpression.Compile(calendarId, nameof(calendarId), required: true);
@@ -123,6 +124,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "googlecalendar")]
         public IBodyWorkflowTrigger<CalendarEventList, ApiConnectionPollingTriggerConfiguration> OnUpdatedEventInCalendar(Expression<Func<string>> calendarId)
         {
             var __workflow_calendarId = WorkflowExpression.Compile(calendarId, nameof(calendarId), required: true);
@@ -135,6 +137,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "googlecalendar")]
         public IBodyWorkflowTrigger<CalendarEventList, ApiConnectionPollingTriggerConfiguration> OnDeletedEventInCalendar(Expression<Func<string>> calendarId)
         {
             var __workflow_calendarId = WorkflowExpression.Compile(calendarId, nameof(calendarId), required: true);
@@ -147,6 +150,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "googlecalendar")]
         public IBodyWorkflowTrigger<CalendarEventChangedList, ApiConnectionPollingTriggerConfiguration> OnChangedEventInCalendar(Expression<Func<string>> calendarId, Expression<Func<bool>> singleEvents = null)
         {
             var __workflow_calendarId = WorkflowExpression.Compile(calendarId, nameof(calendarId), required: true);
@@ -162,6 +166,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "googlecalendar")]
         public IBodyWorkflowTrigger<CalendarEventList, ApiConnectionPollingTriggerConfiguration> OnEventStarted(Expression<Func<string>> calendarId)
         {
             var __workflow_calendarId = WorkflowExpression.Compile(calendarId, nameof(calendarId), required: true);
@@ -239,7 +244,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
         public string Status { get; set; }
 
         [JsonProperty("htmlLink")]
-        public string HTMLLink { get; set; }
+        public string HtmlLink { get; set; }
 
         [JsonProperty("id")]
         public string EventId { get; set; }
@@ -375,7 +380,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecalendar
         public string Status { get; set; }
 
         [JsonProperty("htmlLink")]
-        public string HTMLLink { get; set; }
+        public string HtmlLink { get; set; }
 
         [JsonProperty("id")]
         public string EventId { get; set; }

@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Poka
 
     public class PokaTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "poka")]
         public IBodyWorkflowTrigger<WebHookDetail, ApiConnectionPollingTriggerConfiguration> CreateWebhook(Expression<Func<BodyInput>> body, Expression<Func<string>> item, Expression<Func<string>> operationName)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

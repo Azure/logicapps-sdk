@@ -63,6 +63,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Goformz
 
     public class GoformzTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "goformz")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FormCompleted(Expression<Func<FormCompletedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

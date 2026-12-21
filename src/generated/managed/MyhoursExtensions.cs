@@ -161,6 +161,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Myhours
 
     public class MyhoursTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "myhours")]
         public IBodyWorkflowTrigger<TriggerLogsEnvelope, ApiConnectionPollingTriggerConfiguration> NewTimeLog()
         {
             return new DeferredBodyTrigger<TriggerLogsEnvelope, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -172,6 +173,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Myhours
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "myhours")]
         public IBodyWorkflowTrigger<TriggerProjectsEnvelope, ApiConnectionPollingTriggerConfiguration> NewProject()
         {
             return new DeferredBodyTrigger<TriggerProjectsEnvelope, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -183,6 +185,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Myhours
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "myhours")]
         public IBodyWorkflowTrigger<TriggerProjectTasksEnvelope, ApiConnectionPollingTriggerConfiguration> NewTask()
         {
             return new DeferredBodyTrigger<TriggerProjectTasksEnvelope, ApiConnectionPollingTriggerConfiguration>(() =>

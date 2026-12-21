@@ -13,7 +13,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
     public class WorkdaysoapActions([ConnectionName] string connectionId)
     {
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "workdaysoap")]
-        public IBodyWorkflowAction<string, ApiConnectionActionConfiguration> SOAPOperation(Expression<Func<ServiceInput>> service, Expression<Func<string>> version, Expression<Func<string>> requestBody)
+        public IBodyWorkflowAction<string, ApiConnectionActionConfiguration> SoapOperation(Expression<Func<ServiceInput>> service, Expression<Func<string>> version, Expression<Func<string>> requestBody)
         {
             var __workflow_service = WorkflowExpression.Compile(service, nameof(service), required: true);
             var __workflow_version = WorkflowExpression.Compile(version, nameof(version), required: true);
@@ -25,6 +25,20 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_requestBody);
                 return new ApiConnectionAction<string>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "workdaysoap")]
+        public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> SoapOperationJson(Expression<Func<SoapOperationJsonBodyInput>> body)
+        {
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<JToken, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/SOAPOperation/JSON";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<JToken>(callPayload);
             });
         }
 
@@ -46,7 +60,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "workdaysoap")]
-        public IBodyWorkflowAction<string, ApiConnectionActionConfiguration> RESTOperation(Expression<Func<string>> relativePath, Expression<Func<MethodInput>> method = null, Expression<Func<ContentTypeInput>> contentType = null, Expression<Func<string>> body = null)
+        public IBodyWorkflowAction<string, ApiConnectionActionConfiguration> RestOperation(Expression<Func<string>> relativePath, Expression<Func<MethodInput>> method = null, Expression<Func<ContentTypeInput>> contentType = null, Expression<Func<string>> body = null)
         {
             var __workflow_relativePath = WorkflowExpression.Compile(relativePath, nameof(relativePath), required: true);
             var __workflow_method = WorkflowExpression.Compile(method, nameof(method), required: false);
@@ -286,13 +300,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         OrgStudio,
         Payroll,
         [EnumMember(Value = "Payroll_AUS")]
-        PayrollAUS,
+        PayrollAus,
         [EnumMember(Value = "Payroll_CAN")]
-        PayrollCAN,
+        PayrollCan,
         [EnumMember(Value = "Payroll_FRA")]
-        PayrollFRA,
+        PayrollFra,
         [EnumMember(Value = "Payroll_GBR")]
-        PayrollGBR,
+        PayrollGbr,
         [EnumMember(Value = "Payroll_Interface")]
         PayrollInterface,
         [EnumMember(Value = "Performance_Management")]
@@ -330,14 +344,71 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         WorkforcePlanning
     }
 
+    public class SoapOperationJsonBodyInput
+    {
+        public SoapOperationJsonBodyInput(string serviceName, string serviceVersion, string soapRequestBody, WorkdaySoapResponseExtraction responseExtraction)
+        {
+            this.ServiceName = serviceName;
+            this.ServiceVersion = serviceVersion;
+            this.SoapRequestBody = soapRequestBody;
+            this.ResponseExtraction = responseExtraction;
+        }
+
+        [JsonProperty("service", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string ServiceName { get; set; }
+
+        [JsonProperty("version", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string ServiceVersion { get; set; }
+
+        [JsonProperty("requestBody", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string SoapRequestBody { get; set; }
+
+        [JsonProperty("responseExtraction", DefaultValueHandling = DefaultValueHandling.Include)]
+        public WorkdaySoapResponseExtraction ResponseExtraction { get; set; }
+    }
+
+    public class WorkdaySoapResponseExtraction
+    {
+        public WorkdaySoapResponseExtraction(WorkdaySoapExtractionProperty[] responseProperties)
+        {
+            this.ResponseProperties = responseProperties;
+        }
+
+        [JsonProperty("properties", DefaultValueHandling = DefaultValueHandling.Include)]
+        public WorkdaySoapExtractionProperty[] ResponseProperties { get; set; }
+    }
+
+    public class WorkdaySoapExtractionProperty
+    {
+        public WorkdaySoapExtractionProperty(string responseKey, string extractPath)
+        {
+            this.ResponseKey = responseKey;
+            this.ExtractPath = extractPath;
+        }
+
+        [JsonProperty("key", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string ResponseKey { get; set; }
+
+        [JsonProperty("extractPath", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string ExtractPath { get; set; }
+
+        [JsonProperty("multiple", DefaultValueHandling = DefaultValueHandling.Include)]
+        public bool? ReturnMultipleMatches { get; set; } = false;
+    }
+
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum MethodInput
     {
-        GET,
-        POST,
-        PUT,
-        PATCH,
-        DELETE
+        [EnumMember(Value = "GET")]
+        Get,
+        [EnumMember(Value = "POST")]
+        Post,
+        [EnumMember(Value = "PUT")]
+        Put,
+        [EnumMember(Value = "PATCH")]
+        Patch,
+        [EnumMember(Value = "DELETE")]
+        Delete
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -438,7 +509,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         public string EffectiveDate { get; set; }
 
         [JsonProperty("moveManagersTeam")]
-        public bool? MoveManagerSTeam { get; set; }
+        public bool? MoveManagerTeam { get; set; }
     }
 
     public class RequestFeedbackWorkdayObjectReference
@@ -524,7 +595,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         public string WorkerName { get; set; }
 
         [JsonProperty("href")]
-        public string WorkerURL { get; set; }
+        public string WorkerUrl { get; set; }
 
         [JsonProperty("isManager")]
         public bool IsManager { get; set; }
@@ -560,7 +631,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         public string OrganizationName { get; set; }
 
         [JsonProperty("href")]
-        public string OrganizationURL { get; set; }
+        public string OrganizationUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -587,7 +658,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workdaysoap
         public string WorkerName { get; set; }
 
         [JsonProperty("href")]
-        public string WorkerURL { get; set; }
+        public string WorkerUrl { get; set; }
 
         [JsonProperty("isManager")]
         public bool IsManager { get; set; }

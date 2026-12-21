@@ -67,6 +67,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Finalcadoneconnect
 
     public class FinalcadoneconnectTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "finalcadoneconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ThenObsCreated(Expression<Func<ThenDocumentCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -80,6 +81,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Finalcadoneconnect
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "finalcadoneconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ThenObsUpdated(Expression<Func<ThenDocumentCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -93,6 +95,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Finalcadoneconnect
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "finalcadoneconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ThenFormCreated(Expression<Func<ThenDocumentCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -106,6 +109,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Finalcadoneconnect
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "finalcadoneconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ThenFormUpdated(Expression<Func<ThenDocumentCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -119,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Finalcadoneconnect
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "finalcadoneconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ThenDocumentCreated(Expression<Func<ThenDocumentCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -157,7 +162,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Finalcadoneconnect
         public string Language { get; set; } = "fr";
 
         [JsonProperty("timezone")]
-        public string TheUserSTimeZoneInIANAFormat { get; set; }
+        public string TheUserTimeZoneInIanaFormat { get; set; }
     }
 
     public class InitResponse

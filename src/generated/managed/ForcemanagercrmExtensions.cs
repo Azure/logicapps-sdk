@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
 
     public class ForcemanagercrmTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> CreateAccountWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -28,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> UpdateAccountWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -40,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> CreateContactWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -52,6 +55,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> UpdateContactWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -64,6 +68,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> CreateOpportunityWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -76,6 +81,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> UpdateOpportunityWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -88,6 +94,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> CreateSalesOrderWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -100,6 +107,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Forcemanagercrm
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "forcemanagercrm")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> UpdateSalesOrderWebhook()
         {
             return new DeferredBodyTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration>(() =>

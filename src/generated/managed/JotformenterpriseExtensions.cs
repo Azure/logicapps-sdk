@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jotformenterprise
 
     public class JotformenterpriseTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jotformenterprise")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> WebhookTrigger(Expression<Func<string>> workspaceId, Expression<Func<string>> formId)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -59,7 +60,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jotformenterprise
     public class BodyInput
     {
         [JsonProperty("callbackURL", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallbackURL { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

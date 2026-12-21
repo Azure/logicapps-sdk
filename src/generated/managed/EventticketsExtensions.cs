@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventtickets
 
     public class EventticketsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eventtickets")]
         public IBodyWorkflowTrigger<AttendeeTriggerResponse, ApiConnectionPollingTriggerConfiguration> AttendeeTrigger()
         {
             return new DeferredBodyTrigger<AttendeeTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -27,6 +28,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventtickets
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eventtickets")]
         public IBodyWorkflowTrigger<UpdatedAttendeeTriggerResponse, ApiConnectionPollingTriggerConfiguration> UpdatedAttendeeTrigger()
         {
             return new DeferredBodyTrigger<UpdatedAttendeeTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -38,6 +40,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventtickets
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eventtickets")]
         public IBodyWorkflowTrigger<CheckinTriggerResponse, ApiConnectionPollingTriggerConfiguration> CheckinTrigger()
         {
             return new DeferredBodyTrigger<CheckinTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -49,6 +52,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventtickets
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eventtickets")]
         public IBodyWorkflowTrigger<NewOrderTriggerResponse, ApiConnectionPollingTriggerConfiguration> NewOrderTrigger()
         {
             return new DeferredBodyTrigger<NewOrderTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -60,6 +64,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eventtickets
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eventtickets")]
         public IBodyWorkflowTrigger<RefundedOrderTriggerResponse, ApiConnectionPollingTriggerConfiguration> RefundedOrderTrigger()
         {
             return new DeferredBodyTrigger<RefundedOrderTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>

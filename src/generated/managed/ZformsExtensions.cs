@@ -28,6 +28,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zforms
 
     public class ZformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zforms")]
         public IBodyWorkflowTrigger<FormSubmittedResponse, ApiConnectionPollingTriggerConfiguration> FormSubmitted(Expression<Func<string>> formlinkname)
         {
             var __workflow_formlinkname = WorkflowExpression.Compile(formlinkname, nameof(formlinkname), required: true);

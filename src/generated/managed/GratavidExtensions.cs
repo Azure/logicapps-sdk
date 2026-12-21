@@ -47,6 +47,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gratavid
 
     public class GratavidTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gratavid")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewEvent(Expression<Func<WebookHookEventInput>> webookHookEvent)
         {
             var __workflow_webookHookEvent = WorkflowExpression.Compile(webookHookEvent, nameof(webookHookEvent), required: true);
@@ -172,13 +173,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gratavid
         [EnumMember(Value = "unsubscribe")]
         ContactUnsubscribesFromEmailAfterReceivingGratavidEmail,
         [EnumMember(Value = "stopText")]
-        ContactOptOutOfTextRepliesSTOPAfterReceivingGratavid
+        ContactOptOutOfTextRepliesStopAfterReceivingGratavid
     }
 
     public class NewEventBodyInput
     {
         [JsonProperty("webhookURL", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string WebhookURL { get; set; } = "#{listCallbackUrl()}";
+        internal string WebhookUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

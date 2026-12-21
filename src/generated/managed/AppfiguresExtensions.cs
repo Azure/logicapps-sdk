@@ -27,6 +27,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Appfigures
 
     public class AppfiguresTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "appfigures")]
         public IBodyWorkflowTrigger<Event[], ApiConnectionPollingTriggerConfiguration> OnNewEvent()
         {
             return new DeferredBodyTrigger<Event[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -38,6 +39,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Appfigures
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "appfigures")]
         public IBodyWorkflowTrigger<ReviewInfo[], ApiConnectionPollingTriggerConfiguration> OnNewReview(Expression<Func<string>> products = null)
         {
             var __workflow_products = WorkflowExpression.Compile(products, nameof(products), required: false);
@@ -52,6 +54,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Appfigures
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "appfigures")]
         public IBodyWorkflowTrigger<Rating[], ApiConnectionPollingTriggerConfiguration> OnNewRating(Expression<Func<string>> products = null)
         {
             var __workflow_products = WorkflowExpression.Compile(products, nameof(products), required: false);

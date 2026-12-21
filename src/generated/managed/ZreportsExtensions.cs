@@ -27,6 +27,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zreports
 
     public class ZreportsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zreports")]
         public IBodyWorkflowTrigger<CreateWebhookResponseBody, ApiConnectionPollingTriggerConfiguration> NewDispatchAdvice(Expression<Func<string>> brandId, Expression<Func<BodyInput>> body)
         {
             var __workflow_brandId = WorkflowExpression.Compile(brandId, nameof(brandId), required: true);
@@ -41,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zreports
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zreports")]
         public IBodyWorkflowTrigger<CreateWebhookResponseBody, ApiConnectionPollingTriggerConfiguration> NewInvoice(Expression<Func<string>> brandId, Expression<Func<BodyInput>> body)
         {
             var __workflow_brandId = WorkflowExpression.Compile(brandId, nameof(brandId), required: true);

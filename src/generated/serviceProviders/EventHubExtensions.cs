@@ -120,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.EventHub
 
     public class EventHubTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "eventHub")]
         public IBodyWorkflowTrigger<ReceiveEventsOutputItem[], ReceiveEventsTriggerConfiguration> ReceiveEvents(Expression<Func<string>> eventHubName, Expression<Func<string>> consumerGroup = null)
         {
             var __workflow_eventHubName = WorkflowExpression.Compile(eventHubName, nameof(eventHubName), required: true);
@@ -142,11 +143,12 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.EventHub
             });
         }
 
-        public IWorkflowTrigger<ReceiveEventsForReplicationTriggerConfiguration> ReceiveEventsForReplication(Expression<Func<string>> eventHubName, Expression<Func<string>> consumerGroup = null)
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "eventHub")]
+        public IBodyWorkflowTrigger<JToken, ReceiveEventsForReplicationTriggerConfiguration> ReceiveEventsForReplication(Expression<Func<string>> eventHubName, Expression<Func<string>> consumerGroup = null)
         {
             var __workflow_eventHubName = WorkflowExpression.Compile(eventHubName, nameof(eventHubName), required: true);
             var __workflow_consumerGroup = WorkflowExpression.Compile(consumerGroup, nameof(consumerGroup), required: false);
-            return new DeferredWorkflowTrigger<ReceiveEventsForReplicationTriggerConfiguration>(() =>
+            return new DeferredBodyTrigger<JToken, ReceiveEventsForReplicationTriggerConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["eventHubName"] = ExpressionConverter.ConvertO(__workflow_eventHubName);
@@ -160,7 +162,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.EventHub
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/eventHub", operationId: "receiveEventsForReplication", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderTrigger<ReceiveEventsForReplicationTriggerConfiguration>(serviceProviderInput);
+                return new ServiceProviderBodyTrigger<JToken, ReceiveEventsForReplicationTriggerConfiguration>(serviceProviderInput);
             });
         }
     }

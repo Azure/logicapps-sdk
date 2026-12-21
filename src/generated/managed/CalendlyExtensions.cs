@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Calendly
 
     public class CalendlyTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "calendly")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> WebhookCreateInvitee()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -28,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Calendly
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "calendly")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> WebhookCancelInvitee()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>

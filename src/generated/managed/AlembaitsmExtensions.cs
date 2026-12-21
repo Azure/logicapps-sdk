@@ -109,6 +109,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Alembaitsm
 
     public class AlembaitsmTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "alembaitsm")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookTrigger(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

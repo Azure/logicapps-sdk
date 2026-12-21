@@ -45,6 +45,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stormboard
 
     public class StormboardTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stormboard")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> LegendChange()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -58,6 +59,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stormboard
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stormboard")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> IdeaSection()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -71,6 +73,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stormboard
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stormboard")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> IdeaCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -84,6 +87,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stormboard
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stormboard")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> IdeaDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -97,6 +101,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stormboard
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stormboard")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CommentCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

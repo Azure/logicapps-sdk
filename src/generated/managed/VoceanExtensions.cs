@@ -125,6 +125,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vocean
 
     public class VoceanTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vocean")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> IdeaTrigger(Expression<Func<string>> networkId, Expression<Func<string>> activityId, Expression<Func<IdeaTriggerBodyInput>> body)
         {
             var __workflow_networkId = WorkflowExpression.Compile(networkId, nameof(networkId), required: true);
@@ -140,6 +141,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vocean
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vocean")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UserActivityTrigger(Expression<Func<IdeaTriggerBodyInput>> body, Expression<Func<string>> networkId = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

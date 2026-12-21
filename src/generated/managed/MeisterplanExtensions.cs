@@ -69,16 +69,102 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
-        public IBodyWorkflowAction<ListResponseMilestoneResponse, ApiConnectionActionConfiguration> GetAllMilestones(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId)
+        public IBodyWorkflowAction<ListResponseProjectSegmentResponse, ApiConnectionActionConfiguration> GetAllSegments(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId)
         {
             var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
             var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
-            return new DeferredBodyAction<ListResponseMilestoneResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<ListResponseProjectSegmentResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/segments", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<ListResponseProjectSegmentResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> ReplaceSegments(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<ReplaceSegmentsPayloadInput>> payload)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/segments", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<PaginatedResponseRiskResponse, ApiConnectionActionConfiguration> GetAllRisks(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<int>> pageSize = null, Expression<Func<string>> pageAfter = null, Expression<Func<string>> filter = null)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_pageSize = WorkflowExpression.Compile(pageSize, nameof(pageSize), required: false);
+            var __workflow_pageAfter = WorkflowExpression.Compile(pageAfter, nameof(pageAfter), required: false);
+            var __workflow_filter = WorkflowExpression.Compile(filter, nameof(filter), required: false);
+            return new DeferredBodyAction<PaginatedResponseRiskResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/risks", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["pageSize"] = Convert.ToString(250);
+                if (__workflow_pageSize != null)
+                    callPayload.Queries["pageSize"] = ExpressionConverter.Convert(__workflow_pageSize);
+                if (__workflow_pageAfter != null)
+                    callPayload.Queries["pageAfter"] = ExpressionConverter.Convert(__workflow_pageAfter);
+                if (__workflow_filter != null)
+                    callPayload.Queries["filter"] = ExpressionConverter.Convert(__workflow_filter);
+                return new ApiConnectionAction<PaginatedResponseRiskResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<RiskResponse, ApiConnectionActionConfiguration> CreateRisk(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<CreateRiskPayloadInput>> payload)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredBodyAction<RiskResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/risks", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction<RiskResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> ReplaceRisks(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<ReplaceRisksPayloadInput>> payload)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/risks", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<ListResponseMilestoneGetAllResponse, ApiConnectionActionConfiguration> GetAllMilestones(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            return new DeferredBodyAction<ListResponseMilestoneGetAllResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/milestones", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                return new ApiConnectionAction<ListResponseMilestoneResponse>(callPayload);
+                return new ApiConnectionAction<ListResponseMilestoneGetAllResponse>(callPayload);
             });
         }
 
@@ -253,6 +339,21 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> ReplaceTeamContributions(Expression<Func<string>> resourceId, Expression<Func<ReplaceTeamContributionsPayloadInput>> payload)
+        {
+            var __workflow_resourceId = WorkflowExpression.Compile(resourceId, nameof(resourceId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/resources/{0}/teamContributions", __workflow_resourceId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
         public IBodyWorkflowAction<ListResponseAbsenceResponse, ApiConnectionActionConfiguration> GetAllAbsences(Expression<Func<string>> resourceId, Expression<Func<string>> startDate = null, Expression<Func<string>> finishDate = null)
         {
             var __workflow_resourceId = WorkflowExpression.Compile(resourceId, nameof(resourceId), required: true);
@@ -308,12 +409,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
-        public IBodyWorkflowAction<PaginatedResponseTeamResponse, ApiConnectionActionConfiguration> GetAllTeams(Expression<Func<int>> pageSize = null, Expression<Func<string>> pageAfter = null, Expression<Func<string>> filter = null)
+        public IBodyWorkflowAction<PaginatedResponseTeamGetAllResponse, ApiConnectionActionConfiguration> GetAllTeams(Expression<Func<int>> pageSize = null, Expression<Func<string>> pageAfter = null, Expression<Func<string>> filter = null)
         {
             var __workflow_pageSize = WorkflowExpression.Compile(pageSize, nameof(pageSize), required: false);
             var __workflow_pageAfter = WorkflowExpression.Compile(pageAfter, nameof(pageAfter), required: false);
             var __workflow_filter = WorkflowExpression.Compile(filter, nameof(filter), required: false);
-            return new DeferredBodyAction<PaginatedResponseTeamResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<PaginatedResponseTeamGetAllResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/v1/teams";
                 var apiCallHttpMethod = "get";
@@ -325,7 +426,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
                     callPayload.Queries["pageAfter"] = ExpressionConverter.Convert(__workflow_pageAfter);
                 if (__workflow_filter != null)
                     callPayload.Queries["filter"] = ExpressionConverter.Convert(__workflow_filter);
-                return new ApiConnectionAction<PaginatedResponseTeamResponse>(callPayload);
+                return new ApiConnectionAction<PaginatedResponseTeamGetAllResponse>(callPayload);
             });
         }
 
@@ -449,6 +550,22 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
             {
                 var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/taskManagementLink", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
                 var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction<TaskManagementLinkResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<TaskManagementLinkResponse, ApiConnectionActionConfiguration> UpdateTaskManagementLink(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<UpdateTaskManagementLinkPayloadInput>> payload)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredBodyAction<TaskManagementLinkResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/taskManagementLink", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "patch";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
                 return new ApiConnectionAction<TaskManagementLinkResponse>(callPayload);
@@ -627,12 +744,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
-        public IBodyWorkflowAction<PaginatedResponseResourceResponse, ApiConnectionActionConfiguration> GetAllResources(Expression<Func<int>> pageSize = null, Expression<Func<string>> pageAfter = null, Expression<Func<string>> filter = null)
+        public IBodyWorkflowAction<PaginatedResponseResourceGetAllResponse, ApiConnectionActionConfiguration> GetAllResources(Expression<Func<int>> pageSize = null, Expression<Func<string>> pageAfter = null, Expression<Func<string>> filter = null)
         {
             var __workflow_pageSize = WorkflowExpression.Compile(pageSize, nameof(pageSize), required: false);
             var __workflow_pageAfter = WorkflowExpression.Compile(pageAfter, nameof(pageAfter), required: false);
             var __workflow_filter = WorkflowExpression.Compile(filter, nameof(filter), required: false);
-            return new DeferredBodyAction<PaginatedResponseResourceResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<PaginatedResponseResourceGetAllResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/v1/resources";
                 var apiCallHttpMethod = "get";
@@ -644,7 +761,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
                     callPayload.Queries["pageAfter"] = ExpressionConverter.Convert(__workflow_pageAfter);
                 if (__workflow_filter != null)
                     callPayload.Queries["filter"] = ExpressionConverter.Convert(__workflow_filter);
-                return new ApiConnectionAction<PaginatedResponseResourceResponse>(callPayload);
+                return new ApiConnectionAction<PaginatedResponseResourceGetAllResponse>(callPayload);
             });
         }
 
@@ -693,6 +810,24 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
                 return new ApiConnectionAction<ListResponseCalendarDeviationResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<ListResponseResourceFindOrCreateResponse, ApiConnectionActionConfiguration> FindOrCreateResources(Expression<Func<FindOrCreateResourcesPayloadInput>> payload, Expression<Func<bool>> autoCreate = null)
+        {
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            var __workflow_autoCreate = WorkflowExpression.Compile(autoCreate, nameof(autoCreate), required: false);
+            return new DeferredBodyAction<ListResponseResourceFindOrCreateResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/v1/resources/findOrCreateResources";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["autoCreate"] = Convert.ToString(true);
+                if (__workflow_autoCreate != null)
+                    callPayload.Queries["autoCreate"] = ExpressionConverter.Convert(__workflow_autoCreate);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction<ListResponseResourceFindOrCreateResponse>(callPayload);
             });
         }
 
@@ -906,6 +1041,85 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
                 return new ApiConnectionAction<ProjectResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<ProjectSegmentResponse, ApiConnectionActionConfiguration> GetSegmentById(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<string>> segmentId)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_segmentId = WorkflowExpression.Compile(segmentId, nameof(segmentId), required: true);
+            return new DeferredBodyAction<ProjectSegmentResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/segments/{2}", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1), __workflow_segmentId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<ProjectSegmentResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<ProjectSegmentResponse, ApiConnectionActionConfiguration> UpdateSegment(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<string>> segmentId, Expression<Func<UpdateSegmentPayloadInput>> payload)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_segmentId = WorkflowExpression.Compile(segmentId, nameof(segmentId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredBodyAction<ProjectSegmentResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/segments/{2}", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1), __workflow_segmentId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "patch";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction<ProjectSegmentResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<RiskResponse, ApiConnectionActionConfiguration> GetRiskById(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<string>> riskId)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_riskId = WorkflowExpression.Compile(riskId, nameof(riskId), required: true);
+            return new DeferredBodyAction<RiskResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/risks/{2}", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1), __workflow_riskId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<RiskResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> DeleteRisk(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<string>> riskId)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_riskId = WorkflowExpression.Compile(riskId, nameof(riskId), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/risks/{2}", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1), __workflow_riskId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "delete";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
+        public IBodyWorkflowAction<RiskResponse, ApiConnectionActionConfiguration> UpdateRisk(Expression<Func<string>> scenarioId, Expression<Func<string>> projectId, Expression<Func<string>> riskId, Expression<Func<UpdateRiskPayloadInput>> payload)
+        {
+            var __workflow_scenarioId = WorkflowExpression.Compile(scenarioId, nameof(scenarioId), required: true);
+            var __workflow_projectId = WorkflowExpression.Compile(projectId, nameof(projectId), required: true);
+            var __workflow_riskId = WorkflowExpression.Compile(riskId, nameof(riskId), required: true);
+            var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
+            return new DeferredBodyAction<RiskResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/scenarios/{0}/projects/{1}/risks/{2}", __workflow_scenarioId.WithUrlEncoding(1), __workflow_projectId.WithUrlEncoding(1), __workflow_riskId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "patch";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_payload);
+                return new ApiConnectionAction<RiskResponse>(callPayload);
             });
         }
 
@@ -1652,6 +1866,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
 
     public class MeisterplanTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "meisterplan")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> CreateWebhook(Expression<Func<CreateWebhookPayloadInput>> payload)
         {
             var __workflow_payload = WorkflowExpression.Compile(payload, nameof(payload), required: true);
@@ -1717,10 +1932,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum TaskResponseStatusType
     {
-        OPEN,
-        CLOSED,
+        [EnumMember(Value = "OPEN")]
+        Open,
+        [EnumMember(Value = "CLOSED")]
+        Closed,
         [EnumMember(Value = "IN_PROGRESS")]
-        INPROGRESS
+        InProgress
     }
 
     public class TaskEffortResponse
@@ -1759,11 +1976,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum TaskAssigmentEntityResponseTypeType
     {
-        ROLE,
-        RESOURCE,
-        TEAM,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
+        [EnumMember(Value = "TEAM")]
+        Team,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class EffortValueResponse
@@ -1781,9 +2001,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum EffortValueResponseUnitType
     {
-        HOURS,
+        [EnumMember(Value = "HOURS")]
+        Hours,
         [EnumMember(Value = "STORY_POINTS")]
-        STORYPOINTS
+        StoryPoints
     }
 
     public class SprintReferenceResponse
@@ -1818,7 +2039,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     {
         [EnumMember(Value = "TASK")]
         TaskObject,
-        MILESTONE
+        [EnumMember(Value = "MILESTONE")]
+        Milestone
     }
 
     public class Pagination
@@ -1877,10 +2099,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum PayloadInputStatusType
     {
-        OPEN,
+        [EnumMember(Value = "OPEN")]
+        Open,
         [EnumMember(Value = "IN_PROGRESS")]
-        INPROGRESS,
-        CLOSED
+        InProgress,
+        [EnumMember(Value = "CLOSED")]
+        Closed
     }
 
     public class Effort
@@ -1924,11 +2148,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AssignmentEntityTypeType
     {
-        ROLE,
-        RESOURCE,
-        TEAM,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
+        [EnumMember(Value = "TEAM")]
+        Team,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class EffortValue
@@ -1989,7 +2216,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     {
         [EnumMember(Value = "TASK")]
         TaskObject,
-        MILESTONE
+        [EnumMember(Value = "MILESTONE")]
+        Milestone
     }
 
     public class TasksReplaceRequestInput
@@ -2049,10 +2277,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum TaskReplaceRequestItemStatusType
     {
-        OPEN,
+        [EnumMember(Value = "OPEN")]
+        Open,
         [EnumMember(Value = "IN_PROGRESS")]
-        INPROGRESS,
-        CLOSED
+        InProgress,
+        [EnumMember(Value = "CLOSED")]
+        Closed
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -2060,31 +2290,249 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     {
         [EnumMember(Value = "TASK")]
         TaskObject,
-        MILESTONE
+        [EnumMember(Value = "MILESTONE")]
+        Milestone
     }
 
-    public class ListResponseMilestoneResponse
+    public class ListResponseProjectSegmentResponse
     {
         [JsonProperty("items")]
-        public MilestoneResponse[] Items { get; set; }
+        public ProjectSegmentResponse[] Items { get; set; }
     }
 
-    public class MilestoneResponse
+    public class ProjectSegmentResponse
     {
         [JsonProperty("id")]
         public string Id { get; set; }
 
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("finish")]
+        public string Finish { get; set; }
+
+        [JsonProperty("segmentKey")]
+        public string SegmentKey { get; set; }
+
+        [JsonProperty("phase")]
+        public PhaseResponse Phase { get; set; }
+
+        [JsonProperty("start")]
+        public string Start { get; set; }
+    }
+
+    public class PhaseResponse
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class ReplaceSegmentsPayloadInput
+    {
+        public ReplaceSegmentsPayloadInput(ProjectSegmentScheduleReplaceAllRequestItem[] projectSegments)
+        {
+            this.ProjectSegments = projectSegments;
+        }
+
+        [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
+        public ProjectSegmentScheduleReplaceAllRequestItem[] ProjectSegments { get; set; }
+    }
+
+    public class ProjectSegmentScheduleReplaceAllRequestItem
+    {
+        public ProjectSegmentScheduleReplaceAllRequestItem(string finish)
+        {
+            this.Finish = finish;
+        }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("finish", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Finish { get; set; }
+
+        [JsonProperty("segmentKey")]
+        public string SegmentKey { get; set; }
+
+        [JsonProperty("phase")]
+        public SingleValueFieldRequest Phase { get; set; }
+    }
+
+    public class SingleValueFieldRequest
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class PaginatedResponseRiskResponse
+    {
+        [JsonProperty("items")]
+        public RiskResponse[] Items { get; set; }
+
+        [JsonProperty("_pagination")]
+        public Pagination Pagination { get; set; }
+    }
+
+    public class RiskResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("impact")]
+        public RiskImpactResponse Impact { get; set; }
+
+        [JsonProperty("riskKey")]
+        public string RiskKey { get; set; }
+
+        [JsonProperty("likelihood")]
+        public RiskLikelihoodResponse Likelihood { get; set; }
+
         [JsonProperty("name")]
         public string Name { get; set; }
+
+        [JsonProperty("level")]
+        public double Level { get; set; }
+
+        [JsonProperty("owner")]
+        public ResourceReferenceResponse Owner { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
+    }
+
+    public class RiskImpactResponse
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class RiskLikelihoodResponse
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class ResourceReferenceResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+    }
+
+    public class CreateRiskPayloadInput
+    {
+        public CreateRiskPayloadInput(string name)
+        {
+            this.Name = name;
+        }
+
+        [JsonProperty("impact")]
+        public RiskImpactRequest RiskImpact { get; set; }
+
+        [JsonProperty("riskKey")]
+        public string RiskKey { get; set; }
+
+        [JsonProperty("likelihood")]
+        public RiskLikelihoodRequest RiskLikelihood { get; set; }
+
+        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Name { get; set; }
+
+        [JsonProperty("owner")]
+        public GenericResourceReferenceRequest Owner { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
+    }
+
+    public class RiskImpactRequest
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class RiskLikelihoodRequest
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class GenericResourceReferenceRequest
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+    }
+
+    public class ReplaceRisksPayloadInput
+    {
+        public ReplaceRisksPayloadInput(RiskReplaceAllRequestItem[] risks)
+        {
+            this.Risks = risks;
+        }
+
+        [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
+        public RiskReplaceAllRequestItem[] Risks { get; set; }
+    }
+
+    public class RiskReplaceAllRequestItem
+    {
+        public RiskReplaceAllRequestItem(string name)
+        {
+            this.Name = name;
+        }
+
+        [JsonProperty("impact")]
+        public RiskImpactRequest RiskImpact { get; set; }
+
+        [JsonProperty("riskKey")]
+        public string RiskKey { get; set; }
+
+        [JsonProperty("likelihood")]
+        public RiskLikelihoodRequest RiskLikelihood { get; set; }
+
+        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Name { get; set; }
+
+        [JsonProperty("owner")]
+        public GenericResourceReferenceRequest Owner { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
+    }
+
+    public class ListResponseMilestoneGetAllResponse
+    {
+        [JsonProperty("items")]
+        public MilestoneGetAllResponse[] Items { get; set; }
+    }
+
+    public class MilestoneGetAllResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
 
         [JsonProperty("date")]
         public string Date { get; set; }
 
+        [JsonProperty("milestoneKey")]
+        public string MilestoneKey { get; set; }
+
         [JsonProperty("projectPhase")]
         public ProjectPhaseResponse ProjectPhase { get; set; }
 
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
         [JsonProperty("status")]
         public StatusResponse Status { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
     }
 
     public class ProjectPhaseResponse
@@ -2106,33 +2554,64 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum StatusResponseValueType
     {
         [EnumMember(Value = "ON_TRACK")]
-        ONTRACK,
+        OnTrack,
         [EnumMember(Value = "NEEDS_ATTENTION")]
-        NEEDSATTENTION,
+        NeedsAttention,
         [EnumMember(Value = "OFF_TRACK")]
-        OFFTRACK,
-        DONE
+        OffTrack,
+        [EnumMember(Value = "DONE")]
+        Done
+    }
+
+    public class MilestoneResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("date")]
+        public string Date { get; set; }
+
+        [JsonProperty("milestoneKey")]
+        public string MilestoneKey { get; set; }
+
+        [JsonProperty("projectPhase")]
+        public ProjectPhaseResponse ProjectPhase { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
+        [JsonProperty("status")]
+        public StatusResponse Status { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
     }
 
     public class CreateMilestonePayloadInput
     {
-        public CreateMilestonePayloadInput(string name, string date)
+        public CreateMilestonePayloadInput(string date, string name)
         {
-            this.Name = name;
             this.Date = date;
+            this.Name = name;
         }
-
-        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string Name { get; set; }
 
         [JsonProperty("date", DefaultValueHandling = DefaultValueHandling.Include)]
         public string Date { get; set; }
 
+        [JsonProperty("milestoneKey")]
+        public string MilestoneKey { get; set; }
+
         [JsonProperty("projectPhase")]
         public ProjectPhase ProjectPhase { get; set; }
 
+        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Name { get; set; }
+
         [JsonProperty("status")]
         public MilestoneStatus Status { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
     }
 
     public class ProjectPhase
@@ -2151,44 +2630,51 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum MilestoneStatusValueType
     {
         [EnumMember(Value = "ON_TRACK")]
-        ONTRACK,
+        OnTrack,
         [EnumMember(Value = "NEEDS_ATTENTION")]
-        NEEDSATTENTION,
+        NeedsAttention,
         [EnumMember(Value = "OFF_TRACK")]
-        OFFTRACK,
-        DONE
+        OffTrack,
+        [EnumMember(Value = "DONE")]
+        Done
     }
 
     public class ReplaceMilestonesPayloadInput
     {
-        public ReplaceMilestonesPayloadInput(Milestone[] milestones)
+        public ReplaceMilestonesPayloadInput(MilestoneReplaceAllRequestItem[] milestones)
         {
             this.Milestones = milestones;
         }
 
         [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
-        public Milestone[] Milestones { get; set; }
+        public MilestoneReplaceAllRequestItem[] Milestones { get; set; }
     }
 
-    public class Milestone
+    public class MilestoneReplaceAllRequestItem
     {
-        public Milestone(string name, string date)
+        public MilestoneReplaceAllRequestItem(string date, string name)
         {
-            this.Name = name;
             this.Date = date;
+            this.Name = name;
         }
-
-        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string Name { get; set; }
 
         [JsonProperty("date", DefaultValueHandling = DefaultValueHandling.Include)]
         public string Date { get; set; }
 
+        [JsonProperty("milestoneKey")]
+        public string MilestoneKey { get; set; }
+
         [JsonProperty("projectPhase")]
         public ProjectPhase ProjectPhase { get; set; }
 
+        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Name { get; set; }
+
         [JsonProperty("status")]
         public MilestoneStatus Status { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
     }
 
     public class ListResponseFinancialsResponse
@@ -2221,9 +2707,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum FinancialsResponseTypeType
     {
-        CAPEX,
-        OPEX,
-        BENEFIT
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex,
+        [EnumMember(Value = "BENEFIT")]
+        Benefit
     }
 
     public class FinancialsTimingResponse
@@ -2281,9 +2770,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum CreateFinancialActualsPayloadInputTypeType
     {
-        CAPEX,
-        OPEX,
-        BENEFIT
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex,
+        [EnumMember(Value = "BENEFIT")]
+        Benefit
     }
 
     public class Timing
@@ -2357,9 +2849,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum FinancialEventTypeType
     {
-        CAPEX,
-        OPEX,
-        BENEFIT
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex,
+        [EnumMember(Value = "BENEFIT")]
+        Benefit
     }
 
     public class ListResponseFinancialActualsResponse
@@ -2392,9 +2887,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum FinancialActualsResponseTypeType
     {
-        CAPEX,
-        OPEX,
-        BENEFIT
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex,
+        [EnumMember(Value = "BENEFIT")]
+        Benefit
     }
 
     public class CreateFinancialActualsPayloadInput
@@ -2461,9 +2959,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum FinancialActualsCreateOrReplaceRequestTypeType
     {
-        CAPEX,
-        OPEX,
-        BENEFIT
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex,
+        [EnumMember(Value = "BENEFIT")]
+        Benefit
     }
 
     public class ListResponseAllocationResponse
@@ -2499,11 +3000,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AllocatedEntityResponseTypeType
     {
-        ROLE,
-        RESOURCE,
-        TEAM,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
+        [EnumMember(Value = "TEAM")]
+        Team,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class AllocationSegmentResponse
@@ -2552,11 +3056,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AllocatedEntityTypeType
     {
-        ROLE,
-        RESOURCE,
-        TEAM,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
+        [EnumMember(Value = "TEAM")]
+        Team,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class AllocationSegment
@@ -2608,6 +3115,54 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public AllocationSegment[] Segments { get; set; }
     }
 
+    public class ReplaceTeamContributionsPayloadInput
+    {
+        [JsonProperty("items")]
+        public TeamContribution[] TeamContributions { get; set; }
+    }
+
+    public class TeamContribution
+    {
+        public TeamContribution(ResourceTeam resourceTeam, double contribution, TeamContributionPeriod teamContributionPeriod)
+        {
+            this.ResourceTeam = resourceTeam;
+            this.Contribution = contribution;
+            this.TeamContributionPeriod = teamContributionPeriod;
+        }
+
+        [JsonProperty("team", DefaultValueHandling = DefaultValueHandling.Include)]
+        public ResourceTeam ResourceTeam { get; set; }
+
+        [JsonProperty("contribution", DefaultValueHandling = DefaultValueHandling.Include)]
+        public double Contribution { get; set; }
+
+        [JsonProperty("period", DefaultValueHandling = DefaultValueHandling.Include)]
+        public TeamContributionPeriod TeamContributionPeriod { get; set; }
+    }
+
+    public class ResourceTeam
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+    }
+
+    public class TeamContributionPeriod
+    {
+        public TeamContributionPeriod(string start)
+        {
+            this.Start = start;
+        }
+
+        [JsonProperty("start", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Start { get; set; }
+
+        [JsonProperty("finish")]
+        public string Finish { get; set; }
+    }
+
     public class ListResponseAbsenceResponse
     {
         [JsonProperty("items")]
@@ -2636,18 +3191,18 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum AbsenceResponseStartAbsenceDayTypeType
     {
         [EnumMember(Value = "FULL_DAY")]
-        FULLDAY,
+        FullDay,
         [EnumMember(Value = "HALF_DAY")]
-        HALFDAY
+        HalfDay
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AbsenceResponseFinishAbsenceDayTypeType
     {
         [EnumMember(Value = "FULL_DAY")]
-        FULLDAY,
+        FullDay,
         [EnumMember(Value = "HALF_DAY")]
-        HALFDAY
+        HalfDay
     }
 
     public class CreateAbsencesPayloadInput
@@ -2675,18 +3230,18 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum PayloadInputStartDayTypeType
     {
         [EnumMember(Value = "FULL_DAY")]
-        FULLDAY,
+        FullDay,
         [EnumMember(Value = "HALF_DAY")]
-        HALFDAY
+        HalfDay
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum PayloadInputFinishDayTypeType
     {
         [EnumMember(Value = "FULL_DAY")]
-        FULLDAY,
+        FullDay,
         [EnumMember(Value = "HALF_DAY")]
-        HALFDAY
+        HalfDay
     }
 
     public class AbsencesInput
@@ -2725,27 +3280,122 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum CreateAbsenceRequestStartDayTypeType
     {
         [EnumMember(Value = "FULL_DAY")]
-        FULLDAY,
+        FullDay,
         [EnumMember(Value = "HALF_DAY")]
-        HALFDAY
+        HalfDay
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum CreateAbsenceRequestFinishDayTypeType
     {
         [EnumMember(Value = "FULL_DAY")]
-        FULLDAY,
+        FullDay,
         [EnumMember(Value = "HALF_DAY")]
-        HALFDAY
+        HalfDay
     }
 
-    public class PaginatedResponseTeamResponse
+    public class PaginatedResponseTeamGetAllResponse
     {
         [JsonProperty("items")]
-        public TeamResponse[] Items { get; set; }
+        public TeamGetAllResponse[] Items { get; set; }
 
         [JsonProperty("_pagination")]
         public Pagination Pagination { get; set; }
+    }
+
+    public class TeamGetAllResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
+        [JsonProperty("resourceManager")]
+        public ResourceManagerResponse ResourceManager { get; set; }
+
+        [JsonProperty("primaryRole")]
+        public MinimalPrimaryRoleResponse PrimaryRole { get; set; }
+
+        [JsonProperty("costPerHour")]
+        public double CostPerHour { get; set; }
+
+        [JsonProperty("costRates")]
+        public CostRateResponse[] CostRates { get; set; }
+
+        [JsonProperty("standardBillingRatePerHour")]
+        public double StandardBillingRatePerHour { get; set; }
+
+        [JsonProperty("obsUnits")]
+        public JToken ObsUnits { get; set; }
+
+        [JsonProperty("skills")]
+        public string[] Skills { get; set; }
+
+        [JsonProperty("status")]
+        public TeamGetAllResponseStatusType Status { get; set; }
+
+        [JsonProperty("velocity")]
+        public VelocityResponse Velocity { get; set; }
+
+        [JsonProperty("period")]
+        public TeamPeriodResponse Period { get; set; }
+    }
+
+    public class ResourceManagerResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+    }
+
+    public class MinimalPrimaryRoleResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+    }
+
+    public class CostRateResponse
+    {
+        [JsonProperty("costPerHour")]
+        public double CostPerHour { get; set; }
+
+        [JsonProperty("costPerHourValidFrom")]
+        public string CostPerHourValidFrom { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum TeamGetAllResponseStatusType
+    {
+        [EnumMember(Value = "ACTIVE")]
+        Active,
+        [EnumMember(Value = "INACTIVE")]
+        Inactive,
+        [EnumMember(Value = "FUTURE")]
+        Future
+    }
+
+    public class VelocityResponse
+    {
+        [JsonProperty("storyPointsPerPersonDay")]
+        public double StoryPointsPerPersonDay { get; set; }
+    }
+
+    public class TeamPeriodResponse
+    {
+        [JsonProperty("start")]
+        public string StartDate { get; set; }
+
+        [JsonProperty("finish")]
+        public string FinishDate { get; set; }
     }
 
     public class TeamResponse
@@ -2788,50 +3438,35 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
 
         [JsonProperty("period")]
         public TeamPeriodResponse Period { get; set; }
-    }
 
-    public class ResourceManagerResponse
-    {
-        [JsonProperty("id")]
-        public string Id { get; set; }
-
-        [JsonProperty("resourceKey")]
-        public string ResourceKey { get; set; }
-    }
-
-    public class MinimalPrimaryRoleResponse
-    {
-        [JsonProperty("id")]
-        public string Id { get; set; }
-
-        [JsonProperty("name")]
-        public string Name { get; set; }
-    }
-
-    public class CostRateResponse
-    {
-        [JsonProperty("costPerHour")]
-        public double CostPerHour { get; set; }
-
-        [JsonProperty("costPerHourValidFrom")]
-        public string CostPerHourValidFrom { get; set; }
+        [JsonProperty("contributions")]
+        public TeamContributionResponse[] Contributions { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum TeamResponseStatusType
     {
-        ACTIVE,
-        INACTIVE,
-        FUTURE
+        [EnumMember(Value = "ACTIVE")]
+        Active,
+        [EnumMember(Value = "INACTIVE")]
+        Inactive,
+        [EnumMember(Value = "FUTURE")]
+        Future
     }
 
-    public class VelocityResponse
+    public class TeamContributionResponse
     {
-        [JsonProperty("storyPointsPerPersonDay")]
-        public double StoryPointsPerPersonDay { get; set; }
+        [JsonProperty("resource")]
+        public ResourceReferenceResponse Resource { get; set; }
+
+        [JsonProperty("period")]
+        public ContributionPeriodResponse Period { get; set; }
+
+        [JsonProperty("contribution")]
+        public double Contribution { get; set; }
     }
 
-    public class TeamPeriodResponse
+    public class ContributionPeriodResponse
     {
         [JsonProperty("start")]
         public string StartDate { get; set; }
@@ -3053,20 +3688,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public string Value { get; set; }
     }
 
-    public class ResourceReferenceResponse
-    {
-        [JsonProperty("id")]
-        public string Id { get; set; }
-
-        [JsonProperty("resourceKey")]
-        public string ResourceKey { get; set; }
-    }
-
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AllProjectsResponseCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class StatusFieldResponse
@@ -3109,10 +3737,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum AllProjectsPriorityResponseRankCategoryType
     {
         [EnumMember(Value = "ABOVE_MUST_HAVE")]
-        ABOVEMUSTHAVE,
+        AboveMustHave,
         [EnumMember(Value = "BELOW_CUT_OFF")]
-        BELOWCUTOFF,
-        REGULAR
+        BelowCutOff,
+        [EnumMember(Value = "REGULAR")]
+        Regular
     }
 
     public class ProjectResponse
@@ -3187,8 +3816,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum ProjectResponseCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class PriorityResponse
@@ -3201,10 +3832,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum PriorityResponseRankCategoryType
     {
         [EnumMember(Value = "ABOVE_MUST_HAVE")]
-        ABOVEMUSTHAVE,
+        AboveMustHave,
         [EnumMember(Value = "BELOW_CUT_OFF")]
-        BELOWCUTOFF,
-        REGULAR
+        BelowCutOff,
+        [EnumMember(Value = "REGULAR")]
+        Regular
     }
 
     public class CreateProjectPayloadInput
@@ -3263,7 +3895,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public JToken CustomFields { get; set; }
 
         [JsonProperty("obsUnits")]
-        public JToken OBSUnits { get; set; }
+        public JToken ObsUnits { get; set; }
 
         [JsonProperty("program")]
         public Program Program { get; set; }
@@ -3281,8 +3913,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum PayloadInputCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class Manager
@@ -3354,17 +3988,20 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum RankCategoryCategoryType
     {
         [EnumMember(Value = "ABOVE_MUST_HAVE")]
-        ABOVEMUSTHAVE,
-        REGULAR,
+        AboveMustHave,
+        [EnumMember(Value = "REGULAR")]
+        Regular,
         [EnumMember(Value = "BELOW_CUT_OFF")]
-        BELOWCUTOFF
+        BelowCutOff
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum RankCategoryPositionType
     {
-        LAST,
-        FIRST
+        [EnumMember(Value = "LAST")]
+        Last,
+        [EnumMember(Value = "FIRST")]
+        First
     }
 
     public class TaskManagementLinkResponse
@@ -3373,13 +4010,25 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public string ToolKey { get; set; }
 
         [JsonProperty("externalViewUrl")]
-        public string ExternalViewURL { get; set; }
+        public string ExternalViewUrl { get; set; }
+
+        [JsonProperty("projectPeriodInTool")]
+        public ProjectPeriodInToolResponse ProjectPeriodInTool { get; set; }
 
         [JsonProperty("projectIdOrKeyInTool")]
         public string ProjectIdOrKeyInTool { get; set; }
 
         [JsonProperty("linkType")]
         public string LinkType { get; set; }
+    }
+
+    public class ProjectPeriodInToolResponse
+    {
+        [JsonProperty("start")]
+        public string ProjectPeriodInToolStartDate { get; set; }
+
+        [JsonProperty("finish")]
+        public string ProjectPeriodInToolFinishDate { get; set; }
     }
 
     public class CreateOrUpdateTaskManagementLinkPayloadInput
@@ -3393,7 +4042,28 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public string ToolKey { get; set; }
 
         [JsonProperty("externalViewUrl")]
-        public string ExternalViewURL { get; set; }
+        public string ExternalViewUrl { get; set; }
+
+        [JsonProperty("projectPeriodInTool")]
+        public ProjectPeriodInTool ProjectPeriodInTool { get; set; }
+
+        [JsonProperty("projectIdOrKeyInTool")]
+        public string ProjectIdOrKeyInTool { get; set; }
+    }
+
+    public class ProjectPeriodInTool
+    {
+        [JsonProperty("start")]
+        public string ProjectPeriodInToolStartDate { get; set; }
+
+        [JsonProperty("finish")]
+        public string ProjectPeriodInToolFinishDate { get; set; }
+    }
+
+    public class UpdateTaskManagementLinkPayloadInput
+    {
+        [JsonProperty("projectPeriodInTool")]
+        public ProjectPeriodInTool ProjectPeriodInTool { get; set; }
     }
 
     public class PaginatedResponseActualTimeWorkedResponse
@@ -3429,10 +4099,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum ActualsEntityLinkResponseTypeType
     {
-        ROLE,
-        RESOURCE,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class ActualsBookingResponse
@@ -3456,8 +4128,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum ActualsBookingResponseCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class CreateOrUpdateActualTimeWorkedPayloadInput
@@ -3498,10 +4172,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BookedEntityTypeType
     {
-        ROLE,
-        RESOURCE,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class Bookings
@@ -3528,15 +4204,19 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BookingsCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum PayloadInputModeType
     {
-        ADD,
-        REPLACE
+        [EnumMember(Value = "ADD")]
+        Add,
+        [EnumMember(Value = "REPLACE")]
+        Replace
     }
 
     public class PaginatedResponseProgramGetAllResponse
@@ -3553,11 +4233,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         [JsonProperty("id")]
         public string Id { get; set; }
 
-        [JsonProperty("name")]
-        public string Name { get; set; }
-
         [JsonProperty("programKey")]
         public string ProgramKey { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
     }
 
     public class ProgramResponse
@@ -3571,26 +4251,26 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         [JsonProperty("goal")]
         public BusinessGoalResponse Goal { get; set; }
 
+        [JsonProperty("programKey")]
+        public string ProgramKey { get; set; }
+
         [JsonProperty("lastChanged")]
         public string LastChanged { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("programKey")]
-        public string ProgramKey { get; set; }
-
         [JsonProperty("manager")]
         public ResourceReferenceResponse Manager { get; set; }
 
         [JsonProperty("rankCategory")]
-        public SingleValueStringResponse RankCategory { get; set; }
+        public RankCategoryResponse RankCategory { get; set; }
 
         [JsonProperty("start")]
         public string Start { get; set; }
 
         [JsonProperty("status")]
-        public SingleValueStringResponse Status { get; set; }
+        public ProgramStatusResponse Status { get; set; }
 
         [JsonProperty("customFields")]
         public JToken CustomFields { get; set; }
@@ -3599,10 +4279,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public JToken ObsUnits { get; set; }
 
         [JsonProperty("viewUrl")]
-        public string ViewURL { get; set; }
+        public string ViewUrl { get; set; }
     }
 
-    public class SingleValueStringResponse
+    public class RankCategoryResponse
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+    }
+
+    public class ProgramStatusResponse
     {
         [JsonProperty("value")]
         public string Value { get; set; }
@@ -3618,17 +4304,17 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         [JsonProperty("goal")]
         public BusinessGoal Goal { get; set; }
 
-        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string Name { get; set; }
-
         [JsonProperty("programKey")]
         public string ProgramKey { get; set; }
 
+        [JsonProperty("name", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Name { get; set; }
+
         [JsonProperty("manager")]
-        public GenericResourceReferenceRequest Manager { get; set; }
+        public GenericResourceReferenceRequest Owner { get; set; }
 
         [JsonProperty("status")]
-        public SingleValueFieldRequest Status { get; set; }
+        public ProgramStatusRequest ProgramStatus { get; set; }
 
         [JsonProperty("customFields")]
         public JToken CustomFields { get; set; }
@@ -3637,16 +4323,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public JToken ObsUnits { get; set; }
     }
 
-    public class GenericResourceReferenceRequest
-    {
-        [JsonProperty("id")]
-        public string Id { get; set; }
-
-        [JsonProperty("resourceKey")]
-        public string ResourceKey { get; set; }
-    }
-
-    public class SingleValueFieldRequest
+    public class ProgramStatusRequest
     {
         [JsonProperty("value")]
         public string Value { get; set; }
@@ -3655,18 +4332,18 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public class PrioritiesUpdateRequestInput
     {
         [JsonProperty("aboveMustHave")]
-        public Priorities BelowCutOff { get; set; }
+        public PrioritiesUpdateRequestInputAboveMustHaveType AboveMustHave { get; set; }
 
         [JsonProperty("regular")]
-        public Priorities BelowCutOff2 { get; set; }
+        public PrioritiesUpdateRequestInputRegularType Regular { get; set; }
 
         [JsonProperty("belowCutOff")]
-        public Priorities BelowCutOff3 { get; set; }
+        public PrioritiesUpdateRequestInputBelowCutOffType BelowCutOff { get; set; }
     }
 
-    public class Priorities
+    public class PrioritiesUpdateRequestInputAboveMustHaveType
     {
-        public Priorities(PriorityEntry[] items)
+        public PrioritiesUpdateRequestInputAboveMustHaveType(PriorityEntry[] items)
         {
             this.Items = items;
         }
@@ -3675,7 +4352,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public PriorityEntry[] Items { get; set; }
 
         [JsonProperty("position")]
-        public PrioritiesPositionType? Position { get; set; }
+        public PrioritiesUpdateRequestInputAboveMustHaveTypePositionType? Position { get; set; }
     }
 
     public class PriorityEntry
@@ -3690,10 +4367,58 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum PrioritiesPositionType
+    public enum PrioritiesUpdateRequestInputAboveMustHaveTypePositionType
     {
-        FIRST,
-        LAST
+        [EnumMember(Value = "FIRST")]
+        First,
+        [EnumMember(Value = "LAST")]
+        Last
+    }
+
+    public class PrioritiesUpdateRequestInputRegularType
+    {
+        public PrioritiesUpdateRequestInputRegularType(PriorityEntry[] items)
+        {
+            this.Items = items;
+        }
+
+        [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
+        public PriorityEntry[] Items { get; set; }
+
+        [JsonProperty("position")]
+        public PrioritiesUpdateRequestInputRegularTypePositionType? Position { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum PrioritiesUpdateRequestInputRegularTypePositionType
+    {
+        [EnumMember(Value = "FIRST")]
+        First,
+        [EnumMember(Value = "LAST")]
+        Last
+    }
+
+    public class PrioritiesUpdateRequestInputBelowCutOffType
+    {
+        public PrioritiesUpdateRequestInputBelowCutOffType(PriorityEntry[] items)
+        {
+            this.Items = items;
+        }
+
+        [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
+        public PriorityEntry[] Items { get; set; }
+
+        [JsonProperty("position")]
+        public PrioritiesUpdateRequestInputBelowCutOffTypePositionType? Position { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum PrioritiesUpdateRequestInputBelowCutOffTypePositionType
+    {
+        [EnumMember(Value = "FIRST")]
+        First,
+        [EnumMember(Value = "LAST")]
+        Last
     }
 
     public class PaginatedResponseMilestoneDependencyResponse
@@ -3783,8 +4508,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum RoleResponseCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class CreateRolePayloadInput
@@ -3819,16 +4546,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public CostRate[] CostRates { get; set; }
     }
 
-    public class PaginatedResponseResourceResponse
+    public class PaginatedResponseResourceGetAllResponse
     {
         [JsonProperty("items")]
-        public ResourceResponse[] Items { get; set; }
+        public ResourceGetAllResponse[] Items { get; set; }
 
         [JsonProperty("_pagination")]
         public Pagination Pagination { get; set; }
     }
 
-    public class ResourceResponse
+    public class ResourceGetAllResponse
     {
         [JsonProperty("id")]
         public string Id { get; set; }
@@ -3918,14 +4645,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public double CostPerHour { get; set; }
 
         [JsonProperty("obsUnits")]
-        public JToken OBSUnits { get; set; }
+        public JToken ObsUnits { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum PrimaryRoleResponseCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class ResourceCalendarResponse
@@ -3935,6 +4664,81 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
 
         [JsonProperty("path")]
         public string Path { get; set; }
+    }
+
+    public class ResourceResponse
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
+
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
+
+        [JsonProperty("externalId")]
+        public string ExternalId { get; set; }
+
+        [JsonProperty("emailAddress")]
+        public string EmailAddress { get; set; }
+
+        [JsonProperty("postalAddress")]
+        public PostalAddressResponse PostalAddress { get; set; }
+
+        [JsonProperty("employmentPeriod")]
+        public EmploymentPeriodResponse EmploymentPeriod { get; set; }
+
+        [JsonProperty("externalResource")]
+        public bool ExternalResource { get; set; }
+
+        [JsonProperty("costPerHour")]
+        public double CostPerHour { get; set; }
+
+        [JsonProperty("primaryRole")]
+        public PrimaryRoleResponse PrimaryRole { get; set; }
+
+        [JsonProperty("calendar")]
+        public ResourceCalendarResponse Calendar { get; set; }
+
+        [JsonProperty("obsUnits")]
+        public JToken ObsUnits { get; set; }
+
+        [JsonProperty("skills")]
+        public string[] Skills { get; set; }
+
+        [JsonProperty("resourceManager")]
+        public ResourceManagerResponse ResourceManager { get; set; }
+
+        [JsonProperty("costRates")]
+        public CostRateResponse[] CostRates { get; set; }
+
+        [JsonProperty("teamContributions")]
+        public ResourceTeamContributionResponse[] TeamContributions { get; set; }
+    }
+
+    public class ResourceTeamContributionResponse
+    {
+        [JsonProperty("team")]
+        public ResourceReferenceResponse Team { get; set; }
+
+        [JsonProperty("period")]
+        public TeamContributionPeriodResponse Period { get; set; }
+
+        [JsonProperty("contribution")]
+        public double Contribution { get; set; }
+    }
+
+    public class TeamContributionPeriodResponse
+    {
+        [JsonProperty("start")]
+        public string StartDate { get; set; }
+
+        [JsonProperty("finish")]
+        public string FinishDate { get; set; }
     }
 
     public class CreateResourcePayloadInput
@@ -4073,6 +4877,79 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
 
         [JsonProperty("relativeCapacity", DefaultValueHandling = DefaultValueHandling.Include)]
         public double RelativeCapacity { get; set; }
+    }
+
+    public class ListResponseResourceFindOrCreateResponse
+    {
+        [JsonProperty("items")]
+        public ResourceFindOrCreateResponse[] Items { get; set; }
+    }
+
+    public class ResourceFindOrCreateResponse
+    {
+        [JsonProperty("error")]
+        public ApiError Error { get; set; }
+
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+    }
+
+    public class ApiError
+    {
+        [JsonProperty("status")]
+        public string Status { get; set; }
+
+        [JsonProperty("title")]
+        public string Title { get; set; }
+
+        [JsonProperty("detail")]
+        public string Detail { get; set; }
+
+        [JsonProperty("source")]
+        public Source Source { get; set; }
+    }
+
+    public class Source
+    {
+        [JsonProperty("pointer")]
+        public string Pointer { get; set; }
+
+        [JsonProperty("parameter")]
+        public string Parameter { get; set; }
+    }
+
+    public class FindOrCreateResourcesPayloadInput
+    {
+        public FindOrCreateResourcesPayloadInput(ResourceFindOrCreateRequest[] findOrCreateResources)
+        {
+            this.FindOrCreateResources = findOrCreateResources;
+        }
+
+        [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
+        public ResourceFindOrCreateRequest[] FindOrCreateResources { get; set; }
+    }
+
+    public class ResourceFindOrCreateRequest
+    {
+        public ResourceFindOrCreateRequest(string lastName)
+        {
+            this.LastName = lastName;
+        }
+
+        [JsonProperty("resourceKey")]
+        public string ResourceKey { get; set; }
+
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
+
+        [JsonProperty("lastName", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string LastName { get; set; }
+
+        [JsonProperty("emailAddress")]
+        public string EmailAddress { get; set; }
     }
 
     public class ListResponseObsTypeResponse
@@ -4391,7 +5268,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public JToken CustomFields { get; set; }
 
         [JsonProperty("obsUnits")]
-        public JToken OBSUnits { get; set; }
+        public JToken ObsUnits { get; set; }
 
         [JsonProperty("program")]
         public Program Program { get; set; }
@@ -4400,19 +5277,61 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public Priority Priority { get; set; }
     }
 
-    public class UpdateMilestonePayloadInput
+    public class UpdateSegmentPayloadInput
     {
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("finish")]
+        public string Finish { get; set; }
+
+        [JsonProperty("segmentKey")]
+        public string SegmentKey { get; set; }
+
+        [JsonProperty("phase")]
+        public SingleValueFieldRequest Phase { get; set; }
+    }
+
+    public class UpdateRiskPayloadInput
+    {
+        [JsonProperty("impact")]
+        public RiskImpactRequest RiskImpact { get; set; }
+
+        [JsonProperty("riskKey")]
+        public string RiskKey { get; set; }
+
+        [JsonProperty("likelihood")]
+        public RiskLikelihoodRequest RiskLikelihood { get; set; }
+
         [JsonProperty("name")]
         public string Name { get; set; }
 
+        [JsonProperty("owner")]
+        public GenericResourceReferenceRequest Owner { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
+    }
+
+    public class UpdateMilestonePayloadInput
+    {
         [JsonProperty("date")]
         public string Date { get; set; }
+
+        [JsonProperty("milestoneKey")]
+        public string MilestoneKey { get; set; }
 
         [JsonProperty("projectPhase")]
         public ProjectPhase ProjectPhase { get; set; }
 
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
         [JsonProperty("status")]
         public MilestoneStatus Status { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
     }
 
     public class UpdateFinancialsPayloadInput
@@ -4467,17 +5386,17 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         [JsonProperty("goal")]
         public BusinessGoal Goal { get; set; }
 
-        [JsonProperty("name")]
-        public string Name { get; set; }
-
         [JsonProperty("programKey")]
         public string ProgramKey { get; set; }
 
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
         [JsonProperty("manager")]
-        public GenericResourceReferenceRequest Manager { get; set; }
+        public GenericResourceReferenceRequest Owner { get; set; }
 
         [JsonProperty("status")]
-        public SingleValueFieldRequest Status { get; set; }
+        public ProgramStatusRequest ProgramStatus { get; set; }
 
         [JsonProperty("customFields")]
         public JToken CustomFields { get; set; }
@@ -4612,7 +5531,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public string Id { get; set; }
 
         [JsonProperty("userName")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("externalId")]
         public string ExternalId { get; set; }
@@ -4795,11 +5714,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum AllocationCommentEntityResponseTypeType
     {
-        ROLE,
-        RESOURCE,
-        TEAM,
+        [EnumMember(Value = "ROLE")]
+        Role,
+        [EnumMember(Value = "RESOURCE")]
+        Resource,
+        [EnumMember(Value = "TEAM")]
+        Team,
         [EnumMember(Value = "RESOLVE_BY_KEY_OR_NAME")]
-        RESOLVEBYKEYORNAME
+        ResolveByKeyOrName
     }
 
     public class ActualTimeWorkedByIdResponse
@@ -4826,8 +5748,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum ActualTimeWorkedByIdResponseCostTypeType
     {
-        CAPEX,
-        OPEX
+        [EnumMember(Value = "CAPEX")]
+        Capex,
+        [EnumMember(Value = "OPEX")]
+        Opex
     }
 
     public class ListResponsePortfolioResponse
@@ -4878,7 +5802,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         public string Name { get; set; }
 
         [JsonProperty("callbackUrl")]
-        public string CallbackURL { get; set; }
+        public string CallbackUrl { get; set; }
 
         [JsonProperty("eventTypes")]
         public WebhookResponseEventTypesTypeItem[] EventTypes { get; set; }
@@ -4906,18 +5830,20 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum WebhookResponseEventTypesTypeItem
     {
         [EnumMember(Value = "PROJECT_CREATE")]
-        PROJECTCREATE,
+        ProjectCreate,
         [EnumMember(Value = "PROJECT_UPDATE")]
-        PROJECTUPDATE,
+        ProjectUpdate,
         [EnumMember(Value = "PROJECT_DELETE")]
-        PROJECTDELETE
+        ProjectDelete
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum WebhookResponseStatusType
     {
-        SUSPENDED,
-        ACTIVE
+        [EnumMember(Value = "SUSPENDED")]
+        Suspended,
+        [EnumMember(Value = "ACTIVE")]
+        Active
     }
 
     public class CreateWebhookPayloadInput
@@ -4929,7 +5855,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
         }
 
         [JsonProperty("callbackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallbackURL { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("eventTypes", DefaultValueHandling = DefaultValueHandling.Include)]
         public PayloadInputEventTypesTypeItem[] EventTypes { get; set; }
@@ -4945,11 +5871,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Meisterplan
     public enum PayloadInputEventTypesTypeItem
     {
         [EnumMember(Value = "PROJECT_CREATE")]
-        PROJECTCREATE,
+        ProjectCreate,
         [EnumMember(Value = "PROJECT_UPDATE")]
-        PROJECTUPDATE,
+        ProjectUpdate,
         [EnumMember(Value = "PROJECT_DELETE")]
-        PROJECTDELETE
+        ProjectDelete
     }
 }
 

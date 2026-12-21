@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cognitoforms
 
     public class CognitoformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cognitoforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewEntry(Expression<Func<string>> publisher)
         {
             var __workflow_publisher = WorkflowExpression.Compile(publisher, nameof(publisher), required: true);
@@ -31,6 +32,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cognitoforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cognitoforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdateEntry(Expression<Func<string>> publisher)
         {
             var __workflow_publisher = WorkflowExpression.Compile(publisher, nameof(publisher), required: true);
@@ -46,6 +48,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cognitoforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cognitoforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> EntryDeleted(Expression<Func<string>> publisher)
         {
             var __workflow_publisher = WorkflowExpression.Compile(publisher, nameof(publisher), required: true);
@@ -65,7 +68,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cognitoforms
     public class EndpointInput
     {
         [JsonProperty("notificationUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string NotificationURL { get; set; } = "#{listCallbackUrl()}";
+        internal string NotificationUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

@@ -264,6 +264,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Annatureip
 
     public class AnnatureipTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "annatureip")]
         public IBodyWorkflowTrigger<OnDocumentEventResponse, ApiConnectionPollingTriggerConfiguration> OnDocumentEvent()
         {
             return new DeferredBodyTrigger<OnDocumentEventResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1468,7 +1469,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Annatureip
         public string Mobile { get; set; }
 
         [JsonProperty("sms_auth")]
-        public string SMSAuth { get; set; }
+        public string SmsAuth { get; set; }
 
         [JsonProperty("type")]
         public BodyInputRecipientsTypeItemRecipientTypeType? RecipientType { get; set; }

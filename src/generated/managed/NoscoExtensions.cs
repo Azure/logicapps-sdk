@@ -79,6 +79,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nosco
 
     public class NoscoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nosco")]
         public IBodyWorkflowTrigger<IdeaReachedStageTriggerResponse, ApiConnectionPollingTriggerConfiguration> IdeaReachedStageTrigger(Expression<Func<string>> ideaboxId, Expression<Func<string>> stageId)
         {
             var __workflow_ideaboxId = WorkflowExpression.Compile(ideaboxId, nameof(ideaboxId), required: true);
@@ -94,6 +95,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nosco
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nosco")]
         public IBodyWorkflowTrigger<IdeaStatusChangedTriggerResponse, ApiConnectionPollingTriggerConfiguration> IdeaStatusChangedTrigger(Expression<Func<string>> ideaboxId = null, Expression<Func<string>> stageId = null, Expression<Func<string>> statusId = null)
         {
             var __workflow_ideaboxId = WorkflowExpression.Compile(ideaboxId, nameof(ideaboxId), required: false);
@@ -114,6 +116,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nosco
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nosco")]
         public IBodyWorkflowTrigger<IdeaPublishedTriggerResponse, ApiConnectionPollingTriggerConfiguration> IdeaPublishedTrigger(Expression<Func<string>> ideaboxId = null, Expression<Func<string>> stageId = null)
         {
             var __workflow_ideaboxId = WorkflowExpression.Compile(ideaboxId, nameof(ideaboxId), required: false);
@@ -131,6 +134,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nosco
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nosco")]
         public IBodyWorkflowTrigger<IdeaEditedTriggerResponse, ApiConnectionPollingTriggerConfiguration> IdeaEditedTrigger(Expression<Func<string>> ideaboxId = null, Expression<Func<string>> stageId = null)
         {
             var __workflow_ideaboxId = WorkflowExpression.Compile(ideaboxId, nameof(ideaboxId), required: false);
@@ -390,16 +394,18 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nosco
     public enum SortFieldInput
     {
         [EnumMember(Value = "PUBLISHED_AT")]
-        PUBLISHEDAT,
+        PublishedAt,
         [EnumMember(Value = "LAST_STAGE_CHANGE_AT")]
-        LASTSTAGECHANGEAT
+        LastStageChangeAt
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum SortOrderInput
     {
-        ASC,
-        DESC
+        [EnumMember(Value = "ASC")]
+        Asc,
+        [EnumMember(Value = "DESC")]
+        Desc
     }
 
     public class IdeaReachedStageTriggerResponse

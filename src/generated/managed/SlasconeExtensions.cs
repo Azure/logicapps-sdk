@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Slascone
 
     public class SlasconeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "slascone")]
         public IBodyWorkflowTrigger<WebHookRegistrationDto, ApiConnectionPollingTriggerConfiguration> CreateCustomerTrigger(Expression<Func<string>> isvId, Expression<Func<BodyInput>> body)
         {
             var __workflow_isvId = WorkflowExpression.Compile(isvId, nameof(isvId), required: true);

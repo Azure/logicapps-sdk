@@ -173,6 +173,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azuremysql
 
     public class AzuremysqlTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "azuremysql")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnNewItems(Expression<Func<string>> server, Expression<Func<string>> database, Expression<Func<string>> table, Expression<Func<string>> filter = null, Expression<Func<int>> top = null, Expression<Func<string>> orderby = null, Expression<Func<string>> select = null)
         {
             var __workflow_server = WorkflowExpression.Compile(server, nameof(server), required: true);
@@ -199,6 +200,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azuremysql
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "azuremysql")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnUpdatedItems(Expression<Func<string>> server, Expression<Func<string>> database, Expression<Func<string>> table, Expression<Func<string>> filter = null, Expression<Func<int>> top = null, Expression<Func<string>> orderby = null, Expression<Func<string>> select = null)
         {
             var __workflow_server = WorkflowExpression.Compile(server, nameof(server), required: true);

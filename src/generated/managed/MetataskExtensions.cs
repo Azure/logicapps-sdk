@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Metatask
 
     public class MetataskTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "metatask")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateSubscriptionProcessCompleted(Expression<Func<WebhookRequestBodyInput>> webhookRequestBody)
         {
             var __workflow_webhookRequestBody = WorkflowExpression.Compile(webhookRequestBody, nameof(webhookRequestBody), required: true);

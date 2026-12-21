@@ -163,6 +163,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Customerinsights
 
     public class CustomerinsightsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "customerinsights")]
         public IBodyWorkflowTrigger<DataSourcesList, ApiConnectionPollingTriggerConfiguration> OnDataSourceRefreshComplete(Expression<Func<string>> dataset)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);
@@ -175,6 +176,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Customerinsights
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "customerinsights")]
         public IBodyWorkflowTrigger<DataSourcesList, ApiConnectionPollingTriggerConfiguration> OnDataSourceRefreshFail(Expression<Func<string>> dataset)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);
@@ -187,6 +189,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Customerinsights
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "customerinsights")]
         public IBodyWorkflowTrigger<SegmentData, ApiConnectionPollingTriggerConfiguration> OnSegmentUpdated(Expression<Func<string>> dataset, Expression<Func<string>> segment, Expression<Func<int>> threshold)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);
@@ -201,6 +204,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Customerinsights
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "customerinsights")]
         public IBodyWorkflowTrigger<MeasureData, ApiConnectionPollingTriggerConfiguration> OnBusinessMeasureUpdated(Expression<Func<string>> dataset, Expression<Func<string>> measure, Expression<Func<double>> threshold)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);
@@ -215,6 +219,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Customerinsights
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "customerinsights")]
         public IBodyWorkflowTrigger<FullRefreshProcessData, ApiConnectionPollingTriggerConfiguration> OnFullDagRefreshCompleted(Expression<Func<string>> dataset)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);
@@ -227,6 +232,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Customerinsights
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "customerinsights")]
         public IBodyWorkflowTrigger<ProcessData, ApiConnectionPollingTriggerConfiguration> OnProcessCompleted(Expression<Func<string>> dataset, Expression<Func<ProcessInput>> process = null, Expression<Func<bool>> includingManualRefreshes = null)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);

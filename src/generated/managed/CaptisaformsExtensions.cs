@@ -46,6 +46,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Captisaforms
 
     public class CaptisaformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "captisaforms")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> WebhookCreateTrigger(Expression<Func<string>> formId)
         {
             var __workflow_formId = WorkflowExpression.Compile(formId, nameof(formId), required: true);
@@ -59,6 +60,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Captisaforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "captisaforms")]
         public IBodyWorkflowTrigger<WebhookResponse, ApiConnectionPollingTriggerConfiguration> WebhookUpdateTrigger(Expression<Func<string>> formId)
         {
             var __workflow_formId = WorkflowExpression.Compile(formId, nameof(formId), required: true);
@@ -115,7 +117,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Captisaforms
     public class BodyInput
     {
         [JsonProperty("callbackURL", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallbackURL { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

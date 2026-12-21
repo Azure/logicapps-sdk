@@ -146,6 +146,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
 
     public class PagerdutyTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pagerduty")]
         public IBodyWorkflowTrigger<NotesResponse, ApiConnectionPollingTriggerConfiguration> OnNewIncidentNote(Expression<Func<string>> incidentId)
         {
             var __workflow_incidentId = WorkflowExpression.Compile(incidentId, nameof(incidentId), required: true);
@@ -158,6 +159,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pagerduty")]
         public IBodyWorkflowTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration> OnNewIncidentCreated()
         {
             return new DeferredBodyTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -169,6 +171,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pagerduty")]
         public IBodyWorkflowTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration> OnIncidentAssigned(Expression<Func<string>> userId)
         {
             var __workflow_userId = WorkflowExpression.Compile(userId, nameof(userId), required: true);
@@ -181,6 +184,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pagerduty")]
         public IBodyWorkflowTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration> OnIncidentAcknowledged()
         {
             return new DeferredBodyTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -192,6 +196,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pagerduty")]
         public IBodyWorkflowTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration> OnIncidentResolved()
         {
             return new DeferredBodyTrigger<IncidentsResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -216,7 +221,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string IncidentTitle { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string IncidentDetailUrl { get; set; }
@@ -288,7 +293,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -315,7 +320,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -342,7 +347,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -360,7 +365,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -378,7 +383,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -396,7 +401,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -414,7 +419,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -474,7 +479,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }
@@ -492,10 +497,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
-        public string HTMLURL { get; set; }
+        public string HtmlUrl { get; set; }
     }
 
     public class NotificationRule
@@ -510,10 +515,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
-        public string HTMLURL { get; set; }
+        public string HtmlUrl { get; set; }
     }
 
     public class AddNoteResponse
@@ -537,7 +542,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pagerduty
         public string Summary { get; set; }
 
         [JsonProperty("self")]
-        public string TheAPIShowURLAtWhichTheObjectIsAccessible { get; set; }
+        public string TheApiShowUrlAtWhichTheObjectIsAccessible { get; set; }
 
         [JsonProperty("html_url")]
         public string HtmlUrl { get; set; }

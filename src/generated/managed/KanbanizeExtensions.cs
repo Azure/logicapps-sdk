@@ -252,6 +252,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kanbanize
 
     public class KanbanizeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kanbanize")]
         public IBodyWorkflowTrigger<CardHookResponse, ApiConnectionPollingTriggerConfiguration> CardHook(Expression<Func<CardHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

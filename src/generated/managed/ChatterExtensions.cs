@@ -85,6 +85,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Chatter
 
     public class ChatterTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "chatter")]
         public IBodyWorkflowTrigger<ListPostsByGroupResponse, ApiConnectionPollingTriggerConfiguration> TrigNewPostInGroup(Expression<Func<string>> groupId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -262,7 +263,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Chatter
         public string Role { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
 
         [JsonProperty("user")]
         public UserUserResponse User { get; set; }

@@ -267,6 +267,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Glaasspro
 
     public class GlaassproTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "glaasspro")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CaseCreatedTrigger(Expression<Func<CaseClosedTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -280,6 +281,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Glaasspro
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "glaasspro")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CaseUpdatedTrigger(Expression<Func<CaseClosedTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -293,6 +295,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Glaasspro
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "glaasspro")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CaseClosedTrigger(Expression<Func<CaseClosedTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -306,6 +309,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Glaasspro
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "glaasspro")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> MetadataCreatedTrigger(Expression<Func<MetadataCreatedTriggerRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);
@@ -319,6 +323,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Glaasspro
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "glaasspro")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> MetadataUpdatedTrigger(Expression<Func<MetadataCreatedTriggerRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);

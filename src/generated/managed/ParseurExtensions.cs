@@ -65,6 +65,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Parseur
 
     public class ParseurTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "parseur")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> NewDocumentExpanded(Expression<Func<string>> mailboxId)
         {
             var __workflow_mailboxId = WorkflowExpression.Compile(mailboxId, nameof(mailboxId), required: true);
@@ -78,6 +79,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Parseur
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "parseur")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> TemplateNeeded(Expression<Func<string>> mailboxId)
         {
             var __workflow_mailboxId = WorkflowExpression.Compile(mailboxId, nameof(mailboxId), required: true);
@@ -91,6 +93,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Parseur
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "parseur")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> TableProcessed(Expression<Func<string>> tableId)
         {
             var __workflow_tableId = WorkflowExpression.Compile(tableId, nameof(tableId), required: true);

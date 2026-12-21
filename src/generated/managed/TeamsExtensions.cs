@@ -526,22 +526,6 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
-        public IBodyWorkflowAction<PostToConversationResponse, ApiConnectionActionConfiguration> UpdateCardInConversation(Expression<Func<ReplyWithCardToConversationPosterInput>> poster, Expression<Func<string>> location, Expression<Func<object>> body)
-        {
-            var __workflow_poster = WorkflowExpression.Compile(poster, nameof(poster), required: true);
-            var __workflow_location = WorkflowExpression.Compile(location, nameof(location), required: true);
-            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<PostToConversationResponse, ApiConnectionActionConfiguration>(() =>
-            {
-                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1.0/teams/conversation/updateAdaptivecard/poster/{0}/location/{1}", __workflow_poster.WithUrlEncoding(1), __workflow_location.WithUrlEncoding(1)));
-                var apiCallHttpMethod = "post";
-                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<PostToConversationResponse>(callPayload);
-            });
-        }
-
-        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> HttpRequest(Expression<Func<string>> uri, Expression<Func<MethodInput>> method, Expression<Func<string>> body = null, Expression<Func<string>> contentType = null, Expression<Func<string>> customHeader1 = null, Expression<Func<string>> customHeader2 = null, Expression<Func<string>> customHeader3 = null, Expression<Func<string>> customHeader4 = null, Expression<Func<string>> customHeader5 = null)
         {
             var __workflow_uri = WorkflowExpression.Compile(uri, nameof(uri), required: true);
@@ -1109,6 +1093,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
 
     public class TeamsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IBodyWorkflowTrigger<ChatMessage[], ApiConnectionPollingTriggerConfiguration> OnNewChannelMessage(Expression<Func<string>> groupId, Expression<Func<string>> channelId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -1123,6 +1108,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IBodyWorkflowTrigger<ChatMessage[], ApiConnectionPollingTriggerConfiguration> OnNewChannelMessageMentioningMe(Expression<Func<string>> groupId, Expression<Func<string>> channelId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -1137,6 +1123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookAtMentionTrigger(Expression<Func<ThreadTypeInput>> threadType, Expression<Func<object>> requestBody = null)
         {
             var __workflow_threadType = WorkflowExpression.Compile(threadType, nameof(threadType), required: true);
@@ -1152,6 +1139,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookMessageReactionTrigger(Expression<Func<string>> reactionKey, Expression<Func<FrequencyInput>> frequency, Expression<Func<RunningPolicyInput>> runningPolicy, Expression<Func<ThreadTypeInput>> threadType, Expression<Func<object>> requestBody = null)
         {
             var __workflow_reactionKey = WorkflowExpression.Compile(reactionKey, nameof(reactionKey), required: true);
@@ -1173,6 +1161,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TranscriptTrigger(Expression<Func<ScopeTypeInput>> scopeType, Expression<Func<RecordingTriggerBodyInput>> body)
         {
             var __workflow_scopeType = WorkflowExpression.Compile(scopeType, nameof(scopeType), required: true);
@@ -1188,6 +1177,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RecordingTrigger(Expression<Func<ScopeTypeInput>> scopeType, Expression<Func<RecordingTriggerBodyInput>> body)
         {
             var __workflow_scopeType = WorkflowExpression.Compile(scopeType, nameof(scopeType), required: true);
@@ -1203,6 +1193,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookChatMessageTrigger()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1215,6 +1206,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookKeywordTrigger(Expression<Func<ThreadTypeInput>> threadType, Expression<Func<string>> search, Expression<Func<object>> requestBody = null)
         {
             var __workflow_threadType = WorkflowExpression.Compile(threadType, nameof(threadType), required: true);
@@ -1232,6 +1224,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookNewMessageTrigger(Expression<Func<ThreadTypeInput>> threadType, Expression<Func<object>> requestBody = null)
         {
             var __workflow_threadType = WorkflowExpression.Compile(threadType, nameof(threadType), required: true);
@@ -1247,6 +1240,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IBodyWorkflowTrigger<OnGroupMemberChangeResponseItem[], ApiConnectionPollingTriggerConfiguration> OnTeamMemberRemoved(Expression<Func<string>> groupId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -1261,6 +1255,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teams")]
         public IBodyWorkflowTrigger<OnGroupMemberChangeResponseItem[], ApiConnectionPollingTriggerConfiguration> OnTeamMemberAdded(Expression<Func<string>> groupId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -1336,7 +1331,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string WebLast { get; set; }
 
         [JsonProperty("onlineMeetingUrl")]
-        public string OnlineMeetingURL { get; set; }
+        public string OnlineMeetingUrl { get; set; }
 
         [JsonProperty("allowNewTimeProposals")]
         public bool AllowNewTimeProposals { get; set; }
@@ -1744,7 +1739,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string AHyperlinkForTheChannelInMicrosoftTeams { get; set; }
 
         [JsonProperty("filesFolderWebUrl")]
-        public string SharePointFolderURLForChannel { get; set; }
+        public string SharePointFolderUrlForChannel { get; set; }
 
         [JsonProperty("createdDateTime")]
         public string ChannelCreationTime { get; set; }
@@ -2080,7 +2075,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string Locale { get; set; }
 
         [JsonProperty("webUrl")]
-        public string WebURL { get; set; }
+        public string WebUrl { get; set; }
 
         [JsonProperty("policyViolation")]
         public JToken PolicyViolation { get; set; }
@@ -2182,7 +2177,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string UserId { get; set; }
 
         [JsonProperty("visibleHistoryStartDateTime")]
-        public string StartTimeOfConversationSVisibleHistory { get; set; }
+        public string StartTimeOfConversationVisibleHistory { get; set; }
     }
 
     public class GetTeamResponse
@@ -2200,7 +2195,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string InternalId { get; set; }
 
         [JsonProperty("webUrl")]
-        public string TeamSWebUrl { get; set; }
+        public string TeamWebUrl { get; set; }
 
         [JsonProperty("isArchived")]
         public bool Archived { get; set; }
@@ -2284,7 +2279,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
     public class DiscoverySettings
     {
         [JsonProperty("showInTeamsSearchAndSuggestions")]
-        public bool ShowInTeamSSearchAndSuggestions { get; set; }
+        public bool ShowInTeamSearchAndSuggestions { get; set; }
     }
 
     public class AtMentionUserV1
@@ -2416,6 +2411,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
 
         [JsonProperty("conversationId")]
         public string ConversationId { get; set; }
+
+        [JsonProperty("succeeded")]
+        public bool Succeeded { get; set; }
+
+        [JsonProperty("code")]
+        public int ResultCode { get; set; }
+
+        [JsonProperty("error")]
+        public string Error { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -2492,11 +2496,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum MethodInput
     {
-        GET,
-        POST,
-        PUT,
-        PATCH,
-        DELETE
+        [EnumMember(Value = "GET")]
+        Get,
+        [EnumMember(Value = "POST")]
+        Post,
+        [EnumMember(Value = "PUT")]
+        Put,
+        [EnumMember(Value = "PATCH")]
+        Patch,
+        [EnumMember(Value = "DELETE")]
+        Delete
     }
 
     public class AddMemberToChatBodyInput
@@ -2534,7 +2543,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string CreationTime { get; set; }
 
         [JsonProperty("joinWebUrl")]
-        public string JoinWebURL { get; set; }
+        public string JoinWebUrl { get; set; }
 
         [JsonProperty("joinMeetingIdSettings")]
         public GetOnlineMeetingResponseJoinMeetingIdSettingsType JoinMeetingIdSettings { get; set; }
@@ -2561,7 +2570,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string AllowMeetingChat { get; set; }
 
         [JsonProperty("meetingOptionsWebUrl")]
-        public string MeetingOptionsWebURL { get; set; }
+        public string MeetingOptionsWebUrl { get; set; }
     }
 
     public class GetOnlineMeetingResponseJoinMeetingIdSettingsType
@@ -2585,7 +2594,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
     public class GetOnlineMeetingResponseParticipantsTypeOrganizerType
     {
         [JsonProperty("upn")]
-        public string UPN { get; set; }
+        public string Upn { get; set; }
 
         [JsonProperty("identity")]
         public GetOnlineMeetingResponseParticipantsTypeOrganizerTypeIdentityType Identity { get; set; }
@@ -2618,7 +2627,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string TollFreeNumber { get; set; }
 
         [JsonProperty("dialinUrl")]
-        public string DialInURL { get; set; }
+        public string DialInUrl { get; set; }
     }
 
     public class GetOnlineMeetingResponseLobbyBypassSettingsType
@@ -2636,7 +2645,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         [EnumMember(Value = "meetingId")]
         MeetingId,
         [EnumMember(Value = "joinWebUrl")]
-        JoinWebURL,
+        JoinWebUrl,
         [EnumMember(Value = "joinMeetingId")]
         JoinMeetingIdMeetingCode
     }
@@ -2659,7 +2668,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string CreatedDateTime { get; set; }
 
         [JsonProperty("transcriptContentUrl")]
-        public string TranscriptContentURL { get; set; }
+        public string TranscriptContentUrl { get; set; }
 
         [JsonProperty("meetingId")]
         public string MeetingId { get; set; }
@@ -2689,7 +2698,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string CreatedDateTime { get; set; }
 
         [JsonProperty("recordingContentUrl")]
-        public string RecordingContentURL { get; set; }
+        public string RecordingContentUrl { get; set; }
 
         [JsonProperty("meetingId")]
         public string MeetingId { get; set; }
@@ -2941,17 +2950,17 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
 
     public class CreateTagBodyInput
     {
-        public CreateTagBodyInput(string displayName, string membersIDs)
+        public CreateTagBodyInput(string displayName, string membersIds)
         {
             this.DisplayName = displayName;
-            this.MembersIDs = membersIDs;
+            this.MembersIds = membersIds;
         }
 
         [JsonProperty("displayName", DefaultValueHandling = DefaultValueHandling.Include)]
         public string DisplayName { get; set; }
 
         [JsonProperty("members", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string MembersIDs { get; set; }
+        public string MembersIds { get; set; }
     }
 
     public class UpdateTagBodyInput
@@ -2973,13 +2982,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
 
     public class AddMemberToTagBodyInput
     {
-        public AddMemberToTagBodyInput(string userSId)
+        public AddMemberToTagBodyInput(string userId)
         {
-            this.UserSId = userSId;
+            this.UserId = userId;
         }
 
         [JsonProperty("userId", DefaultValueHandling = DefaultValueHandling.Include)]
-        public string UserSId { get; set; }
+        public string UserId { get; set; }
     }
 
     public class GetTagMembersResponseSchema
@@ -3051,7 +3060,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teams
         public string EndDateTime { get; set; }
 
         [JsonProperty("recapUrl")]
-        public string RecapURL { get; set; }
+        public string RecapUrl { get; set; }
 
         [JsonProperty("meetingNotes")]
         public AiInsightMeetingNote[] MeetingNotes { get; set; }

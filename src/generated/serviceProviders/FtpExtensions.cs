@@ -282,6 +282,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Ftp
 
     public class FtpTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "Ftp")]
         public IBodyWorkflowTrigger<WhenFtpFilesAreAddedOrModifiedOutputItem[], WhenFtpFilesAreAddedOrModifiedTriggerConfiguration> WhenFtpFilesAreAddedOrModified(Expression<Func<string>> folderPath, Expression<Func<int>> maxFileCount = null, Expression<Func<string>> oldFileCutOffTimestamp = null, Expression<Func<bool>> ignoreSubFolders = null)
         {
             var __workflow_folderPath = WorkflowExpression.Compile(folderPath, nameof(folderPath), required: true);

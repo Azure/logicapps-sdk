@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Wavelength
 
     public class WavelengthTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "wavelength")]
         public IBodyWorkflowTrigger<FlowListItem[], ApiConnectionPollingTriggerConfiguration> OnFlowChanged(Expression<Func<string>> folderId = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: false);
@@ -55,7 +56,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Wavelength
         public string MyRole { get; set; }
 
         [JsonProperty("open_url")]
-        public string OpenURL { get; set; }
+        public string OpenUrl { get; set; }
     }
 }
 

@@ -27,6 +27,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Formstackforms
 
     public class FormstackformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "formstackforms")]
         public IBodyWorkflowTrigger<FormstackFormSubmittedResponse, ApiConnectionPollingTriggerConfiguration> FormstackFormSubmitted(Expression<Func<int>> formId)
         {
             var __workflow_formId = WorkflowExpression.Compile(formId, nameof(formId), required: true);

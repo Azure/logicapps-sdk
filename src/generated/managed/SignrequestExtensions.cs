@@ -29,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Signrequest
 
     public class SignrequestTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "signrequest")]
         public IBodyWorkflowTrigger<WebhookSubscription, ApiConnectionPollingTriggerConfiguration> WebhooksCreate(Expression<Func<WebhooksCreateDataInput>> data)
         {
             var __workflow_data = WorkflowExpression.Compile(data, nameof(data), required: true);

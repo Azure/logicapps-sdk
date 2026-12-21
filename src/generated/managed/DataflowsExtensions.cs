@@ -31,6 +31,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dataflows
 
     public class DataflowsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dataflows")]
         public IBodyWorkflowTrigger<RefreshModel, ApiConnectionPollingTriggerConfiguration> OnRefreshComplete(Expression<Func<WorkspaceTypeInput>> workspaceType, Expression<Func<string>> groupIdForOnRefreshComplete, Expression<Func<string>> dataflowIdForOnRefreshComplete)
         {
             var __workflow_workspaceType = WorkflowExpression.Compile(workspaceType, nameof(workspaceType), required: true);

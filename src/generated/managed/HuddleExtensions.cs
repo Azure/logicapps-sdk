@@ -120,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddle
 
     public class HuddleTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddle")]
         public IBodyWorkflowTrigger<PollFolderForFileUploadResponse, ApiConnectionPollingTriggerConfiguration> PollFolderForFileUpload(Expression<Func<string>> workspaceId, Expression<Func<string>> folderId)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -134,6 +135,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Huddle
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "huddle")]
         public IBodyWorkflowTrigger<PollWorkspaceForNewApprovalResponse, ApiConnectionPollingTriggerConfiguration> PollWorkspaceForNewApproval(Expression<Func<string>> workspaceId)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);

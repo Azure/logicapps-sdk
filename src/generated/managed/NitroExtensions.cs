@@ -31,6 +31,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nitro
 
     public class NitroTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nitro")]
         public IBodyWorkflowTrigger<Error, ApiConnectionPollingTriggerConfiguration> WebhookDocumentSignedTrigger()
         {
             return new DeferredBodyTrigger<Error, ApiConnectionPollingTriggerConfiguration>(() =>

@@ -187,10 +187,10 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         }
 
         [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sap")]
-        public IBodyWorkflowAction<JToken, ConfirmTransactionIdActionConfiguration> ConfirmTransactionId(Expression<Func<string>> tId)
+        public IWorkflowAction<ConfirmTransactionIdActionConfiguration> ConfirmTransactionId(Expression<Func<string>> tId)
         {
             var __workflow_tId = WorkflowExpression.Compile(tId, nameof(tId), required: true);
-            return new DeferredBodyAction<JToken, ConfirmTransactionIdActionConfiguration>(() =>
+            return new DeferredWorkflowAction<ConfirmTransactionIdActionConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["tId"] = ExpressionConverter.ConvertO(__workflow_tId);
@@ -199,7 +199,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/sap", operationId: "confirmTransactionId", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderBodyAction<JToken, ConfirmTransactionIdActionConfiguration>(serviceProviderInput);
+                return new ServiceProviderAction<ConfirmTransactionIdActionConfiguration>(serviceProviderInput);
             });
         }
 
@@ -287,10 +287,10 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         }
 
         [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sap")]
-        public IBodyWorkflowAction<JToken, CloseSessionActionConfiguration> CloseSession(Expression<Func<string>> sessionId)
+        public IWorkflowAction<CloseSessionActionConfiguration> CloseSession(Expression<Func<string>> sessionId)
         {
             var __workflow_sessionId = WorkflowExpression.Compile(sessionId, nameof(sessionId), required: true);
-            return new DeferredBodyAction<JToken, CloseSessionActionConfiguration>(() =>
+            return new DeferredWorkflowAction<CloseSessionActionConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["sessionId"] = ExpressionConverter.ConvertO(__workflow_sessionId);
@@ -299,7 +299,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/sap", operationId: "closeSession", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderBodyAction<JToken, CloseSessionActionConfiguration>(serviceProviderInput);
+                return new ServiceProviderAction<CloseSessionActionConfiguration>(serviceProviderInput);
             });
         }
 
@@ -460,11 +460,11 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         }
 
         [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sap")]
-        public IBodyWorkflowAction<JToken, RespondToSapServerActionConfiguration> RespondToSapServer(Expression<Func<string>> body, Expression<Func<bool>> safeType = null)
+        public IWorkflowAction<RespondToSapServerActionConfiguration> RespondToSapServer(Expression<Func<string>> body, Expression<Func<bool>> safeType = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
             var __workflow_safeType = WorkflowExpression.Compile(safeType, nameof(safeType), required: false);
-            return new DeferredBodyAction<JToken, RespondToSapServerActionConfiguration>(() =>
+            return new DeferredWorkflowAction<RespondToSapServerActionConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["body"] = ExpressionConverter.ConvertO(__workflow_body);
@@ -478,12 +478,12 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/sap", operationId: "respondToSapServer", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderBodyAction<JToken, RespondToSapServerActionConfiguration>(serviceProviderInput);
+                return new ServiceProviderAction<RespondToSapServerActionConfiguration>(serviceProviderInput);
             });
         }
 
         [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sap")]
-        public IBodyWorkflowAction<JToken, SendExceptionToSapServerActionConfiguration> SendExceptionToSapServer(Expression<Func<string>> sendExceptionToSapServerErrorMessage, Expression<Func<string>> sendExceptionToSapServerExceptionName = null, Expression<Func<string>> sendExceptionToSapServerMessageType = null, Expression<Func<string>> sendExceptionToSapServerMessageClass = null, Expression<Func<string>> sendExceptionToSapServerMessageNumber = null, Expression<Func<bool>> sendExceptionToSapServerIsAbapMessage = null)
+        public IWorkflowAction<SendExceptionToSapServerActionConfiguration> SendExceptionToSapServer(Expression<Func<string>> sendExceptionToSapServerErrorMessage, Expression<Func<string>> sendExceptionToSapServerExceptionName = null, Expression<Func<string>> sendExceptionToSapServerMessageType = null, Expression<Func<string>> sendExceptionToSapServerMessageClass = null, Expression<Func<string>> sendExceptionToSapServerMessageNumber = null, Expression<Func<bool>> sendExceptionToSapServerIsAbapMessage = null)
         {
             var __workflow_sendExceptionToSapServerErrorMessage = WorkflowExpression.Compile(sendExceptionToSapServerErrorMessage, nameof(sendExceptionToSapServerErrorMessage), required: true);
             var __workflow_sendExceptionToSapServerExceptionName = WorkflowExpression.Compile(sendExceptionToSapServerExceptionName, nameof(sendExceptionToSapServerExceptionName), required: false);
@@ -491,7 +491,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
             var __workflow_sendExceptionToSapServerMessageClass = WorkflowExpression.Compile(sendExceptionToSapServerMessageClass, nameof(sendExceptionToSapServerMessageClass), required: false);
             var __workflow_sendExceptionToSapServerMessageNumber = WorkflowExpression.Compile(sendExceptionToSapServerMessageNumber, nameof(sendExceptionToSapServerMessageNumber), required: false);
             var __workflow_sendExceptionToSapServerIsAbapMessage = WorkflowExpression.Compile(sendExceptionToSapServerIsAbapMessage, nameof(sendExceptionToSapServerIsAbapMessage), required: false);
-            return new DeferredBodyAction<JToken, SendExceptionToSapServerActionConfiguration>(() =>
+            return new DeferredWorkflowAction<SendExceptionToSapServerActionConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["SendExceptionToSapServerErrorMessage"] = ExpressionConverter.ConvertO(__workflow_sendExceptionToSapServerErrorMessage);
@@ -525,7 +525,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/sap", operationId: "sendExceptionToSapServer", connectionName: connectionId),
                     Parameters = serviceProviderParameters
                 };
-                return new ServiceProviderBodyAction<JToken, SendExceptionToSapServerActionConfiguration>(serviceProviderInput);
+                return new ServiceProviderAction<SendExceptionToSapServerActionConfiguration>(serviceProviderInput);
             });
         }
 
@@ -758,6 +758,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
 
     public class SapTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "sap")]
         public IBodyWorkflowTrigger<SapTriggerOutput, SapTriggerTriggerConfiguration> SapTrigger(Expression<Func<SapTriggerInputIdocFormatType>> idocFormat, Expression<Func<int>> degreeOfParallelism, Expression<Func<string>> gatewayHost, Expression<Func<string>> gatewayService, Expression<Func<string>> programId, Expression<Func<string>> sncPartnerNames = null, Expression<Func<bool>> receiveIDocsWithUnreleasedSegmentsV2 = null, Expression<Func<string>> defaultIDocRelease = null, Expression<Func<string>> receivedIDocTypeReleaseMapping = null, Expression<Func<bool>> gatewayWithoutWorkProcess = null)
         {
             var __workflow_idocFormat = WorkflowExpression.Compile(idocFormat, nameof(idocFormat), required: true);
@@ -869,8 +870,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
 
     public class SapTriggerOutputRfcServerContextTypeTransactionIdType
     {
-        [JsonProperty("Guid")]
-        public string Id { get; set; }
+        public string Guid { get; set; }
         public string Tid { get; set; }
     }
 
@@ -913,15 +913,19 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
     [JsonConverter(typeof(StringEnumConverter))]
     public enum CallRfcInputInputBodyTypeType
     {
-        XML,
-        JSON
+        [EnumMember(Value = "XML")]
+        Xml,
+        [EnumMember(Value = "JSON")]
+        Json
     }
 
     [JsonConverter(typeof(StringEnumConverter))]
     public enum CallRfcInputOutputBodyTypeType
     {
-        XML,
-        JSON
+        [EnumMember(Value = "XML")]
+        Xml,
+        [EnumMember(Value = "JSON")]
+        Json
     }
 
     public class CreateRfcTransactionOutput
@@ -933,7 +937,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         public string TId { get; set; }
 
         [JsonProperty("guid")]
-        public string Id { get; set; }
+        public string Guid { get; set; }
 
         [JsonProperty("queueName")]
         public string QueueName { get; set; }
@@ -948,7 +952,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         public string TId { get; set; }
 
         [JsonProperty("guid")]
-        public string Id { get; set; }
+        public string Guid { get; set; }
 
         [JsonProperty("queueName")]
         public string QueueName { get; set; }
@@ -963,7 +967,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         public string TId { get; set; }
 
         [JsonProperty("guid")]
-        public string Id { get; set; }
+        public string Guid { get; set; }
 
         [JsonProperty("queueName")]
         public string QueueName { get; set; }
@@ -978,7 +982,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         public string TId { get; set; }
 
         [JsonProperty("guid")]
-        public string Id { get; set; }
+        public string Guid { get; set; }
 
         [JsonProperty("queueName")]
         public string QueueName { get; set; }
@@ -993,7 +997,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         public string TId { get; set; }
 
         [JsonProperty("guid")]
-        public string Id { get; set; }
+        public string Guid { get; set; }
 
         [JsonProperty("queueName")]
         public string QueueName { get; set; }
@@ -1195,11 +1199,13 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
     [JsonConverter(typeof(StringEnumConverter))]
     public enum GetSchemaV2InputOperationTypeType
     {
-        BAPI,
-        RFC,
+        [EnumMember(Value = "BAPI")]
+        Bapi,
+        [EnumMember(Value = "RFC")]
+        Rfc,
         IDoc,
         [EnumMember(Value = "tRFC")]
-        TRFC
+        Trfc
     }
 
     public class GetIDocListOutput
@@ -1225,7 +1231,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
     public enum RunDiagnosticsInputOperationTypeType
     {
         [EnumMember(Value = "Fetch RFC Metadata")]
-        FetchRFCMetadata,
+        FetchRfcMetadata,
         [EnumMember(Value = "Fetch IDoc Data Record Metadata")]
         FetchIDocDataRecordMetadata,
         [EnumMember(Value = "Check connection")]
@@ -1233,9 +1239,9 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Sap
         [EnumMember(Value = "Get system information")]
         GetSystemInformation,
         [EnumMember(Value = "Call RFC PING")]
-        CallRFCPING,
+        CallRfcPing,
         [EnumMember(Value = "Check RFC destination")]
-        CheckRFCDestination,
+        CheckRfcDestination,
         [EnumMember(Value = "Get destination type")]
         GetDestinationType
     }

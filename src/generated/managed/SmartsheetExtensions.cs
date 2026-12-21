@@ -190,6 +190,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
 
     public class SmartsheetTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<SmartsheetCollectionSheet, ApiConnectionPollingTriggerConfiguration> OnNewSheet(Expression<Func<string>> optionalFolderId = null)
         {
             var __workflow_optionalFolderId = WorkflowExpression.Compile(optionalFolderId, nameof(optionalFolderId), required: false);
@@ -204,6 +205,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<SmartsheetCollectionSheet, ApiConnectionPollingTriggerConfiguration> OnUpdatedSheet(Expression<Func<string>> optionalFolderId = null)
         {
             var __workflow_optionalFolderId = WorkflowExpression.Compile(optionalFolderId, nameof(optionalFolderId), required: false);
@@ -218,6 +220,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<SmartsheetCollectionDiscussionComment, ApiConnectionPollingTriggerConfiguration> OnNewComment(Expression<Func<string>> sheetId)
         {
             var __workflow_sheetId = WorkflowExpression.Compile(sheetId, nameof(sheetId), required: true);
@@ -230,6 +233,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<SmartsheetCollectionSheetWithRows, ApiConnectionPollingTriggerConfiguration> OnUpdatedSpecificSheet(Expression<Func<string>> sheetId, Expression<Func<string>> columns = null)
         {
             var __workflow_sheetId = WorkflowExpression.Compile(sheetId, nameof(sheetId), required: true);
@@ -245,6 +249,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<RowResponse, ApiConnectionPollingTriggerConfiguration> OnRowCreated(Expression<Func<string>> sheetId, Expression<Func<string>> columns = null)
         {
             var __workflow_sheetId = WorkflowExpression.Compile(sheetId, nameof(sheetId), required: true);
@@ -260,6 +265,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<CommentResponse, ApiConnectionPollingTriggerConfiguration> OnCommentAdded(Expression<Func<string>> sheetId, Expression<Func<string>> discussionId)
         {
             var __workflow_sheetId = WorkflowExpression.Compile(sheetId, nameof(sheetId), required: true);
@@ -273,6 +279,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "smartsheet")]
         public IBodyWorkflowTrigger<SmartsheetCollectionGetDiscussionResponse, ApiConnectionPollingTriggerConfiguration> OnDiscussionCreated(Expression<Func<string>> sheetId)
         {
             var __workflow_sheetId = WorkflowExpression.Compile(sheetId, nameof(sheetId), required: true);
@@ -316,7 +323,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
     public class SheetWithRows
     {
         [JsonProperty("rowHTML")]
-        public string SheetHTML { get; set; }
+        public string SheetHtml { get; set; }
 
         [JsonProperty("accessLevel")]
         public string AccessLevel { get; set; }
@@ -388,7 +395,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Smartsheet
         public RowCell[] Cells { get; set; }
 
         [JsonProperty("rowHTML")]
-        public string RowHTML { get; set; }
+        public string RowHtml { get; set; }
     }
 
     public class RowCell

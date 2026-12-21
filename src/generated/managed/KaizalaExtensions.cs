@@ -185,7 +185,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
-        public IBodyWorkflowAction<UploadMediaResponse, ApiConnectionActionConfiguration> UploadMediaFromURL(Expression<Func<MediaUrlInput>> mediaUrl)
+        public IBodyWorkflowAction<UploadMediaResponse, ApiConnectionActionConfiguration> UploadMediaFromUrl(Expression<Func<MediaUrlInput>> mediaUrl)
         {
             var __workflow_mediaUrl = WorkflowExpression.Compile(mediaUrl, nameof(mediaUrl), required: true);
             return new DeferredBodyAction<UploadMediaResponse, ApiConnectionActionConfiguration>(() =>
@@ -250,6 +250,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
 
     public class KaizalaTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ActionCreatedOnGroup(Expression<Func<string>> objectId, Expression<Func<string>> actionPackageId = null)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -267,6 +268,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AnnouncementOnGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -281,6 +283,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupAddedToGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -295,6 +298,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GroupRemovedFromGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -309,6 +313,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> MemberAddedToGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -323,6 +328,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> MemberRemovedFromGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -337,6 +343,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SurveyCreatedOnGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -351,6 +358,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TextMessageCreatedOnGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -365,6 +373,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SurveyResponseOnGroup(Expression<Func<string>> groupId, Expression<Func<string>> objectId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -381,6 +390,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AttachmentOnGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);
@@ -395,6 +405,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ActionResponseOnGroup(Expression<Func<string>> groupId, Expression<Func<string>> actionPackageId, Expression<Func<string>> objectId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -413,6 +424,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kaizala
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kaizala")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UserJoinedOnGroup(Expression<Func<string>> objectId)
         {
             var __workflow_objectId = WorkflowExpression.Compile(objectId, nameof(objectId), required: true);

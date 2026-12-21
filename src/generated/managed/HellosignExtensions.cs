@@ -72,6 +72,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hellosign
 
     public class HellosignTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "hellosign")]
         public IBodyWorkflowTrigger<RequestResponse[], ApiConnectionPollingTriggerConfiguration> OnNewRequest()
         {
             return new DeferredBodyTrigger<RequestResponse[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -83,6 +84,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hellosign
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "hellosign")]
         public IBodyWorkflowTrigger<RequestResponse[], ApiConnectionPollingTriggerConfiguration> OnRequestCompleted()
         {
             return new DeferredBodyTrigger<RequestResponse[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -94,6 +96,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hellosign
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "hellosign")]
         public IBodyWorkflowTrigger<RequestResponse[], ApiConnectionPollingTriggerConfiguration> OnRequestDeclined()
         {
             return new DeferredBodyTrigger<RequestResponse[], ApiConnectionPollingTriggerConfiguration>(() =>

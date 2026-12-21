@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Activityinfo
 
     public class ActivityinfoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "activityinfo")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> AddRecordTrigger(Expression<Func<string>> formId, Expression<Func<BodyInput>> body)
         {
             var __workflow_formId = WorkflowExpression.Compile(formId, nameof(formId), required: true);
@@ -32,6 +33,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Activityinfo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "activityinfo")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> EditRecordTrigger(Expression<Func<string>> formId, Expression<Func<BodyInput>> body)
         {
             var __workflow_formId = WorkflowExpression.Compile(formId, nameof(formId), required: true);
@@ -48,6 +50,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Activityinfo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "activityinfo")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> DeleteRecordTrigger(Expression<Func<string>> formId, Expression<Func<BodyInput>> body)
         {
             var __workflow_formId = WorkflowExpression.Compile(formId, nameof(formId), required: true);

@@ -99,6 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cyberproof
 
     public class CyberproofTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cyberproof")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CPTrigger(Expression<Func<CPTriggerActionReqInput>> actionReq)
         {
             var __workflow_actionReq = WorkflowExpression.Compile(actionReq, nameof(actionReq), required: true);

@@ -311,7 +311,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
-        public IWorkflowAction<ApiConnectionActionConfiguration> EditNVP(Expression<Func<EditNVPBodyInput>> body)
+        public IWorkflowAction<ApiConnectionActionConfiguration> EditNvp(Expression<Func<EditNvpBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
             return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
@@ -727,6 +727,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
 
     public class ImanageworkTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
         public IBodyWorkflowTrigger<SingleSelectedDocumentResponse, ApiConnectionPollingTriggerConfiguration> SingleSelectedDocument(Expression<Func<SingleSelectedDocumentBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -740,6 +741,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
         public IBodyWorkflowTrigger<MultipleSelectedDocumentsResponse, ApiConnectionPollingTriggerConfiguration> MultipleSelectedDocuments(Expression<Func<MultipleSelectedDocumentsBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -753,6 +755,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
         public IBodyWorkflowTrigger<SingleSelectedWorkspaceResponse, ApiConnectionPollingTriggerConfiguration> SingleSelectedWorkspace(Expression<Func<RegisterGenericWorkflowBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -766,6 +769,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
         public IBodyWorkflowTrigger<MultipleSelectedWorkspacesResponse, ApiConnectionPollingTriggerConfiguration> MultipleSelectedWorkspaces(Expression<Func<MultipleSelectedWorkspacesBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -779,6 +783,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
         public IBodyWorkflowTrigger<RegisterGenericWorkflowResponse, ApiConnectionPollingTriggerConfiguration> RegisterGenericWorkflow(Expression<Func<RegisterGenericWorkflowBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -792,6 +797,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanagework")]
         public IBodyWorkflowTrigger<RegisterFormWorkflowResponse, ApiConnectionPollingTriggerConfiguration> RegisterFormWorkflow(Expression<Func<RegisterFormWorkflowBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1875,9 +1881,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanagework
         public string Name { get; set; }
     }
 
-    public class EditNVPBodyInput
+    public class EditNvpBodyInput
     {
-        public EditNVPBodyInput(string objectId)
+        public EditNvpBodyInput(string objectId)
         {
             this.ObjectId = objectId;
         }

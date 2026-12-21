@@ -1862,6 +1862,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
 
     public class ImpexiumTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenIndividualCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1875,6 +1876,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenIndividualDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1888,6 +1890,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenIndividualRequestForgotten()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1901,6 +1904,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenProductPurchased(Expression<Func<WhenProductPurchasedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1915,6 +1919,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenCommitteeMemberUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1928,6 +1933,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenPurchaseCancelled(Expression<Func<WhenPurchaseCancelledBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1942,6 +1948,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenRequestUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1955,6 +1962,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenEmailUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1968,6 +1976,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenCustomerCustomFieldValueUpdated(Expression<Func<WhenCustomerCustomFieldValueUpdatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1982,6 +1991,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenCustomerIsMerged()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1995,6 +2005,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenCustomerRelationshipUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -2008,6 +2019,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenCustomerPhoneUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -2021,6 +2033,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenCustomerAddressUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -2034,6 +2047,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenEventRegistrationSubstituted(Expression<Func<WhenEventRegistrationSubstitutedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -2048,6 +2062,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenPurchasePaid(Expression<Func<WhenPurchasePaidBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -2062,6 +2077,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "impexium")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenMembershipTerminated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -2508,7 +2524,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -3176,7 +3192,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -3386,7 +3402,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -3683,7 +3699,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -3893,7 +3909,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -4118,7 +4134,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -4667,7 +4683,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -4877,7 +4893,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -5364,7 +5380,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public bool CanPurchaseForOrganization { get; set; }
 
         [JsonProperty("canManagePAC")]
-        public bool CanManagePAC { get; set; }
+        public bool CanManagePac { get; set; }
 
         [JsonProperty("canManageOrganization")]
         public bool CanManageOrganization { get; set; }
@@ -5706,7 +5722,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -6102,7 +6118,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -6321,7 +6337,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -6636,7 +6652,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -7239,7 +7255,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -7527,7 +7543,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -7800,7 +7816,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -8010,7 +8026,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -8283,7 +8299,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -8707,7 +8723,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -9094,7 +9110,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -9590,7 +9606,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -9794,7 +9810,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -10082,7 +10098,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -10355,7 +10371,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -10565,7 +10581,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -10841,7 +10857,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -11072,7 +11088,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -11424,7 +11440,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -11634,7 +11650,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -11820,7 +11836,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         public string StateAbbreviation { get; set; }
 
         [JsonProperty("stateISOCode")]
-        public string StateISOCode { get; set; }
+        public string StateIsoCode { get; set; }
 
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -11931,7 +11947,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -11946,7 +11962,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -11961,7 +11977,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -11984,7 +12000,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -11999,7 +12015,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12022,7 +12038,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12037,7 +12053,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12052,7 +12068,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12075,7 +12091,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12090,7 +12106,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12105,7 +12121,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12120,7 +12136,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12135,7 +12151,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12158,7 +12174,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12181,7 +12197,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";
@@ -12196,7 +12212,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Impexium
         internal string Secret { get; set; } = "Impexium";
 
         [JsonProperty("callBackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallBackUrl { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("description", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Description { get; set; } = "Added by Impexium Connector";

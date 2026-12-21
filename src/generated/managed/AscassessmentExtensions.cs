@@ -16,7 +16,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ascassessment
 
     public class AscassessmentTriggers([ConnectionName] string connectionId)
     {
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ASCAssessmentTriggerSubscribe()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ascassessment")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AscAssessmentTriggerSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {

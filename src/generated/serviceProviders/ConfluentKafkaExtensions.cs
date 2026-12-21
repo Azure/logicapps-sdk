@@ -74,6 +74,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.ConfluentKafka
 
     public class ConfluentKafkaTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "confluentKafka")]
         public IBodyWorkflowTrigger<ReceiveMessageOutput, ReceiveMessageTriggerConfiguration> ReceiveMessage(Expression<Func<string>> topic, Expression<Func<string>> consumerGroup = null, Expression<Func<ReceiveMessageInputAuthenticationModeType>> authenticationMode = null, Expression<Func<ReceiveMessageInputProtocolType>> protocol = null, Expression<Func<string>> avroSchema = null)
         {
             var __workflow_topic = WorkflowExpression.Compile(topic, nameof(topic), required: true);

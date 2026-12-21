@@ -104,6 +104,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
 
     public class TruedialogsmsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "truedialogsms")]
         public IBodyWorkflowTrigger<CallbackCreatedResponse, ApiConnectionPollingTriggerConfiguration> IncomingSmsReceived(Expression<Func<string>> accountId)
         {
             var __workflow_accountId = WorkflowExpression.Compile(accountId, nameof(accountId), required: true);
@@ -119,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "truedialogsms")]
         public IBodyWorkflowTrigger<CallbackCreatedResponse, ApiConnectionPollingTriggerConfiguration> KeywordReceived(Expression<Func<string>> accountId)
         {
             var __workflow_accountId = WorkflowExpression.Compile(accountId, nameof(accountId), required: true);
@@ -134,6 +136,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "truedialogsms")]
         public IBodyWorkflowTrigger<CallbackCreatedResponse, ApiConnectionPollingTriggerConfiguration> StopReceived(Expression<Func<string>> accountId)
         {
             var __workflow_accountId = WorkflowExpression.Compile(accountId, nameof(accountId), required: true);
@@ -149,6 +152,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "truedialogsms")]
         public IBodyWorkflowTrigger<CallbackCreatedResponse, ApiConnectionPollingTriggerConfiguration> DeliveryNoticeReceived(Expression<Func<string>> accountId)
         {
             var __workflow_accountId = WorkflowExpression.Compile(accountId, nameof(accountId), required: true);
@@ -164,6 +168,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "truedialogsms")]
         public IBodyWorkflowTrigger<CallbackCreatedResponse, ApiConnectionPollingTriggerConfiguration> InvalidTargets(Expression<Func<string>> accountId)
         {
             var __workflow_accountId = WorkflowExpression.Compile(accountId, nameof(accountId), required: true);
@@ -579,8 +584,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal int CallbackType { get; set; } = 11;
 
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string URL { get; set; } = "#{listCallbackUrl()}";
+        [JsonProperty("URL", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal string Url { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal bool Active { get; set; } = true;
@@ -591,8 +596,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal int CallbackType { get; set; } = 1;
 
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string URL { get; set; } = "#{listCallbackUrl()}";
+        [JsonProperty("URL", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal string Url { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal bool Active { get; set; } = true;
@@ -603,8 +608,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal int CallbackType { get; set; } = 6;
 
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string URL { get; set; } = "#{listCallbackUrl()}";
+        [JsonProperty("URL", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal string Url { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal bool Active { get; set; } = true;
@@ -615,8 +620,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal int CallbackType { get; set; } = 12;
 
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string URL { get; set; } = "#{listCallbackUrl()}";
+        [JsonProperty("URL", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal string Url { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal bool Active { get; set; } = true;
@@ -627,8 +632,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Truedialogsms
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal int CallbackType { get; set; } = 13;
 
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string URL { get; set; } = "#{listCallbackUrl()}";
+        [JsonProperty("URL", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal string Url { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
         internal bool Active { get; set; } = true;

@@ -314,6 +314,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cosmobot
 
     public class CosmobotTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cosmobot")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnNewTicket()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -326,6 +327,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cosmobot
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cosmobot")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnResolvedTicket()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -338,6 +340,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cosmobot
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cosmobot")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnUpdatedTicketTopic()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -350,6 +353,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cosmobot
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cosmobot")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnNewAnswer()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -362,6 +366,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cosmobot
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cosmobot")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnUpdateAnswer()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -374,6 +379,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cosmobot
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cosmobot")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnAskedQuestion()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

@@ -83,6 +83,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.As2
 
     public class As2Triggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "as2")]
         public IBodyWorkflowTrigger<OnCreatedMicValuesAs2ReplicableMicContentResponse[], ApiConnectionPollingTriggerConfiguration> OnCreatedMicValues(Expression<Func<string>> startSyncTime = null)
         {
             var __workflow_startSyncTime = WorkflowExpression.Compile(startSyncTime, nameof(startSyncTime), required: false);
@@ -101,13 +102,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.As2
     public class MicUpdateResponse
     {
         [JsonProperty("MicUpdateStatus")]
-        public MicUpdateResponseStatusOfTheCreateOrUpdateMICActionType StatusOfTheCreateOrUpdateMICAction { get; set; }
+        public MicUpdateResponseStatusOfTheCreateOrUpdateMicActionType StatusOfTheCreateOrUpdateMicAction { get; set; }
         public MicContent ExistingMicContent { get; set; }
         public EipErrorResponseBody ErrorDetails { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum MicUpdateResponseStatusOfTheCreateOrUpdateMICActionType
+    public enum MicUpdateResponseStatusOfTheCreateOrUpdateMicActionType
     {
         MicEntryCreated,
         MicEntryUpdated,

@@ -175,6 +175,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
 
     public class WebexTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<MembershipsUpdatedResponse, ApiConnectionPollingTriggerConfiguration> MembershipsUpdated()
         {
             return new DeferredBodyTrigger<MembershipsUpdatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -187,6 +188,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<MembershipsDeletedResponse, ApiConnectionPollingTriggerConfiguration> MembershipsDeleted()
         {
             return new DeferredBodyTrigger<MembershipsDeletedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -199,6 +201,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<MembershipsCreatedResponse, ApiConnectionPollingTriggerConfiguration> MembershipsCreated()
         {
             return new DeferredBodyTrigger<MembershipsCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -211,6 +214,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<MessagesCreatedResponse, ApiConnectionPollingTriggerConfiguration> MessagesCreated()
         {
             return new DeferredBodyTrigger<MessagesCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -223,6 +227,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<MessagesDeletedResponse, ApiConnectionPollingTriggerConfiguration> MessagesDeleted()
         {
             return new DeferredBodyTrigger<MessagesDeletedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -235,6 +240,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<SpaceCreatedResponse, ApiConnectionPollingTriggerConfiguration> SpaceCreated()
         {
             return new DeferredBodyTrigger<SpaceCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -247,6 +253,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Webex
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "webex")]
         public IBodyWorkflowTrigger<SpaceUpdatedResponse, ApiConnectionPollingTriggerConfiguration> SpaceUpdated()
         {
             return new DeferredBodyTrigger<SpaceUpdatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>

@@ -161,6 +161,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pinterest
 
     public class PinterestTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pinterest")]
         public IBodyWorkflowTrigger<PinResponse, ApiConnectionPollingTriggerConfiguration> OnPinAddedToFollowedBoard(Expression<Func<string>> board)
         {
             var __workflow_board = WorkflowExpression.Compile(board, nameof(board), required: true);
@@ -173,6 +174,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pinterest
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pinterest")]
         public IBodyWorkflowTrigger<PinResponse, ApiConnectionPollingTriggerConfiguration> OnPinAddedToMyBoard(Expression<Func<string>> board)
         {
             var __workflow_board = WorkflowExpression.Compile(board, nameof(board), required: true);
@@ -185,6 +187,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pinterest
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pinterest")]
         public IBodyWorkflowTrigger<UserResponse, ApiConnectionPollingTriggerConfiguration> OnSomeoneFollowsMe()
         {
             return new DeferredBodyTrigger<UserResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -269,7 +272,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pinterest
         public string Id { get; set; }
 
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
     }
 
     public class UserResponsePage

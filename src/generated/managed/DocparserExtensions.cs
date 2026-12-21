@@ -33,6 +33,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Docparser
 
     public class DocparserTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "docparser")]
         public IBodyWorkflowTrigger<WebhookCreateReponse, ApiConnectionPollingTriggerConfiguration> WebhookCreate(Expression<Func<string>> parserId)
         {
             var __workflow_parserId = WorkflowExpression.Compile(parserId, nameof(parserId), required: true);

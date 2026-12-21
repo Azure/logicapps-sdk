@@ -71,6 +71,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ephesoftsemantikforinvoices
 
     public class EphesoftsemantikforinvoicesTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ephesoftsemantikforinvoices")]
         public IBodyWorkflowTrigger<UploadCreatedResponse, ApiConnectionPollingTriggerConfiguration> TrigSemantikInvoiceCompleted(Expression<Func<TrigSemantikInvoiceCompletedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -106,7 +107,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ephesoftsemantikforinvoices
         public string UploadStatus { get; set; }
 
         [JsonProperty("url")]
-        public string UploadURL { get; set; }
+        public string UploadUrl { get; set; }
     }
 
     public class CreateDocumentUploadBodyInput
@@ -187,7 +188,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ephesoftsemantikforinvoices
         public string UploadStatus { get; set; }
 
         [JsonProperty("url")]
-        public string UploadURL { get; set; }
+        public string UploadUrl { get; set; }
     }
 
     public class CreateVendorUploadBodyInput

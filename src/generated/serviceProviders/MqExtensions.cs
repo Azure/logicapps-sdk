@@ -348,6 +348,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Mq
 
     public class MqTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "mq")]
         public IBodyWorkflowTrigger<PollAvailableOutput, PollAvailableTriggerConfiguration> PollAvailable(Expression<Func<string>> queueName, Expression<Func<int>> waitIntervalInSeconds = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -370,6 +371,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Mq
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "mq")]
         public IBodyWorkflowTrigger<PollBrowseMessagesOutput, PollBrowseMessagesTriggerConfiguration> PollBrowseMessages(Expression<Func<string>> queueName, Expression<Func<bool>> includeInfo, Expression<Func<PollBrowseMessagesInputGetMessageOptionsType>> getMessageOptions = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -394,6 +396,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Mq
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "mq")]
         public IBodyWorkflowTrigger<PollMessagesOutput, PollMessagesTriggerConfiguration> PollMessages(Expression<Func<string>> queueName, Expression<Func<bool>> includeInfo, Expression<Func<PollMessagesInputGetMessageOptionsType>> getMessageOptions = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -2189,7 +2192,6 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Mq
         public string PutApplicationName { get; set; }
 
         [JsonProperty("putApplicationType", DefaultValueHandling = DefaultValueHandling.Include)]
-        [System.ComponentModel.DefaultValue(MoveMessageToDeadLetterQueueInputSendMessageOptionsTypePutApplicationTypeType.NoContext)]
         public MoveMessageToDeadLetterQueueInputSendMessageOptionsTypePutApplicationTypeType? PutApplicationType { get; set; } = global::Microsoft.Azure.Workflows.Sdk.ServiceProviders.Mq.MoveMessageToDeadLetterQueueInputSendMessageOptionsTypePutApplicationTypeType.NoContext;
 
         [JsonProperty("putDateTime")]

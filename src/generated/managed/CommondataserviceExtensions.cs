@@ -92,6 +92,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Commondataservice
 
     public class CommondataserviceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "commondataservice")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnNewItems(Expression<Func<string>> dataset, Expression<Func<string>> table)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);
@@ -105,6 +106,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Commondataservice
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "commondataservice")]
         public IBodyWorkflowTrigger<ItemsList, ApiConnectionPollingTriggerConfiguration> OnUpdatedItems(Expression<Func<string>> dataset, Expression<Func<string>> table)
         {
             var __workflow_dataset = WorkflowExpression.Compile(dataset, nameof(dataset), required: true);

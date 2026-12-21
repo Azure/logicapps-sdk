@@ -69,6 +69,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zippydoc
 
     public class ZippydocTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zippydoc")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnTableChange(Expression<Func<OnTableChangeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -117,7 +118,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zippydoc
     public enum BodyInputTypeType
     {
         [EnumMember(Value = "ON_TABLE_CHANGE")]
-        ONTABLECHANGE
+        OnTableChange
     }
 }
 

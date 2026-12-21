@@ -113,11 +113,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
-        public IBodyWorkflowAction<MCPQueryResponse, ApiConnectionActionConfiguration> McpJiraIssueManagement(Expression<Func<QueryRequestInput>> queryRequest = null, Expression<Func<string>> sessionId = null)
+        public IBodyWorkflowAction<McpQueryResponse, ApiConnectionActionConfiguration> McpJiraIssueManagement(Expression<Func<QueryRequestInput>> queryRequest = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_queryRequest = WorkflowExpression.Compile(queryRequest, nameof(queryRequest), required: false);
             var __workflow_sessionId = WorkflowExpression.Compile(sessionId, nameof(sessionId), required: false);
-            return new DeferredBodyAction<MCPQueryResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<McpQueryResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/mcp/JiraIssueManagement";
                 var apiCallHttpMethod = "post";
@@ -126,7 +126,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
                     callPayload.Queries["sessionId"] = ExpressionConverter.Convert(__workflow_sessionId);
                 if (__workflow_queryRequest != null)
                     callPayload.Body = ExpressionConverter.ConvertO(__workflow_queryRequest);
-                return new ApiConnectionAction<MCPQueryResponse>(callPayload);
+                return new ApiConnectionAction<McpQueryResponse>(callPayload);
             });
         }
 
@@ -339,18 +339,18 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
-        public IBodyWorkflowAction<UserListItem[], ApiConnectionActionConfiguration> ListProjectUsers(Expression<Func<string>> xRequestJirainstance, Expression<Func<string>> projectKey)
+        public IBodyWorkflowAction<ProjectMemberListItem[], ApiConnectionActionConfiguration> ListProjectUsers(Expression<Func<string>> xRequestJirainstance, Expression<Func<string>> projectKey)
         {
             var __workflow_xRequestJirainstance = WorkflowExpression.Compile(xRequestJirainstance, nameof(xRequestJirainstance), required: true);
             var __workflow_projectKey = WorkflowExpression.Compile(projectKey, nameof(projectKey), required: true);
-            return new DeferredBodyAction<UserListItem[], ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<ProjectMemberListItem[], ApiConnectionActionConfiguration>(() =>
             {
-                var apiCallPath = "/v2/user/permission/search";
+                var apiCallPath = "/v3/user/project/search";
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Queries["projectKey"] = ExpressionConverter.Convert(__workflow_projectKey);
                 callPayload.Headers["X-Request-Jirainstance"] = ExpressionConverter.Convert(__workflow_xRequestJirainstance);
-                return new ApiConnectionAction<UserListItem[]>(callPayload);
+                return new ApiConnectionAction<ProjectMemberListItem[]>(callPayload);
             });
         }
 
@@ -390,6 +390,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
 
     public class JiraTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
         public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnNewIssueDatacenter(Expression<Func<string>> projectKey, Expression<Func<string>> xRequestJirainstance = null)
         {
             var __workflow_projectKey = WorkflowExpression.Compile(projectKey, nameof(projectKey), required: true);
@@ -406,6 +407,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
         public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnCloseIssueDatacenter(Expression<Func<string>> projectKey, Expression<Func<string>> xRequestJirainstance = null)
         {
             var __workflow_projectKey = WorkflowExpression.Compile(projectKey, nameof(projectKey), required: true);
@@ -422,7 +424,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
             });
         }
 
-        public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnNewIssueJQLDatacenter(Expression<Func<string>> jql, Expression<Func<string>> xRequestJirainstance = null)
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
+        public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnNewIssueJqlDatacenter(Expression<Func<string>> jql, Expression<Func<string>> xRequestJirainstance = null)
         {
             var __workflow_jql = WorkflowExpression.Compile(jql, nameof(jql), required: true);
             var __workflow_xRequestJirainstance = WorkflowExpression.Compile(xRequestJirainstance, nameof(xRequestJirainstance), required: false);
@@ -438,6 +441,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
         public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnCloseIssue(Expression<Func<string>> projectKey, Expression<Func<string>> xRequestJirainstance = null)
         {
             var __workflow_projectKey = WorkflowExpression.Compile(projectKey, nameof(projectKey), required: true);
@@ -454,6 +458,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
         public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnNewIssue(Expression<Func<string>> projectKey, Expression<Func<string>> xRequestJirainstance = null)
         {
             var __workflow_projectKey = WorkflowExpression.Compile(projectKey, nameof(projectKey), required: true);
@@ -470,7 +475,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
             });
         }
 
-        public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnNewIssueJQL(Expression<Func<string>> jql, Expression<Func<string>> xRequestJirainstance = null)
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jira")]
+        public IBodyWorkflowTrigger<FullIssue[], ApiConnectionPollingTriggerConfiguration> OnNewIssueJql(Expression<Func<string>> jql, Expression<Func<string>> xRequestJirainstance = null)
         {
             var __workflow_jql = WorkflowExpression.Compile(jql, nameof(jql), required: true);
             var __workflow_xRequestJirainstance = WorkflowExpression.Compile(xRequestJirainstance, nameof(xRequestJirainstance), required: false);
@@ -496,7 +502,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string SiteName { get; set; }
 
         [JsonProperty("url")]
-        public string SiteURL { get; set; }
+        public string SiteUrl { get; set; }
     }
 
     public class ListIssuesResponse
@@ -679,7 +685,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string Body { get; set; }
     }
 
-    public class MCPQueryResponse
+    public class McpQueryResponse
     {
         [JsonProperty("jsonrpc")]
         public string Jsonrpc { get; set; }
@@ -973,7 +979,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string IssueKey { get; set; }
 
         [JsonProperty("self")]
-        public string IssueURL { get; set; }
+        public string IssueUrl { get; set; }
 
         [JsonProperty("fields")]
         public FullIssueFieldsType Fields { get; set; }
@@ -1011,8 +1017,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         [JsonProperty("timeestimate")]
         public int TimeEstimate { get; set; }
 
-        [JsonProperty("aggregatetimeestimate")]
-        public int AggregateTimeEstimate { get; set; }
+        [JsonProperty("aggregatetimeoriginalestimate")]
+        public int AggregateTimeOriginalEstimate { get; set; }
 
         [JsonProperty("assignee")]
         public FullIssueFieldsTypeAssigneeType Assignee { get; set; }
@@ -1028,6 +1034,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
 
         [JsonProperty("description")]
         public string Description { get; set; }
+
+        [JsonProperty("aggregatetimeestimate")]
+        public int AggregateTimeEstimate { get; set; }
 
         [JsonProperty("summary")]
         public string Summary { get; set; }
@@ -1063,7 +1072,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string IssueTypeDescription { get; set; }
 
         [JsonProperty("iconUrl")]
-        public string IssueTypeIconURL { get; set; }
+        public string IssueTypeIconUrl { get; set; }
 
         [JsonProperty("name")]
         public string IssueTypeName { get; set; }
@@ -1087,7 +1096,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
     public class FullIssueFieldsTypeResolutionType
     {
         [JsonProperty("self")]
-        public string URLOfTheIssueResolution { get; set; }
+        public string UrlOfTheIssueResolution { get; set; }
 
         [JsonProperty("id")]
         public string IdOfTheIssueResolution { get; set; }
@@ -1102,7 +1111,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
     public class FullIssueFieldsTypePriorityType
     {
         [JsonProperty("iconUrl")]
-        public string PriorityIconURL { get; set; }
+        public string PriorityIconUrl { get; set; }
 
         [JsonProperty("name")]
         public string PriorityName { get; set; }
@@ -1132,7 +1141,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string StatusDescription { get; set; }
 
         [JsonProperty("iconUrl")]
-        public string StatusIconURL { get; set; }
+        public string StatusIconUrl { get; set; }
 
         [JsonProperty("name")]
         public string StatusName { get; set; }
@@ -1240,7 +1249,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string Name { get; set; }
 
         [JsonProperty("jql")]
-        public string JQL { get; set; }
+        public string Jql { get; set; }
     }
 
     public class ListProjectsResponseV2
@@ -1267,7 +1276,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         public string ProjectTypeKey { get; set; }
     }
 
-    public class UserListItem
+    public class ProjectMemberListItem
     {
         [JsonProperty("accountId")]
         public string Id { get; set; }
@@ -1275,11 +1284,23 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jira
         [JsonProperty("key")]
         public string Key { get; set; }
 
-        [JsonProperty("emailAddress")]
-        public string Email { get; set; }
-
         [JsonProperty("displayName")]
         public string DisplayName { get; set; }
+
+        [JsonProperty("memberType")]
+        public ProjectMemberListItemMemberTypeType MemberType { get; set; }
+
+        [JsonProperty("projectRoles")]
+        public string[] ProjectRoles { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum ProjectMemberListItemMemberTypeType
+    {
+        [EnumMember(Value = "user")]
+        User,
+        [EnumMember(Value = "group")]
+        Group
     }
 
     public class UpdateProjectBodyInput

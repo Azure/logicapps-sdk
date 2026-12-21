@@ -58,6 +58,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shipstation
 
     public class ShipstationTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "shipstation")]
         public IBodyWorkflowTrigger<WebhookSubscribeResponse, ApiConnectionPollingTriggerConfiguration> WebhookSubscribe(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -106,7 +107,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shipstation
         public int CustomerId { get; set; }
 
         [JsonProperty("customerUsername")]
-        public string CustomerUsername { get; set; }
+        public string CustomerUserName { get; set; }
 
         [JsonProperty("customerEmail")]
         public string CustomerEmail { get; set; }
@@ -505,7 +506,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Shipstation
         public int CustomerId { get; set; }
 
         [JsonProperty("customerUsername")]
-        public string CustomerUsername { get; set; }
+        public string CustomerUserName { get; set; }
 
         [JsonProperty("customerEmail")]
         public string CustomerEmail { get; set; }

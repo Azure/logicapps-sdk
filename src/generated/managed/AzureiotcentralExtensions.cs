@@ -1051,6 +1051,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azureiotcentral
 
     public class AzureiotcentralTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "azureiotcentral")]
         public IBodyWorkflowTrigger<WorkflowTrigger, ApiConnectionPollingTriggerConfiguration> WorkflowCreateTrigger(Expression<Func<string>> application, Expression<Func<WorkflowCreateTriggerBodyInput>> body)
         {
             var __workflow_application = WorkflowExpression.Compile(application, nameof(application), required: true);
@@ -1922,7 +1923,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azureiotcentral
         public string Rule { get; set; }
 
         [JsonProperty("url")]
-        public string WorkflowTriggerURL { get; set; }
+        public string WorkflowTriggerUrl { get; set; }
     }
 
     public class WorkflowCreateTriggerBodyInput
@@ -1939,7 +1940,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azureiotcentral
         public string Rule { get; set; }
 
         [JsonProperty("url", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string WorkflowTriggerURL { get; set; } = "#{listCallbackUrl()}";
+        internal string WorkflowTriggerUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

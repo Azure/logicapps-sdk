@@ -53,6 +53,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Airslate
 
     public class AirslateTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "airslate")]
         public IBodyWorkflowTrigger<CreateSlateTriggerResponse, ApiConnectionPollingTriggerConfiguration> CreateSlateTrigger(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

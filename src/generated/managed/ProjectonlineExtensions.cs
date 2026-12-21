@@ -162,6 +162,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectonline
 
     public class ProjectonlineTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectonline")]
         public IBodyWorkflowTrigger<TriggerProjectsWrapper, ApiConnectionPollingTriggerConfiguration> OnNewProject(Expression<Func<string>> siteUrl, Expression<Func<string>> select)
         {
             var __workflow_siteUrl = WorkflowExpression.Compile(siteUrl, nameof(siteUrl), required: true);
@@ -177,6 +178,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectonline
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectonline")]
         public IBodyWorkflowTrigger<TriggerResourcesWrapper, ApiConnectionPollingTriggerConfiguration> OnNewResource(Expression<Func<string>> siteUrl, Expression<Func<string>> select)
         {
             var __workflow_siteUrl = WorkflowExpression.Compile(siteUrl, nameof(siteUrl), required: true);
@@ -192,6 +194,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectonline
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectonline")]
         public IBodyWorkflowTrigger<TriggerTasksWrapper, ApiConnectionPollingTriggerConfiguration> OnNewTask(Expression<Func<string>> siteUrl, Expression<Func<string>> select)
         {
             var __workflow_siteUrl = WorkflowExpression.Compile(siteUrl, nameof(siteUrl), required: true);
@@ -207,6 +210,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectonline
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectonline")]
         public IBodyWorkflowTrigger<TriggerProjectsWrapper, ApiConnectionPollingTriggerConfiguration> OnProjectPublished(Expression<Func<string>> siteUrl, Expression<Func<string>> select)
         {
             var __workflow_siteUrl = WorkflowExpression.Compile(siteUrl, nameof(siteUrl), required: true);
@@ -248,6 +252,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectonline
         [JsonProperty("Id")]
         public string ProjectId { get; set; }
         public bool IsCheckedOut { get; set; }
+
+        [JsonProperty("ProjectLastPublishedDate")]
+        public string LastPublishedDate2 { get; set; }
         public string LastPublishedDate { get; set; }
         public string LastSavedDate { get; set; }
         public int OptimizerDecision { get; set; }

@@ -43,6 +43,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nimflow
 
     public class NimflowTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nimflow")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenTaskCreatedPost(Expression<Func<WhenTaskArchivedPostRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);
@@ -56,6 +57,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nimflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nimflow")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenTaskUpdatedPost(Expression<Func<WhenTaskArchivedPostRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);
@@ -69,6 +71,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nimflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nimflow")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenTaskArchivedPost(Expression<Func<WhenTaskArchivedPostRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);
@@ -82,6 +85,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nimflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nimflow")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenMilestoneReachedPost(Expression<Func<WhenMilestoneClearedPostRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);
@@ -95,6 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Nimflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "nimflow")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenMilestoneClearedPost(Expression<Func<WhenMilestoneClearedPostRequestInput>> request)
         {
             var __workflow_request = WorkflowExpression.Compile(request, nameof(request), required: true);

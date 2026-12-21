@@ -16,7 +16,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ascregulatorycomplianceassess
 
     public class AscregulatorycomplianceassessmentTriggers([ConnectionName] string connectionId)
     {
-        public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> ASCRegulatoryComplianceAssessmentTriggerSubscribe()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ascregulatorycomplianceassessment")]
+        public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> AscRegulatoryComplianceAssessmentTriggerSubscribe()
         {
             return new DeferredBodyTrigger<string, ApiConnectionPollingTriggerConfiguration>(() =>
             {

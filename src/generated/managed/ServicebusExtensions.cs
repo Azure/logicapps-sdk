@@ -478,6 +478,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
 
     public class ServicebusTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse, ApiConnectionPollingTriggerConfiguration> GetMessageFromQueue(Expression<Func<string>> queueName, Expression<Func<QueueTypeInput>> queueType = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -494,6 +495,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse, ApiConnectionPollingTriggerConfiguration> GetNewMessageFromQueueWithPeekLock(Expression<Func<string>> queueName, Expression<Func<QueueTypeInput>> queueType = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -514,6 +516,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse[], ApiConnectionPollingTriggerConfiguration> GetMessagesFromQueue(Expression<Func<string>> queueName, Expression<Func<int>> maxMessageCount = null, Expression<Func<QueueTypeInput>> queueType = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -534,6 +537,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse[], ApiConnectionPollingTriggerConfiguration> GetNewMessagesFromQueueWithPeekLock(Expression<Func<string>> queueName, Expression<Func<int>> maxMessageCount = null, Expression<Func<QueueTypeInput>> queueType = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -558,6 +562,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse, ApiConnectionPollingTriggerConfiguration> GetMessageFromTopic(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<SubscriptionTypeInput>> subscriptionType = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
@@ -575,6 +580,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse, ApiConnectionPollingTriggerConfiguration> GetNewMessageFromTopicWithPeekLock(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<SubscriptionTypeInput>> subscriptionType = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
@@ -596,6 +602,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse[], ApiConnectionPollingTriggerConfiguration> GetMessagesFromTopic(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<int>> maxMessageCount = null, Expression<Func<SubscriptionTypeInput>> subscriptionType = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);
@@ -617,6 +624,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Servicebus
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "servicebus")]
         public IBodyWorkflowTrigger<GetDeferredMessageFromQueueServiceBusMessageResponse[], ApiConnectionPollingTriggerConfiguration> GetNewMessagesFromTopicWithPeekLock(Expression<Func<string>> topicName, Expression<Func<string>> subscriptionName, Expression<Func<int>> maxMessageCount = null, Expression<Func<SubscriptionTypeInput>> subscriptionType = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_topicName = WorkflowExpression.Compile(topicName, nameof(topicName), required: true);

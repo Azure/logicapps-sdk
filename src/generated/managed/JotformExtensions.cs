@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jotform
 
     public class JotformTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "jotform")]
         public IBodyWorkflowTrigger<WebhookCreationResponse, ApiConnectionPollingTriggerConfiguration> TriggerNewResponse(Expression<Func<RequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_requestBodyOfWebhook = WorkflowExpression.Compile(requestBodyOfWebhook, nameof(requestBodyOfWebhook), required: true);
@@ -47,14 +48,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Jotform
         [JsonProperty("format", DefaultValueHandling = DefaultValueHandling.Include)]
         public RequestBodyOfWebhookInputOutputFormatTypeItem[] OutputFormat { get; set; } = new RequestBodyOfWebhookInputOutputFormatTypeItem[]
         {
-            global::Microsoft.Azure.Workflows.Sdk.Connectors.Jotform.RequestBodyOfWebhookInputOutputFormatTypeItem.HTML
+            global::Microsoft.Azure.Workflows.Sdk.Connectors.Jotform.RequestBodyOfWebhookInputOutputFormatTypeItem.Html
         };
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum RequestBodyOfWebhookInputOutputFormatTypeItem
     {
-        HTML,
+        [EnumMember(Value = "HTML")]
+        Html,
         Text
     }
 }

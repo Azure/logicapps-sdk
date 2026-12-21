@@ -27,6 +27,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eigenevents
 
     public class EigeneventsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "eigenevents")]
         public IBodyWorkflowTrigger<WebhookCreationResponse, ApiConnectionPollingTriggerConfiguration> CreateWebhook(Expression<Func<double>> eventIds)
         {
             var __workflow_eventIds = WorkflowExpression.Compile(eventIds, nameof(eventIds), required: true);
@@ -77,7 +78,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Eigenevents
     public class BodyOfTriggerRequestInput
     {
         [JsonProperty("callbackUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallbackURL { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

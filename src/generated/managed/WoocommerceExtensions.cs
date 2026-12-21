@@ -110,6 +110,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Woocommerce
 
     public class WoocommerceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "woocommerce")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateWebhook(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

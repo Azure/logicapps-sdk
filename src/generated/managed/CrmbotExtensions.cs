@@ -113,6 +113,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Crmbot
 
     public class CrmbotTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "crmbot")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> IntentDetected(Expression<Func<IntentDetectedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

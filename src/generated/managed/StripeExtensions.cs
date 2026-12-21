@@ -88,6 +88,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
 
     public class StripeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stripe")]
         public IBodyWorkflowTrigger<ListCustomersResponseItem[], ApiConnectionPollingTriggerConfiguration> OnNewCustomer()
         {
             return new DeferredBodyTrigger<ListCustomersResponseItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -99,6 +100,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stripe")]
         public IBodyWorkflowTrigger<ListOrdersResponseItem[], ApiConnectionPollingTriggerConfiguration> OnNewOrder()
         {
             return new DeferredBodyTrigger<ListOrdersResponseItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -110,6 +112,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stripe")]
         public IBodyWorkflowTrigger<ListChargesResponseItem[], ApiConnectionPollingTriggerConfiguration> OnNewCharge()
         {
             return new DeferredBodyTrigger<ListChargesResponseItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -121,6 +124,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "stripe")]
         public IBodyWorkflowTrigger<ListInvoiceItemsResponseItem[], ApiConnectionPollingTriggerConfiguration> OnNewInvoiceItem()
         {
             return new DeferredBodyTrigger<ListInvoiceItemsResponseItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -163,7 +167,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
         public string Updated { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
     }
 
     public class UpdateProductBodyInput
@@ -192,7 +196,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
         public bool? Shippable { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
     }
 
     public class CreateProductBodyInput
@@ -224,7 +228,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Stripe
         public bool? Shippable { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
     }
 
     public class CustomerResponse

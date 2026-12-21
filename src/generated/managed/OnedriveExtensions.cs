@@ -435,6 +435,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
 
     public class OnedriveTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onedrive")]
         public IBodyWorkflowTrigger<BlobMetadata[], ApiConnectionPollingTriggerConfiguration> OnDeletedFiles(Expression<Func<string>> folderId, Expression<Func<bool>> includeSubfolders = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -453,6 +454,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onedrive")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> OnNewFile(Expression<Func<string>> folderId, Expression<Func<bool>> includeSubfolders = null, Expression<Func<bool>> inferContentType = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -475,6 +477,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onedrive")]
         public IBodyWorkflowTrigger<BlobMetadata[], ApiConnectionPollingTriggerConfiguration> OnNewFiles(Expression<Func<string>> folderId, Expression<Func<bool>> includeSubfolders = null, Expression<Func<int>> maxFileCount = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -497,6 +500,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onedrive")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> OnUpdatedFile(Expression<Func<string>> folderId, Expression<Func<bool>> includeSubfolders = null, Expression<Func<bool>> inferContentType = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -520,6 +524,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onedrive")]
         public IBodyWorkflowTrigger<BlobMetadata[], ApiConnectionPollingTriggerConfiguration> OnUpdatedFiles(Expression<Func<string>> folderId, Expression<Func<bool>> includeSubfolders = null, Expression<Func<int>> maxFileCount = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -566,10 +571,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum ConvertFileByPathTypeInput
     {
-        PDF,
-        GLB,
-        HTML,
-        JPG
+        [EnumMember(Value = "PDF")]
+        Pdf,
+        [EnumMember(Value = "GLB")]
+        Glb,
+        [EnumMember(Value = "HTML")]
+        Html,
+        [EnumMember(Value = "JPG")]
+        Jpg
     }
 
     public class TagsInfo
@@ -601,8 +610,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onedrive
 
     public class SharingLink
     {
-        [JsonProperty("WebUrl")]
-        public string WebURL { get; set; }
+        public string WebUrl { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]

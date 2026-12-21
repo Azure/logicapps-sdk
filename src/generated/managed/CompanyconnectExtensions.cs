@@ -86,6 +86,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Companyconnect
 
     public class CompanyconnectTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "companyconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ProactiveDialogSubscribe(Expression<Func<ProactiveDialogSubscribeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -99,6 +100,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Companyconnect
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "companyconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SmartDialogSubscribe(Expression<Func<SmartDialogSubscribeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -112,6 +114,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Companyconnect
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "companyconnect")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SmartSourceSubscribe(Expression<Func<SmartSourceSubscribeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

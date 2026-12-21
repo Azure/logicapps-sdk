@@ -83,6 +83,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Surveymonkey
 
     public class SurveymonkeyTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "surveymonkey")]
         public IBodyWorkflowTrigger<NewSurveysItem[], ApiConnectionPollingTriggerConfiguration> OnSurveyCreated()
         {
             return new DeferredBodyTrigger<NewSurveysItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -94,6 +95,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Surveymonkey
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "surveymonkey")]
         public IBodyWorkflowTrigger<NewCollectorsItem[], ApiConnectionPollingTriggerConfiguration> OnSurveyCollectorCreated(Expression<Func<string>> surveyId)
         {
             var __workflow_surveyId = WorkflowExpression.Compile(surveyId, nameof(surveyId), required: true);
@@ -106,6 +108,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Surveymonkey
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "surveymonkey")]
         public IBodyWorkflowTrigger<SurveyResponsesItem[], ApiConnectionPollingTriggerConfiguration> OnNewResponseAddedCollector(Expression<Func<string>> surveyId, Expression<Func<string>> collectorId)
         {
             var __workflow_surveyId = WorkflowExpression.Compile(surveyId, nameof(surveyId), required: true);
@@ -120,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Surveymonkey
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "surveymonkey")]
         public IBodyWorkflowTrigger<SurveyResponsesItem[], ApiConnectionPollingTriggerConfiguration> OnNewResponseAddedSurvey(Expression<Func<string>> surveyId)
         {
             var __workflow_surveyId = WorkflowExpression.Compile(surveyId, nameof(surveyId), required: true);
@@ -132,6 +136,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Surveymonkey
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "surveymonkey")]
         public IBodyWorkflowTrigger<SurveyResponsesItem[], ApiConnectionPollingTriggerConfiguration> OnNewResponseToQuestionAdded(Expression<Func<string>> surveyId, Expression<Func<string>> pageIds = null, Expression<Func<string>> questionIds = null)
         {
             var __workflow_surveyId = WorkflowExpression.Compile(surveyId, nameof(surveyId), required: true);

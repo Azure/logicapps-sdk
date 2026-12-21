@@ -163,6 +163,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onenote
 
     public class OnenoteTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onenote")]
         public IBodyWorkflowTrigger<NewSectionResponse, ApiConnectionPollingTriggerConfiguration> OnNewSectionInNotebook(Expression<Func<string>> notebookKey)
         {
             var __workflow_notebookKey = WorkflowExpression.Compile(notebookKey, nameof(notebookKey), required: true);
@@ -176,6 +177,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onenote
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onenote")]
         public IBodyWorkflowTrigger<NewSectionGroupResponse, ApiConnectionPollingTriggerConfiguration> OnNewSectionGroupInNotebook(Expression<Func<string>> notebookKey)
         {
             var __workflow_notebookKey = WorkflowExpression.Compile(notebookKey, nameof(notebookKey), required: true);
@@ -189,6 +191,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Onenote
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "onenote")]
         public IBodyWorkflowTrigger<NewPageResponse, ApiConnectionPollingTriggerConfiguration> OnNewPageInSection(Expression<Func<string>> notebookKey, Expression<Func<string>> sectionId)
         {
             var __workflow_notebookKey = WorkflowExpression.Compile(notebookKey, nameof(notebookKey), required: true);

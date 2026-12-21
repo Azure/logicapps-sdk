@@ -57,6 +57,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Plumsailforms
 
     public class PlumsailformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "plumsailforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FormIsSubmitted(Expression<Func<SubscriberInput>> subscriber)
         {
             var __workflow_subscriber = WorkflowExpression.Compile(subscriber, nameof(subscriber), required: true);

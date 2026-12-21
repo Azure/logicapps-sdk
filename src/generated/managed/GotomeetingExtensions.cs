@@ -82,6 +82,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotomeeting
 
     public class GotomeetingTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gotomeeting")]
         public IBodyWorkflowTrigger<MeetingArrayItem[], ApiConnectionPollingTriggerConfiguration> OnNewMeeting()
         {
             return new DeferredBodyTrigger<MeetingArrayItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -93,6 +94,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotomeeting
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gotomeeting")]
         public IBodyWorkflowTrigger<MeetingArrayItem[], ApiConnectionPollingTriggerConfiguration> OnMeetingComplete()
         {
             return new DeferredBodyTrigger<MeetingArrayItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -216,7 +218,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotomeeting
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum MeetingInputConferenceCallInfoType
     {
-        PSTN,
+        [EnumMember(Value = "PSTN")]
+        Pstn,
         Free,
         Hybrid,
         Private,
@@ -255,7 +258,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotomeeting
     public class NewMeetingResponse
     {
         [JsonProperty("joinURL")]
-        public string JoinURL { get; set; }
+        public string JoinUrl { get; set; }
 
         [JsonProperty("meetingid")]
         public int MeetingId { get; set; }
@@ -301,7 +304,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotomeeting
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum NewMeetingInputConferenceCallInfoType
     {
-        PSTN,
+        [EnumMember(Value = "PSTN")]
+        Pstn,
         Free,
         Hybrid,
         Private,

@@ -43,6 +43,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kintone
 
     public class KintoneTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kintone")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookTrigger(Expression<Func<WebhookTriggerRequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_requestBodyOfWebhook = WorkflowExpression.Compile(requestBodyOfWebhook, nameof(requestBodyOfWebhook), required: true);
@@ -56,6 +57,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kintone
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kintone")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AddWebhookForUpdatingRecord(Expression<Func<AddWebhookForAddingRecordCommentRequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_requestBodyOfWebhook = WorkflowExpression.Compile(requestBodyOfWebhook, nameof(requestBodyOfWebhook), required: true);
@@ -69,6 +71,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kintone
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kintone")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AddWebhookForDeletingRecord(Expression<Func<AddWebhookForAddingRecordCommentRequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_requestBodyOfWebhook = WorkflowExpression.Compile(requestBodyOfWebhook, nameof(requestBodyOfWebhook), required: true);
@@ -82,6 +85,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kintone
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kintone")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AddWebhookForAddingRecordComment(Expression<Func<AddWebhookForAddingRecordCommentRequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_requestBodyOfWebhook = WorkflowExpression.Compile(requestBodyOfWebhook, nameof(requestBodyOfWebhook), required: true);
@@ -95,6 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kintone
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kintone")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AddWebhookForUpdatingStatus(Expression<Func<AddWebhookForAddingRecordCommentRequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_requestBodyOfWebhook = WorkflowExpression.Compile(requestBodyOfWebhook, nameof(requestBodyOfWebhook), required: true);

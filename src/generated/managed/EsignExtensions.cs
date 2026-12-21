@@ -60,6 +60,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Esign
 
     public class EsignTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "esign")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SignDocument()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -72,6 +73,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Esign
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "esign")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreatedEnvelope()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -84,6 +86,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Esign
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "esign")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CompletedEnvelope()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

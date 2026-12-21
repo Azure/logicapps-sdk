@@ -29,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yakchat
 
     public class YakchatTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yakchat")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> BidirectionalMessage(Expression<Func<BidirectionalMessageBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -42,6 +43,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yakchat
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yakchat")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> InboundMessage(Expression<Func<BidirectionalMessageBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -55,6 +57,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yakchat
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yakchat")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OutboundMessage(Expression<Func<BidirectionalMessageBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
