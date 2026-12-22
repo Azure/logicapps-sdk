@@ -259,6 +259,8 @@ namespace Microsoft.Azure.Workflows.Sdk
         /// <param name="services">The <see cref="IServiceCollection"/> to register services with.</param>
         public static void ConfigureServices(IServiceCollection services)
         {
+            WorkflowFactory.ConfigureDefinitionServices(services);
+
             var grpcEndpoint = WorkflowFactory.GetGrpcUrl();
 
             var jobSessionServiceClient = new IJobSessionService.IJobSessionServiceClient(GrpcChannel.ForAddress(grpcEndpoint, channelOptions: new GrpcChannelOptions() { MaxReceiveMessageSize = int.MaxValue }));
@@ -272,6 +274,20 @@ namespace Microsoft.Azure.Workflows.Sdk
 
             services.AddSingleton<IFunctionMetadataProvider, DummyFunctionProvider>();
             services.AddHostedService<WorkflowInitializationService>();
+        }
+
+        /// <summary>
+        /// Configures services required to collect workflow definitions without runtime transport services.
+        /// </summary>
+        /// <param name="services">The <see cref="IServiceCollection"/> to register services with.</param>
+        public static void ConfigureDefinitionServices(IServiceCollection services)
+        {
+            if (services == null)
+            {
+                throw new ArgumentNullException(nameof(services));
+            }
+
+            services.AddSingleton<WorkflowDefinitionCollector>();
         }
 
         #region Private Methods.

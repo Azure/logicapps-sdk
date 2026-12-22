@@ -20,6 +20,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Agents.Services
         private readonly WorkflowLoggerService loggerService;
 
         /// <summary>
+        /// Collects workflow definitions before runtime registration.
+        /// </summary>
+        private readonly WorkflowDefinitionCollector workflowDefinitionCollector;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="WorkflowInitializationService"/> class.
         /// </summary>
         /// <param name="workflowProviders">The registered workflow providers.</param>
@@ -29,10 +34,31 @@ namespace Microsoft.Azure.Workflows.Sdk.Agents.Services
             IEnumerable<IWorkflowProvider> workflowProviders,
             IJobSessionService.IJobSessionServiceClient jobSessionServiceClient,
             WorkflowLoggerService loggerService)
+            : this(
+                workflowProviders,
+                jobSessionServiceClient,
+                loggerService,
+                new WorkflowDefinitionCollector())
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkflowInitializationService"/> class.
+        /// </summary>
+        /// <param name="workflowProviders">The registered workflow providers.</param>
+        /// <param name="jobSessionServiceClient">The gRPC job session service client.</param>
+        /// <param name="loggerService">The workflow logger service.</param>
+        /// <param name="workflowDefinitionCollector">The workflow definition collector.</param>
+        public WorkflowInitializationService(
+            IEnumerable<IWorkflowProvider> workflowProviders,
+            IJobSessionService.IJobSessionServiceClient jobSessionServiceClient,
+            WorkflowLoggerService loggerService,
+            WorkflowDefinitionCollector workflowDefinitionCollector)
         {
             this.workflowProviders = workflowProviders;
             this.jobSessionServiceClient = jobSessionServiceClient;
             this.loggerService = loggerService;
+            this.workflowDefinitionCollector = workflowDefinitionCollector;
         }
 
         /// <summary>
@@ -43,7 +69,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Agents.Services
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var workflowArtifacts = this.GetCodefulWorkflowArtifacts();
+            var flows = this.workflowDefinitionCollector.Collect(this.workflowProviders);
+            var workflowArtifacts = new CodefulWorkflowsArtifacts
+            {
+                Flows = flows,
+            };
+            this.loggerService?.LogDebug($"Retrieving codeful workflow artifacts '{flows.Count}'");
             this.loggerService?.LogDebug($"Creating workflows from worker '{workflowArtifacts.ToJson()}'");
 
             var response = this.jobSessionServiceClient.CreateWorkflows(new WorkflowsRequest { Workflows = workflowArtifacts.ToJson() });
@@ -58,47 +89,5 @@ namespace Microsoft.Azure.Workflows.Sdk.Agents.Services
         /// <param name="cancellationToken">The cancellation token.</param>
         public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
-        /// <summary>
-        /// Collects all workflow definitions from registered providers and builds the artifacts.
-        /// </summary>
-        private CodefulWorkflowsArtifacts GetCodefulWorkflowArtifacts()
-        {
-            var flows = new Dictionary<string, FlowDefinition>();
-
-            foreach (var provider in this.workflowProviders)
-            {
-                var workflows = provider.GetWorkflows();
-
-                if (workflows == null)
-                {
-                    continue;
-                }
-
-                foreach (var workflow in workflows)
-                {
-                    if (string.IsNullOrEmpty(workflow.Name))
-                    {
-                        throw new InvalidOperationException(
-                            $"Workflow provider '{provider.GetType().FullName}' returned a workflow with a null or empty Name.");
-                    }
-
-                    if (flows.ContainsKey(workflow.Name))
-                    {
-                        throw new InvalidOperationException(
-                            $"Duplicate workflow name '{workflow.Name}' detected. " +
-                            $"Provider '{provider.GetType().FullName}' registered a workflow with a name that is already in use.");
-                    }
-
-                    flows[workflow.Name] = workflow;
-                }
-            }
-
-            this.loggerService?.LogDebug($"Retrieving codeful workflow artifacts '{flows.Count}'");
-
-            return new CodefulWorkflowsArtifacts
-            {
-                Flows = flows,
-            };
-        }
     }
 }
