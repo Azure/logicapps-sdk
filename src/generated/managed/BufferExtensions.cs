@@ -46,6 +46,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Buffer
 
     public class BufferTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "buffer")]
         public IBodyWorkflowTrigger<ListPendingUpdatesResponse, ApiConnectionPollingTriggerConfiguration> TrigPendingUpdates(Expression<Func<string>> profileId)
         {
             var __workflow_profileId = WorkflowExpression.Compile(profileId, nameof(profileId), required: true);
@@ -58,6 +59,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Buffer
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "buffer")]
         public IBodyWorkflowTrigger<ListSentUpdatesResponse, ApiConnectionPollingTriggerConfiguration> TrigSentUpdates(Expression<Func<string>> profileId)
         {
             var __workflow_profileId = WorkflowExpression.Compile(profileId, nameof(profileId), required: true);

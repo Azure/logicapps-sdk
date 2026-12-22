@@ -51,6 +51,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Evocom
 
     public class EvocomTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "evocom")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewTaskTrigger(Expression<Func<string>> xEpTenant, Expression<Func<NewTaskTriggerBodyInput>> body = null)
         {
             var __workflow_xEpTenant = WorkflowExpression.Compile(xEpTenant, nameof(xEpTenant), required: true);
@@ -69,6 +70,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Evocom
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "evocom")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ChangedTaskTrigger(Expression<Func<string>> xEpTenant, Expression<Func<ChangedTaskTriggerBodyInput>> body)
         {
             var __workflow_xEpTenant = WorkflowExpression.Compile(xEpTenant, nameof(xEpTenant), required: true);
@@ -84,6 +86,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Evocom
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "evocom")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewTeamTrigger(Expression<Func<string>> xEpTenant)
         {
             var __workflow_xEpTenant = WorkflowExpression.Compile(xEpTenant, nameof(xEpTenant), required: true);
@@ -98,6 +101,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Evocom
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "evocom")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ChangedTeamTrigger(Expression<Func<string>> xEpTenant, Expression<Func<ChangedTeamTriggerBodyInput>> body)
         {
             var __workflow_xEpTenant = WorkflowExpression.Compile(xEpTenant, nameof(xEpTenant), required: true);
@@ -113,6 +117,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Evocom
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "evocom")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewProcessTrigger(Expression<Func<string>> xEpTenant, Expression<Func<NewProcessTriggerBodyInput>> body)
         {
             var __workflow_xEpTenant = WorkflowExpression.Compile(xEpTenant, nameof(xEpTenant), required: true);
@@ -128,6 +133,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Evocom
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "evocom")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ChangedProcessTrigger(Expression<Func<string>> xEpTenant, Expression<Func<ChangedProcessTriggerBodyInput>> body)
         {
             var __workflow_xEpTenant = WorkflowExpression.Compile(xEpTenant, nameof(xEpTenant), required: true);

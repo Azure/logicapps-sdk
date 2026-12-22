@@ -145,6 +145,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Asana
 
     public class AsanaTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "asana")]
         public IBodyWorkflowTrigger<ListProjectsResponseV2, ApiConnectionPollingTriggerConfiguration> OnProjectCreated(Expression<Func<string>> workspace)
         {
             var __workflow_workspace = WorkflowExpression.Compile(workspace, nameof(workspace), required: true);
@@ -158,6 +159,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Asana
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "asana")]
         public IBodyWorkflowTrigger<ListTasksResponseV2, ApiConnectionPollingTriggerConfiguration> OnTaskCompleted(Expression<Func<string>> workspace, Expression<Func<string>> project)
         {
             var __workflow_workspace = WorkflowExpression.Compile(workspace, nameof(workspace), required: true);
@@ -173,6 +175,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Asana
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "asana")]
         public IBodyWorkflowTrigger<ListTasksResponseV2, ApiConnectionPollingTriggerConfiguration> OnTaskCreated(Expression<Func<string>> workspace, Expression<Func<string>> project)
         {
             var __workflow_workspace = WorkflowExpression.Compile(workspace, nameof(workspace), required: true);

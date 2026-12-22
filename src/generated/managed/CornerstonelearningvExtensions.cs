@@ -113,6 +113,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
 
     public class CornerstonelearningvTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateInstructorSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -125,6 +126,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdateInstructorSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -137,6 +139,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateSessionSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -149,6 +152,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdateSessionSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -161,6 +165,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> DeleteSessionSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -173,6 +178,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> LaunchSessionSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -185,6 +191,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cornerstonelearningv")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> GetAttendanceSubscribe()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -293,7 +300,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cornerstonelearningv
         public string HostEmail { get; set; }
 
         [JsonProperty("joinURL")]
-        public string JoinURL { get; set; }
+        public string JoinUrl { get; set; }
     }
 
     public class CreateInstructorSubscribeBodyInput

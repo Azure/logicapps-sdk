@@ -202,6 +202,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Planner
 
     public class PlannerTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "planner")]
         public IBodyWorkflowTrigger<ListTasksResponseV2, ApiConnectionPollingTriggerConfiguration> OnCompleteTask(Expression<Func<string>> groupId, Expression<Func<string>> id)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -216,6 +217,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Planner
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "planner")]
         public IBodyWorkflowTrigger<ListTasksResponseV2, ApiConnectionPollingTriggerConfiguration> OnNewTask(Expression<Func<string>> groupId, Expression<Func<string>> id)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -230,6 +232,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Planner
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "planner")]
         public IBodyWorkflowTrigger<ListTasksResponseV2, ApiConnectionPollingTriggerConfiguration> OnTaskAssignedToMe()
         {
             return new DeferredBodyTrigger<ListTasksResponseV2, ApiConnectionPollingTriggerConfiguration>(() =>

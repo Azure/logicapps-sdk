@@ -27,6 +27,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Googlecontacts
 
     public class GooglecontactsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "googlecontacts")]
         public IBodyWorkflowTrigger<PeopleApiOnContactUpdatedResponse, ApiConnectionPollingTriggerConfiguration> PeopleApiOnContactUpdated()
         {
             return new DeferredBodyTrigger<PeopleApiOnContactUpdatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>

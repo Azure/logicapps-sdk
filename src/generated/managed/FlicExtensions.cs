@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Flic
 
     public class FlicTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "flic")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FlicButtonTrigger(Expression<Func<string>> buttonUuid, Expression<Func<FlicButtonTriggerRequestBodyOfWebhookInput>> requestBodyOfWebhook)
         {
             var __workflow_buttonUuid = WorkflowExpression.Compile(buttonUuid, nameof(buttonUuid), required: true);
@@ -30,6 +31,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Flic
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "flic")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FlicTaskTrigger(Expression<Func<string>> taskUuid)
         {
             var __workflow_taskUuid = WorkflowExpression.Compile(taskUuid, nameof(taskUuid), required: true);

@@ -47,6 +47,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Campfire
 
     public class CampfireTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "campfire")]
         public IBodyWorkflowTrigger<RoomsResponse, ApiConnectionPollingTriggerConfiguration> OnNewRoom(Expression<Func<string>> account)
         {
             var __workflow_account = WorkflowExpression.Compile(account, nameof(account), required: true);
@@ -60,6 +61,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Campfire
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "campfire")]
         public IBodyWorkflowTrigger<MessagesResponse, ApiConnectionPollingTriggerConfiguration> OnNewMessage(Expression<Func<string>> account, Expression<Func<string>> roomId)
         {
             var __workflow_account = WorkflowExpression.Compile(account, nameof(account), required: true);
@@ -74,6 +76,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Campfire
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "campfire")]
         public IBodyWorkflowTrigger<UploadResponse, ApiConnectionPollingTriggerConfiguration> OnNewUpload(Expression<Func<string>> account, Expression<Func<string>> roomId)
         {
             var __workflow_account = WorkflowExpression.Compile(account, nameof(account), required: true);

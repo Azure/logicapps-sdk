@@ -559,8 +559,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         EuropeLondon,
         [EnumMember(Value = "Atlantic/Reykjavik")]
         AtlanticReykjavik,
-        GMT,
-        UTC,
+        [EnumMember(Value = "GMT")]
+        Gmt,
+        [EnumMember(Value = "UTC")]
+        Utc,
         [EnumMember(Value = "Atlantic/Azores")]
         AtlanticAzores,
         [EnumMember(Value = "Atlantic/Cape_Verde")]
@@ -614,7 +616,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         [EnumMember(Value = "Pacific/Noumea")]
         PacificNoumea,
         [EnumMember(Value = "Africa/Johannesburg")]
-        AfricaJohannesburg
+        AfricaJohannesburg,
+        [EnumMember(Value = "America/Edmonton")]
+        AmericaEdmonton,
+        [EnumMember(Value = "America/Winnipeg")]
+        AmericaWinnipeg,
+        [EnumMember(Value = "America/Inuvik")]
+        AmericaInuvik,
+        [EnumMember(Value = "America/Yellowknife")]
+        AmericaYellowknife
     }
 
     public class ProjectDurationResponse
@@ -1466,8 +1476,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         EuropeLondon,
         [EnumMember(Value = "Atlantic/Reykjavik")]
         AtlanticReykjavik,
-        GMT,
-        UTC,
+        [EnumMember(Value = "GMT")]
+        Gmt,
+        [EnumMember(Value = "UTC")]
+        Utc,
         [EnumMember(Value = "Atlantic/Azores")]
         AtlanticAzores,
         [EnumMember(Value = "Atlantic/Cape_Verde")]
@@ -1521,7 +1533,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         [EnumMember(Value = "Pacific/Noumea")]
         PacificNoumea,
         [EnumMember(Value = "Africa/Johannesburg")]
-        AfricaJohannesburg
+        AfricaJohannesburg,
+        [EnumMember(Value = "America/Edmonton")]
+        AmericaEdmonton,
+        [EnumMember(Value = "America/Winnipeg")]
+        AmericaWinnipeg,
+        [EnumMember(Value = "America/Inuvik")]
+        AmericaInuvik,
+        [EnumMember(Value = "America/Yellowknife")]
+        AmericaYellowknife
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -1827,8 +1847,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum DstCalculationTimeZoneType
     {
-        UTC,
-        GMT,
+        [EnumMember(Value = "UTC")]
+        Utc,
+        [EnumMember(Value = "GMT")]
+        Gmt,
         [EnumMember(Value = "America/New_York")]
         AmericaNewYork,
         [EnumMember(Value = "America/Chicago")]
@@ -2038,7 +2060,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         [EnumMember(Value = "Indian/Maldives")]
         IndianMaldives,
         [EnumMember(Value = "Indian/Mauritius")]
-        IndianMauritius
+        IndianMauritius,
+        [EnumMember(Value = "America/Edmonton")]
+        AmericaEdmonton,
+        [EnumMember(Value = "America/Winnipeg")]
+        AmericaWinnipeg,
+        [EnumMember(Value = "America/Inuvik")]
+        AmericaInuvik,
+        [EnumMember(Value = "America/Yellowknife")]
+        AmericaYellowknife
     }
 
     public class ValidateDstCalculationsDurationBreakdown
@@ -2121,8 +2151,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum DstTransitionResponseTimeZoneType
     {
-        UTC,
-        GMT,
+        [EnumMember(Value = "UTC")]
+        Utc,
+        [EnumMember(Value = "GMT")]
+        Gmt,
         [EnumMember(Value = "America/New_York")]
         AmericaNewYork,
         [EnumMember(Value = "America/Chicago")]
@@ -2332,7 +2364,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         [EnumMember(Value = "Indian/Maldives")]
         IndianMaldives,
         [EnumMember(Value = "Indian/Mauritius")]
-        IndianMauritius
+        IndianMauritius,
+        [EnumMember(Value = "America/Edmonton")]
+        AmericaEdmonton,
+        [EnumMember(Value = "America/Winnipeg")]
+        AmericaWinnipeg,
+        [EnumMember(Value = "America/Inuvik")]
+        AmericaInuvik,
+        [EnumMember(Value = "America/Yellowknife")]
+        AmericaYellowknife
     }
 
     public class DstImpactAnalysis
@@ -2415,8 +2455,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputTimeZoneType
     {
-        UTC,
-        GMT,
+        [EnumMember(Value = "UTC")]
+        Utc,
+        [EnumMember(Value = "GMT")]
+        Gmt,
         [EnumMember(Value = "America/New_York")]
         AmericaNewYork,
         [EnumMember(Value = "America/Chicago")]
@@ -2626,7 +2668,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Durationcalculator
         [EnumMember(Value = "Indian/Maldives")]
         IndianMaldives,
         [EnumMember(Value = "Indian/Mauritius")]
-        IndianMauritius
+        IndianMauritius,
+        [EnumMember(Value = "America/Edmonton")]
+        AmericaEdmonton,
+        [EnumMember(Value = "America/Winnipeg")]
+        AmericaWinnipeg,
+        [EnumMember(Value = "America/Inuvik")]
+        AmericaInuvik,
+        [EnumMember(Value = "America/Yellowknife")]
+        AmericaYellowknife
     }
 
     public class DstHistoryResponse

@@ -85,6 +85,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Toodledo
 
     public class ToodledoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "toodledo")]
         public IBodyWorkflowTrigger<TaskObject[], ApiConnectionPollingTriggerConfiguration> TrigOnNewTask()
         {
             return new DeferredBodyTrigger<TaskObject[], ApiConnectionPollingTriggerConfiguration>(() =>

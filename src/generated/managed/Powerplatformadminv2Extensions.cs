@@ -13,7 +13,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
     public class Powerplatformadminv2Actions([ConnectionName] string connectionId)
     {
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IWorkflowAction<ApiConnectionActionConfiguration> InvokeAdvisorMCP(Expression<Func<string>> mcpSessionId = null, Expression<Func<QueryRequestInput>> queryRequest = null)
+        public IWorkflowAction<ApiConnectionActionConfiguration> InvokeAdvisorMcp(Expression<Func<string>> mcpSessionId = null, Expression<Func<QueryRequestInput>> queryRequest = null)
         {
             var __workflow_mcpSessionId = WorkflowExpression.Compile(mcpSessionId, nameof(mcpSessionId), required: false);
             var __workflow_queryRequest = WorkflowExpression.Compile(queryRequest, nameof(queryRequest), required: false);
@@ -22,7 +22,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                 var apiCallPath = "/analytics/mcp/Advisor";
                 var apiCallHttpMethod = "post";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Queries["api-version"] = Convert.ToString("1");
+                callPayload.Queries["api-version"] = Convert.ToString("2024-10-01");
                 if (__workflow_mcpSessionId != null)
                     callPayload.Headers["Mcp-Session-Id"] = ExpressionConverter.Convert(__workflow_mcpSessionId);
                 if (__workflow_queryRequest != null)
@@ -388,6 +388,86 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                 callPayload.Queries["$filter"] = ExpressionConverter.Convert(__workflow_filter);
                 callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
                 return new ApiConnectionAction<GetConnectorByIdResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IBodyWorkflowAction<CopilotGovernanceSettingsResponse, ApiConnectionActionConfiguration> ListCopilotSettings(Expression<Func<string>> environmentId, Expression<Func<string>> apiVersion)
+        {
+            var __workflow_environmentId = WorkflowExpression.Compile(environmentId, nameof(environmentId), required: true);
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            return new DeferredBodyAction<CopilotGovernanceSettingsResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/copilotgovernance/environments/{0}/settings", __workflow_environmentId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                return new ApiConnectionAction<CopilotGovernanceSettingsResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> UpdateCopilotSettingsBatch(Expression<Func<string>> environmentId, Expression<Func<string>> apiVersion, Expression<Func<UpdateCopilotSettingsBatchBodyInput>> body)
+        {
+            var __workflow_environmentId = WorkflowExpression.Compile(environmentId, nameof(environmentId), required: true);
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/copilotgovernance/environments/{0}/settings", __workflow_environmentId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IBodyWorkflowAction<CopilotGovernanceSetting, ApiConnectionActionConfiguration> GetCopilotSetting(Expression<Func<string>> environmentId, Expression<Func<string>> settingName, Expression<Func<string>> apiVersion)
+        {
+            var __workflow_environmentId = WorkflowExpression.Compile(environmentId, nameof(environmentId), required: true);
+            var __workflow_settingName = WorkflowExpression.Compile(settingName, nameof(settingName), required: true);
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            return new DeferredBodyAction<CopilotGovernanceSetting, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/copilotgovernance/environments/{0}/settings/{1}", __workflow_environmentId.WithUrlEncoding(1), __workflow_settingName.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                return new ApiConnectionAction<CopilotGovernanceSetting>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IWorkflowAction<ApiConnectionActionConfiguration> UpdateCopilotSetting(Expression<Func<string>> environmentId, Expression<Func<string>> settingName, Expression<Func<string>> apiVersion, Expression<Func<UpdateCopilotSettingBodyInput>> body)
+        {
+            var __workflow_environmentId = WorkflowExpression.Compile(environmentId, nameof(environmentId), required: true);
+            var __workflow_settingName = WorkflowExpression.Compile(settingName, nameof(settingName), required: true);
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredWorkflowAction<ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/copilotgovernance/environments/{0}/settings/{1}", __workflow_environmentId.WithUrlEncoding(1), __workflow_settingName.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IBodyWorkflowAction<CopilotGovernanceSettingsSummaryResponse, ApiConnectionActionConfiguration> FetchCopilotSettingsSummary(Expression<Func<string>> apiVersion)
+        {
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            return new DeferredBodyAction<CopilotGovernanceSettingsSummaryResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/copilotgovernance/settings/fetchSummary";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                return new ApiConnectionAction<CopilotGovernanceSettingsSummaryResponse>(callPayload);
             });
         }
 
@@ -952,16 +1032,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<CrossTenantConnectionReportsResponseWithOdataContinuation, ApiConnectionActionConfiguration> ListCrossTenantConnectionReports(Expression<Func<string>> apiVersion)
+        public IBodyWorkflowAction<CrossTenantConnectionReportsResponseWithODataContinuation, ApiConnectionActionConfiguration> ListCrossTenantConnectionReports(Expression<Func<string>> apiVersion)
         {
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
-            return new DeferredBodyAction<CrossTenantConnectionReportsResponseWithOdataContinuation, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<CrossTenantConnectionReportsResponseWithODataContinuation, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/governance/crossTenantConnectionReports";
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
-                return new ApiConnectionAction<CrossTenantConnectionReportsResponseWithOdataContinuation>(callPayload);
+                return new ApiConnectionAction<CrossTenantConnectionReportsResponseWithODataContinuation>(callPayload);
             });
         }
 
@@ -1120,11 +1200,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<BillingPolicyResponseModelResponseWithOdataContinuation, ApiConnectionActionConfiguration> ListBillingPolicies(Expression<Func<string>> apiVersion, Expression<Func<string>> top = null)
+        public IBodyWorkflowAction<BillingPolicyResponseModelResponseWithODataContinuation, ApiConnectionActionConfiguration> ListBillingPolicies(Expression<Func<string>> apiVersion, Expression<Func<string>> top = null)
         {
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
             var __workflow_top = WorkflowExpression.Compile(top, nameof(top), required: false);
-            return new DeferredBodyAction<BillingPolicyResponseModelResponseWithOdataContinuation, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<BillingPolicyResponseModelResponseWithODataContinuation, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/licensing/billingPolicies";
                 var apiCallHttpMethod = "get";
@@ -1132,7 +1212,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                 if (__workflow_top != null)
                     callPayload.Queries["$top"] = ExpressionConverter.Convert(__workflow_top);
                 callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
-                return new ApiConnectionAction<BillingPolicyResponseModelResponseWithOdataContinuation>(callPayload);
+                return new ApiConnectionAction<BillingPolicyResponseModelResponseWithODataContinuation>(callPayload);
             });
         }
 
@@ -1202,17 +1282,17 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<BillingPolicyEnvironmentResponseModelV1ResponseWithOdataContinuation, ApiConnectionActionConfiguration> ListBillingPolicyEnvironments(Expression<Func<string>> billingPolicyId, Expression<Func<string>> apiVersion)
+        public IBodyWorkflowAction<BillingPolicyEnvironmentResponseModelV1ResponseWithODataContinuation, ApiConnectionActionConfiguration> ListBillingPolicyEnvironments(Expression<Func<string>> billingPolicyId, Expression<Func<string>> apiVersion)
         {
             var __workflow_billingPolicyId = WorkflowExpression.Compile(billingPolicyId, nameof(billingPolicyId), required: true);
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
-            return new DeferredBodyAction<BillingPolicyEnvironmentResponseModelV1ResponseWithOdataContinuation, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<BillingPolicyEnvironmentResponseModelV1ResponseWithODataContinuation, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/licensing/billingPolicies/{0}/environments", __workflow_billingPolicyId.WithUrlEncoding(1)));
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
-                return new ApiConnectionAction<BillingPolicyEnvironmentResponseModelV1ResponseWithOdataContinuation>(callPayload);
+                return new ApiConnectionAction<BillingPolicyEnvironmentResponseModelV1ResponseWithODataContinuation>(callPayload);
             });
         }
 
@@ -1332,11 +1412,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<IsvContractResponseModelResponseWithOdataContinuation, ApiConnectionActionConfiguration> ListISVContracts(Expression<Func<string>> apiVersion, Expression<Func<string>> top = null)
+        public IBodyWorkflowAction<IsvContractResponseModelResponseWithODataContinuation, ApiConnectionActionConfiguration> ListIsvContracts(Expression<Func<string>> apiVersion, Expression<Func<string>> top = null)
         {
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
             var __workflow_top = WorkflowExpression.Compile(top, nameof(top), required: false);
-            return new DeferredBodyAction<IsvContractResponseModelResponseWithOdataContinuation, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<IsvContractResponseModelResponseWithODataContinuation, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/licensing/isvContracts";
                 var apiCallHttpMethod = "get";
@@ -1344,12 +1424,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                 if (__workflow_top != null)
                     callPayload.Queries["$top"] = ExpressionConverter.Convert(__workflow_top);
                 callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
-                return new ApiConnectionAction<IsvContractResponseModelResponseWithOdataContinuation>(callPayload);
+                return new ApiConnectionAction<IsvContractResponseModelResponseWithODataContinuation>(callPayload);
             });
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<IsvContractResponseModel, ApiConnectionActionConfiguration> CreateISVContract(Expression<Func<string>> apiVersion, Expression<Func<CreateISVContractBodyInput>> body)
+        public IBodyWorkflowAction<IsvContractResponseModel, ApiConnectionActionConfiguration> CreateIsvContract(Expression<Func<string>> apiVersion, Expression<Func<CreateIsvContractBodyInput>> body)
         {
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1365,7 +1445,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<IsvContractResponseModel, ApiConnectionActionConfiguration> GetISVContract(Expression<Func<string>> isvContractId, Expression<Func<string>> apiVersion)
+        public IBodyWorkflowAction<IsvContractResponseModel, ApiConnectionActionConfiguration> GetIsvContract(Expression<Func<string>> isvContractId, Expression<Func<string>> apiVersion)
         {
             var __workflow_isvContractId = WorkflowExpression.Compile(isvContractId, nameof(isvContractId), required: true);
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
@@ -1380,7 +1460,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<IsvContractResponseModel, ApiConnectionActionConfiguration> UpdateISVContract(Expression<Func<string>> isvContractId, Expression<Func<string>> apiVersion, Expression<Func<UpdateISVContractBodyInput>> body = null)
+        public IBodyWorkflowAction<IsvContractResponseModel, ApiConnectionActionConfiguration> UpdateIsvContract(Expression<Func<string>> isvContractId, Expression<Func<string>> apiVersion, Expression<Func<UpdateIsvContractBodyInput>> body = null)
         {
             var __workflow_isvContractId = WorkflowExpression.Compile(isvContractId, nameof(isvContractId), required: true);
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
@@ -1398,7 +1478,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IWorkflowAction<ApiConnectionActionConfiguration> DeleteISVContract(Expression<Func<string>> isvContractId, Expression<Func<string>> apiVersion)
+        public IWorkflowAction<ApiConnectionActionConfiguration> DeleteIsvContract(Expression<Func<string>> isvContractId, Expression<Func<string>> apiVersion)
         {
             var __workflow_isvContractId = WorkflowExpression.Compile(isvContractId, nameof(isvContractId), required: true);
             var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
@@ -1685,6 +1765,40 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                 callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
                 return new ApiConnectionAction<ResourceQueryResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IBodyWorkflowAction<SupportKnownIssue, ApiConnectionActionConfiguration> GetKnownIssue(Expression<Func<string>> issueId, Expression<Func<string>> apiVersion, Expression<Func<string>> locale = null)
+        {
+            var __workflow_issueId = WorkflowExpression.Compile(issueId, nameof(issueId), required: true);
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            var __workflow_locale = WorkflowExpression.Compile(locale, nameof(locale), required: false);
+            return new DeferredBodyAction<SupportKnownIssue, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/support/KnownIssue/{0}", __workflow_issueId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                if (__workflow_locale != null)
+                    callPayload.Queries["locale"] = ExpressionConverter.Convert(__workflow_locale);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                return new ApiConnectionAction<SupportKnownIssue>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
+        public IBodyWorkflowAction<SupportKnownIssue[], ApiConnectionActionConfiguration> SearchKnownIssues(Expression<Func<string>> apiVersion, Expression<Func<SearchKnownIssuesBodyInput>> body)
+        {
+            var __workflow_apiVersion = WorkflowExpression.Compile(apiVersion, nameof(apiVersion), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<SupportKnownIssue[], ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/support/KnownIssue/search";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["api-version"] = ExpressionConverter.Convert(__workflow_apiVersion);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<SupportKnownIssue[]>(callPayload);
             });
         }
 
@@ -1982,11 +2096,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<MCPQueryResponse, ApiConnectionActionConfiguration> McpEnvironmentManagement(Expression<Func<QueryRequestInput>> queryRequest = null, Expression<Func<string>> sessionId = null)
+        public IBodyWorkflowAction<McpQueryResponse, ApiConnectionActionConfiguration> McpEnvironmentManagement(Expression<Func<QueryRequestInput>> queryRequest = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_queryRequest = WorkflowExpression.Compile(queryRequest, nameof(queryRequest), required: false);
             var __workflow_sessionId = WorkflowExpression.Compile(sessionId, nameof(sessionId), required: false);
-            return new DeferredBodyAction<MCPQueryResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<McpQueryResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/mcp/EnvironmentManagement";
                 var apiCallHttpMethod = "post";
@@ -1995,16 +2109,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                     callPayload.Queries["sessionId"] = ExpressionConverter.Convert(__workflow_sessionId);
                 if (__workflow_queryRequest != null)
                     callPayload.Body = ExpressionConverter.ConvertO(__workflow_queryRequest);
-                return new ApiConnectionAction<MCPQueryResponse>(callPayload);
+                return new ApiConnectionAction<McpQueryResponse>(callPayload);
             });
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
-        public IBodyWorkflowAction<MCPQueryResponse, ApiConnectionActionConfiguration> McpGovernance(Expression<Func<QueryRequestInput>> queryRequest = null, Expression<Func<string>> sessionId = null)
+        public IBodyWorkflowAction<McpQueryResponse, ApiConnectionActionConfiguration> McpGovernance(Expression<Func<QueryRequestInput>> queryRequest = null, Expression<Func<string>> sessionId = null)
         {
             var __workflow_queryRequest = WorkflowExpression.Compile(queryRequest, nameof(queryRequest), required: false);
             var __workflow_sessionId = WorkflowExpression.Compile(sessionId, nameof(sessionId), required: false);
-            return new DeferredBodyAction<MCPQueryResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<McpQueryResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/mcp/Governance";
                 var apiCallHttpMethod = "post";
@@ -2013,7 +2127,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                     callPayload.Queries["sessionId"] = ExpressionConverter.Convert(__workflow_sessionId);
                 if (__workflow_queryRequest != null)
                     callPayload.Body = ExpressionConverter.ConvertO(__workflow_queryRequest);
-                return new ApiConnectionAction<MCPQueryResponse>(callPayload);
+                return new ApiConnectionAction<McpQueryResponse>(callPayload);
             });
         }
 
@@ -2085,6 +2199,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
 
     public class Powerplatformadminv2Triggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "powerplatformadminv2")]
         public IBodyWorkflowTrigger<MonitoringHubTriggeredAlertsPollResponse, ApiConnectionPollingTriggerConfiguration> OnAlertTriggered()
         {
             return new DeferredBodyTrigger<MonitoringHubTriggeredAlertsPollResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -2092,7 +2207,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
                 var apiCallPath = "/monitoringhub/powerplatform/triggeredAlerts/poll";
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Queries["api-version"] = Convert.ToString("1");
+                callPayload.Queries["api-version"] = Convert.ToString("2024-10-01");
                 return new ApiConnectionPollingTrigger<MonitoringHubTriggeredAlertsPollResponse>(callPayload);
             });
         }
@@ -2946,6 +3061,327 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public string Current { get; set; }
     }
 
+    public class CopilotGovernanceSettingsResponse
+    {
+        [JsonProperty("results")]
+        public CopilotGovernanceSetting[] Results { get; set; }
+
+        [JsonProperty("@odata.nextLink")]
+        public string NextLink { get; set; }
+
+        [JsonProperty("@odata.count")]
+        public int Count { get; set; }
+    }
+
+    public class CopilotGovernanceSetting
+    {
+        [JsonProperty("resourceId")]
+        public string ResourceId { get; set; }
+
+        [JsonProperty("settingName")]
+        public string SettingName { get; set; }
+
+        [JsonProperty("displayName")]
+        public string DisplayName { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("checkboxLabel")]
+        public string CheckboxLabel { get; set; }
+
+        [JsonProperty("tenantId")]
+        public string TenantId { get; set; }
+
+        [JsonProperty("environmentId")]
+        public string EnvironmentId { get; set; }
+
+        [JsonProperty("platformProduct")]
+        public CopilotGovernancePlatformProductType PlatformProduct { get; set; }
+
+        [JsonProperty("settingState")]
+        public CopilotGovernanceSettingState SettingState { get; set; }
+
+        [JsonProperty("valueType")]
+        public CopilotGovernanceSettingValueType ValueType { get; set; }
+
+        [JsonProperty("audiences")]
+        public CopilotGovernanceAudienceType[] Audiences { get; set; }
+
+        [JsonProperty("learnDocLink")]
+        public string LearnDocLink { get; set; }
+
+        [JsonProperty("isManagedEnvironmentProperty")]
+        public bool IsManagedEnvironmentProperty { get; set; }
+
+        [JsonProperty("invertValue")]
+        public bool InvertValue { get; set; }
+
+        [JsonProperty("hideWhenNull")]
+        public bool HideWhenNull { get; set; }
+
+        [JsonProperty("storeResource")]
+        public CopilotGovernanceStoreResourceType StoreResource { get; set; }
+
+        [JsonProperty("isDisabled")]
+        public bool IsDisabled { get; set; }
+
+        [JsonProperty("rule")]
+        public CopilotGovernanceSettingRule Rule { get; set; }
+
+        [JsonProperty("defaultValue")]
+        public JToken DefaultValue { get; set; }
+
+        [JsonProperty("options")]
+        public CopilotGovernanceEnumOption[] Options { get; set; }
+
+        [JsonProperty("statusMessage")]
+        public CopilotGovernanceStatusMessage StatusMessage { get; set; }
+
+        [JsonProperty("enabledStatus")]
+        public CopilotGovernanceEnabledStatus EnabledStatus { get; set; }
+
+        [JsonProperty("category")]
+        public CopilotGovernanceCategoryType Category { get; set; }
+
+        [JsonProperty("value")]
+        public JToken Value { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernancePlatformProductType
+    {
+        PowerPlatform,
+        PowerApps,
+        PowerAutomate,
+        PowerPages,
+        CopilotStudio,
+        Agent365,
+        D365Marketing,
+        D365Sales,
+        D365CustomerService,
+        D365ProjectOperations,
+        MicrosoftDataverse,
+        ManagedApps
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernanceSettingState
+    {
+        PrivatePreview,
+        PublicPreview,
+        GenerallyAvailable,
+        Beta
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernanceSettingValueType
+    {
+        StringValue,
+        IntegerValue,
+        NumberValue,
+        BooleanValue,
+        ArrayValue,
+        EnumValue,
+        NullableBooleanValue
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernanceAudienceType
+    {
+        Admins,
+        Makers,
+        EndUsers
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernanceStoreResourceType
+    {
+        [EnumMember(Value = "BAPRPTenant")]
+        BaprpTenant,
+        [EnumMember(Value = "BAPRPEnvironment")]
+        BaprpEnvironment,
+        DataverseOrganization,
+        [EnumMember(Value = "OMSEnvironment")]
+        OmsEnvironment,
+        [EnumMember(Value = "OMSEnvironmentV2")]
+        OmsEnvironmentV2
+    }
+
+    public class CopilotGovernanceSettingRule
+    {
+        [JsonProperty("ruleId")]
+        public string RuleId { get; set; }
+
+        [JsonProperty("ruleInput")]
+        public CopilotGovernanceRuleInput[] RuleInput { get; set; }
+
+        [JsonProperty("isLegacyRule")]
+        public bool IsLegacyRule { get; set; }
+
+        [JsonProperty("resourceType")]
+        public string ResourceType { get; set; }
+    }
+
+    public class CopilotGovernanceRuleInput
+    {
+        [JsonProperty("inputName")]
+        public string InputName { get; set; }
+
+        [JsonProperty("settingName")]
+        public string SettingName { get; set; }
+    }
+
+    public class CopilotGovernanceEnumOption
+    {
+        [JsonProperty("value")]
+        public int Value { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+    }
+
+    public class CopilotGovernanceStatusMessage
+    {
+        [JsonProperty("enabledText")]
+        public string EnabledText { get; set; }
+
+        [JsonProperty("disabledText")]
+        public string DisabledText { get; set; }
+
+        [JsonProperty("disabledTooltip")]
+        public string DisabledTooltip { get; set; }
+
+        [JsonProperty("disabledLearnMoreLink")]
+        public string DisabledLearnMoreLink { get; set; }
+
+        [JsonProperty("someText")]
+        public string SomeText { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernanceEnabledStatus
+    {
+        EnabledForNone,
+        EnabledForAll,
+        EnabledForSome
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CopilotGovernanceCategoryType
+    {
+        None,
+        DataEntryAgent,
+        DataExplorationAgent,
+        SummaryAgent,
+        ChatAgent,
+        ExternalModels
+    }
+
+    public class UpdateCopilotSettingsBatchBodyInput
+    {
+        public UpdateCopilotSettingsBatchBodyInput(JToken settings)
+        {
+            this.Settings = settings;
+        }
+
+        [JsonProperty("settings", DefaultValueHandling = DefaultValueHandling.Include)]
+        public JToken Settings { get; set; }
+    }
+
+    public class UpdateCopilotSettingBodyInput
+    {
+        [JsonProperty("value")]
+        public JToken Value { get; set; }
+    }
+
+    public class CopilotGovernanceSettingsSummaryResponse
+    {
+        [JsonProperty("results")]
+        public CopilotGovernanceSettingSummary[] Results { get; set; }
+
+        [JsonProperty("@odata.nextLink")]
+        public string NextLink { get; set; }
+
+        [JsonProperty("@odata.count")]
+        public int Count { get; set; }
+    }
+
+    public class CopilotGovernanceSettingSummary
+    {
+        [JsonProperty("resourceId")]
+        public string ResourceId { get; set; }
+
+        [JsonProperty("settingName")]
+        public string SettingName { get; set; }
+
+        [JsonProperty("displayName")]
+        public string DisplayName { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("checkboxLabel")]
+        public string CheckboxLabel { get; set; }
+
+        [JsonProperty("tenantId")]
+        public string TenantId { get; set; }
+
+        [JsonProperty("environmentId")]
+        public string EnvironmentId { get; set; }
+
+        [JsonProperty("platformProduct")]
+        public CopilotGovernancePlatformProductType PlatformProduct { get; set; }
+
+        [JsonProperty("settingState")]
+        public CopilotGovernanceSettingState SettingState { get; set; }
+
+        [JsonProperty("valueType")]
+        public CopilotGovernanceSettingValueType ValueType { get; set; }
+
+        [JsonProperty("audiences")]
+        public CopilotGovernanceAudienceType[] Audiences { get; set; }
+
+        [JsonProperty("learnDocLink")]
+        public string LearnDocLink { get; set; }
+
+        [JsonProperty("isManagedEnvironmentProperty")]
+        public bool IsManagedEnvironmentProperty { get; set; }
+
+        [JsonProperty("invertValue")]
+        public bool InvertValue { get; set; }
+
+        [JsonProperty("hideWhenNull")]
+        public bool HideWhenNull { get; set; }
+
+        [JsonProperty("storeResource")]
+        public CopilotGovernanceStoreResourceType StoreResource { get; set; }
+
+        [JsonProperty("isDisabled")]
+        public bool IsDisabled { get; set; }
+
+        [JsonProperty("rule")]
+        public CopilotGovernanceSettingRule Rule { get; set; }
+
+        [JsonProperty("defaultValue")]
+        public JToken DefaultValue { get; set; }
+
+        [JsonProperty("options")]
+        public CopilotGovernanceEnumOption[] Options { get; set; }
+
+        [JsonProperty("statusMessage")]
+        public CopilotGovernanceStatusMessage StatusMessage { get; set; }
+
+        [JsonProperty("enabledStatus")]
+        public CopilotGovernanceEnabledStatus EnabledStatus { get; set; }
+
+        [JsonProperty("category")]
+        public CopilotGovernanceCategoryType Category { get; set; }
+
+        [JsonProperty("enabledPercentage")]
+        public int EnabledPercentage { get; set; }
+    }
+
     public class ReassignCopilotAgentBodyInput
     {
         public ReassignCopilotAgentBodyInput(string newOwnerAadUserId)
@@ -3598,7 +4034,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public RuleAssignment[] Value { get; set; }
     }
 
-    public class CrossTenantConnectionReportsResponseWithOdataContinuation
+    public class CrossTenantConnectionReportsResponseWithODataContinuation
     {
         [JsonProperty("value")]
         public CrossTenantConnectionReport[] Value { get; set; }
@@ -4083,6 +4519,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
 
         [JsonProperty("enabled")]
         public bool Enabled { get; set; }
+
+        [JsonProperty("ruleData")]
+        public JToken RuleData { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -4120,22 +4559,27 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         ApiCalls,
         VAConversations,
         AppPassForTeams,
-        PAUnattendedRPA,
+        [EnumMember(Value = "PAUnattendedRPA")]
+        PAUnattendedRpa,
         PowerPagesAuthenticated,
         PowerPagesAnonymous,
-        PAHostedRPA,
+        [EnumMember(Value = "PAHostedRPA")]
+        PAHostedRpa,
         Invoice,
         PortalAddOns,
         PowerAutomatePerProcess,
-        MCSSessions,
-        MCSMessages,
+        [EnumMember(Value = "MCSSessions")]
+        McsSessions,
+        [EnumMember(Value = "MCSMessages")]
+        McsMessages,
         SCMessages,
         ProcessMiningDataStorage,
-        W365APAYGO,
+        [EnumMember(Value = "W365APAYGO")]
+        W365Apaygo,
         [EnumMember(Value = "Internal_AI_BC")]
-        InternalAIBC,
+        InternalAibc,
         [EnumMember(Value = "Internal_ISV_DataverseUserSync")]
-        InternalISVDataverseUserSync,
+        InternalIsvDataverseUserSync,
         [EnumMember(Value = "Internal_AI_TemporaryCapacity")]
         InternalAITemporaryCapacity,
         [EnumMember(Value = "Internal_OmniChannelRecordRouting")]
@@ -4154,9 +4598,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         PowerPagesMigrationPortalLogins,
         [EnumMember(Value = "PowerPagesMigration_PortalViews")]
         PowerPagesMigrationPortalViews,
-        MCSMessagesStandard,
-        MCSMessagesGenAI,
-        MCSMessagesUnbillable,
+        [EnumMember(Value = "MCSMessagesStandard")]
+        McsMessagesStandard,
+        [EnumMember(Value = "MCSMessagesGenAI")]
+        McsMessagesGenAI,
+        [EnumMember(Value = "MCSMessagesUnbillable")]
+        McsMessagesUnbillable,
         TenantM365Copilot
     }
 
@@ -4221,10 +4668,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         AppPass,
         AppPassForTeams,
         Invoice,
-        MCSSessions,
-        MCSMessages,
-        PAHostedRPA,
-        PAUnattendedRPA,
+        [EnumMember(Value = "MCSSessions")]
+        McsSessions,
+        [EnumMember(Value = "MCSMessages")]
+        McsMessages,
+        [EnumMember(Value = "PAHostedRPA")]
+        PAHostedRpa,
+        [EnumMember(Value = "PAUnattendedRPA")]
+        PAUnattendedRpa,
         PerFlowPlan,
         PortalAddOns,
         PortalLogins,
@@ -4286,10 +4737,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         AppPass,
         AppPassForTeams,
         Invoice,
-        MCSSessions,
-        MCSMessages,
-        PAHostedRPA,
-        PAUnattendedRPA,
+        [EnumMember(Value = "MCSSessions")]
+        McsSessions,
+        [EnumMember(Value = "MCSMessages")]
+        McsMessages,
+        [EnumMember(Value = "PAHostedRPA")]
+        PAHostedRpa,
+        [EnumMember(Value = "PAUnattendedRPA")]
+        PAUnattendedRpa,
         PerFlowPlan,
         PortalAddOns,
         PortalLogins,
@@ -4320,7 +4775,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         Deny
     }
 
-    public class BillingPolicyResponseModelResponseWithOdataContinuation
+    public class BillingPolicyResponseModelResponseWithODataContinuation
     {
         [JsonProperty("value")]
         public BillingPolicyResponseModel[] Value { get; set; }
@@ -4439,7 +4894,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public CreateBillingPolicyBillingPolicyStatus? Status { get; set; }
     }
 
-    public class BillingPolicyEnvironmentResponseModelV1ResponseWithOdataContinuation
+    public class BillingPolicyEnvironmentResponseModelV1ResponseWithODataContinuation
     {
         [JsonProperty("value")]
         public BillingPolicyEnvironmentResponseModelV1[] Value { get; set; }
@@ -4496,7 +4951,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public int? Allocated { get; set; }
     }
 
-    public class IsvContractResponseModelResponseWithOdataContinuation
+    public class IsvContractResponseModelResponseWithODataContinuation
     {
         [JsonProperty("value")]
         public IsvContractResponseModel[] Value { get; set; }
@@ -4520,16 +4975,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public string Geo { get; set; }
 
         [JsonProperty("consumer")]
-        public CreateISVContractConsumerIdentityModelResponse Consumer { get; set; }
+        public CreateIsvContractConsumerIdentityModelResponse Consumer { get; set; }
 
         [JsonProperty("conditions")]
-        public CreateISVContractBillingPolicyConditionsModelResponse Conditions { get; set; }
+        public CreateIsvContractBillingPolicyConditionsModelResponse Conditions { get; set; }
 
         [JsonProperty("billingInstrument")]
         public CreateBillingPolicyBillingInstrumentModelResponse BillingInstrument { get; set; }
 
         [JsonProperty("powerAutomatePolicy")]
-        public CreateISVContractPowerAutomatePolicyModelResponse PowerAutomatePolicy { get; set; }
+        public CreateIsvContractPowerAutomatePolicyModelResponse PowerAutomatePolicy { get; set; }
 
         [JsonProperty("createdOn")]
         public string CreatedOn { get; set; }
@@ -4544,55 +4999,55 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public LicensingPrincipal LastModifiedBy { get; set; }
     }
 
-    public class CreateISVContractConsumerIdentityModelResponse
+    public class CreateIsvContractConsumerIdentityModelResponse
     {
         [JsonProperty("tenantId")]
         public string TenantId { get; set; }
     }
 
-    public class CreateISVContractBillingPolicyConditionsModelResponse
+    public class CreateIsvContractBillingPolicyConditionsModelResponse
     {
         [JsonProperty("apiFilter")]
-        public CreateISVContractBillingPolicyConditionsApiFilterModelResponse ApiFilter { get; set; }
+        public CreateIsvContractBillingPolicyConditionsApiFilterModelResponse ApiFilter { get; set; }
     }
 
-    public class CreateISVContractBillingPolicyConditionsApiFilterModelResponse
+    public class CreateIsvContractBillingPolicyConditionsApiFilterModelResponse
     {
         [JsonProperty("allowOtherPremiumConnectors")]
         public bool AllowOtherPremiumConnectors { get; set; }
 
         [JsonProperty("requiredApis")]
-        public CreateISVContractBillingPolicyConditionsApiModelResponse[] RequiredApis { get; set; }
+        public CreateIsvContractBillingPolicyConditionsApiModelResponse[] RequiredApis { get; set; }
     }
 
-    public class CreateISVContractBillingPolicyConditionsApiModelResponse
+    public class CreateIsvContractBillingPolicyConditionsApiModelResponse
     {
         [JsonProperty("name")]
         public string Name { get; set; }
     }
 
-    public class CreateISVContractPowerAutomatePolicyModelResponse
+    public class CreateIsvContractPowerAutomatePolicyModelResponse
     {
         [JsonProperty("cloudFlowRunsPayAsYouGoState")]
-        public CreateISVContractPayAsYouGoStateResponse CloudFlowRunsPayAsYouGoState { get; set; }
+        public CreateIsvContractPayAsYouGoStateResponse CloudFlowRunsPayAsYouGoState { get; set; }
 
         [JsonProperty("desktopFlowUnattendedRunsPayAsYouGoState")]
-        public CreateISVContractPayAsYouGoStateResponse DesktopFlowUnattendedRunsPayAsYouGoState { get; set; }
+        public CreateIsvContractPayAsYouGoStateResponse DesktopFlowUnattendedRunsPayAsYouGoState { get; set; }
 
         [JsonProperty("desktopFlowAttendedRunsPayAsYouGoState")]
-        public CreateISVContractPayAsYouGoStateResponse DesktopFlowAttendedRunsPayAsYouGoState { get; set; }
+        public CreateIsvContractPayAsYouGoStateResponse DesktopFlowAttendedRunsPayAsYouGoState { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum CreateISVContractPayAsYouGoStateResponse
+    public enum CreateIsvContractPayAsYouGoStateResponse
     {
         Enabled,
         Disabled
     }
 
-    public class CreateISVContractBodyInput
+    public class CreateIsvContractBodyInput
     {
-        public CreateISVContractBodyInput(string name, CreateBillingPolicyBillingPolicyStatus status, string geo, CreateISVContractConsumerIdentityModel consumer, CreateISVContractBillingPolicyConditionsModel conditions, CreateBillingPolicyBillingInstrumentModel billingInstrument, CreateISVContractPowerAutomatePolicyModel powerAutomatePolicy)
+        public CreateIsvContractBodyInput(string name, CreateBillingPolicyBillingPolicyStatus status, string geo, CreateIsvContractConsumerIdentityModel consumer, CreateIsvContractBillingPolicyConditionsModel conditions, CreateBillingPolicyBillingInstrumentModel billingInstrument, CreateIsvContractPowerAutomatePolicyModel powerAutomatePolicy)
         {
             this.Name = name;
             this.Status = status;
@@ -4613,65 +5068,65 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public string Geo { get; set; }
 
         [JsonProperty("consumer", DefaultValueHandling = DefaultValueHandling.Include)]
-        public CreateISVContractConsumerIdentityModel Consumer { get; set; }
+        public CreateIsvContractConsumerIdentityModel Consumer { get; set; }
 
         [JsonProperty("conditions", DefaultValueHandling = DefaultValueHandling.Include)]
-        public CreateISVContractBillingPolicyConditionsModel Conditions { get; set; }
+        public CreateIsvContractBillingPolicyConditionsModel Conditions { get; set; }
 
         [JsonProperty("billingInstrument", DefaultValueHandling = DefaultValueHandling.Include)]
         public CreateBillingPolicyBillingInstrumentModel BillingInstrument { get; set; }
 
         [JsonProperty("powerAutomatePolicy", DefaultValueHandling = DefaultValueHandling.Include)]
-        public CreateISVContractPowerAutomatePolicyModel PowerAutomatePolicy { get; set; }
+        public CreateIsvContractPowerAutomatePolicyModel PowerAutomatePolicy { get; set; }
     }
 
-    public class CreateISVContractConsumerIdentityModel
+    public class CreateIsvContractConsumerIdentityModel
     {
         [JsonProperty("tenantId")]
         public string TenantId { get; set; }
     }
 
-    public class CreateISVContractBillingPolicyConditionsModel
+    public class CreateIsvContractBillingPolicyConditionsModel
     {
         [JsonProperty("apiFilter")]
-        public CreateISVContractBillingPolicyConditionsApiFilterModel ApiFilter { get; set; }
+        public CreateIsvContractBillingPolicyConditionsApiFilterModel ApiFilter { get; set; }
     }
 
-    public class CreateISVContractBillingPolicyConditionsApiFilterModel
+    public class CreateIsvContractBillingPolicyConditionsApiFilterModel
     {
         [JsonProperty("allowOtherPremiumConnectors")]
         public bool? AllowOtherPremiumConnectors { get; set; }
 
         [JsonProperty("requiredApis")]
-        public CreateISVContractBillingPolicyConditionsApiModel[] RequiredApis { get; set; }
+        public CreateIsvContractBillingPolicyConditionsApiModel[] RequiredApis { get; set; }
     }
 
-    public class CreateISVContractBillingPolicyConditionsApiModel
+    public class CreateIsvContractBillingPolicyConditionsApiModel
     {
         [JsonProperty("name")]
         public string Name { get; set; }
     }
 
-    public class CreateISVContractPowerAutomatePolicyModel
+    public class CreateIsvContractPowerAutomatePolicyModel
     {
         [JsonProperty("cloudFlowRunsPayAsYouGoState")]
-        public CreateISVContractPayAsYouGoState? CloudFlowRunsPayAsYouGoState { get; set; }
+        public CreateIsvContractPayAsYouGoState? CloudFlowRunsPayAsYouGoState { get; set; }
 
         [JsonProperty("desktopFlowUnattendedRunsPayAsYouGoState")]
-        public CreateISVContractPayAsYouGoState? DesktopFlowUnattendedRunsPayAsYouGoState { get; set; }
+        public CreateIsvContractPayAsYouGoState? DesktopFlowUnattendedRunsPayAsYouGoState { get; set; }
 
         [JsonProperty("desktopFlowAttendedRunsPayAsYouGoState")]
-        public CreateISVContractPayAsYouGoState? DesktopFlowAttendedRunsPayAsYouGoState { get; set; }
+        public CreateIsvContractPayAsYouGoState? DesktopFlowAttendedRunsPayAsYouGoState { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum CreateISVContractPayAsYouGoState
+    public enum CreateIsvContractPayAsYouGoState
     {
         Enabled,
         Disabled
     }
 
-    public class UpdateISVContractBodyInput
+    public class UpdateIsvContractBodyInput
     {
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -4680,10 +5135,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public CreateBillingPolicyBillingPolicyStatus? Status { get; set; }
 
         [JsonProperty("conditions")]
-        public CreateISVContractBillingPolicyConditionsModel Conditions { get; set; }
+        public CreateIsvContractBillingPolicyConditionsModel Conditions { get; set; }
 
         [JsonProperty("powerAutomatePolicy")]
-        public CreateISVContractPowerAutomatePolicyModel PowerAutomatePolicy { get; set; }
+        public CreateIsvContractPowerAutomatePolicyModel PowerAutomatePolicy { get; set; }
     }
 
     public class TenantCapacityDetailsModel
@@ -5382,7 +5837,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public string ConnectorDisplayName { get; set; }
 
         [JsonProperty("iconUri")]
-        public string IconURI { get; set; }
+        public string IconUri { get; set; }
 
         [JsonProperty("dataSources")]
         public string[] DataSources { get; set; }
@@ -5400,10 +5855,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public bool BypassConsent { get; set; }
 
         [JsonProperty("apiTier")]
-        public string APITier { get; set; }
+        public string ApiTier { get; set; }
 
         [JsonProperty("isCustomApiConnection")]
-        public bool CustomAPIFlag { get; set; }
+        public bool CustomApiFlag { get; set; }
 
         [JsonProperty("runtimePolicyName")]
         public string RuntimePolicyName { get; set; }
@@ -5593,6 +6048,99 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public int? Top { get; set; }
         public int? Skip { get; set; }
         public string SkipToken { get; set; }
+    }
+
+    public class SupportKnownIssue
+    {
+        [JsonProperty("workItemId")]
+        public string WorkItemId { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+
+        [JsonProperty("productId")]
+        public string ProductId { get; set; }
+
+        [JsonProperty("product")]
+        public string Product { get; set; }
+
+        [JsonProperty("impactedProducts")]
+        public string[] ImpactedProducts { get; set; }
+
+        [JsonProperty("title")]
+        public string Title { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("solution")]
+        public string Solution { get; set; }
+
+        [JsonProperty("version")]
+        public string Version { get; set; }
+
+        [JsonProperty("createdDate")]
+        public string CreatedDate { get; set; }
+
+        [JsonProperty("changedDate")]
+        public string ChangedDate { get; set; }
+
+        [JsonProperty("parentUrl")]
+        public string ParentUrl { get; set; }
+
+        [JsonProperty("productFamilyTags")]
+        public string[] ProductFamilyTags { get; set; }
+
+        [JsonProperty("isSearchable")]
+        public bool IsSearchable { get; set; }
+
+        [JsonProperty("@search.score")]
+        public double SearchScore { get; set; }
+
+        [JsonProperty("@search.rerankerScore")]
+        public double SearchRerankerScore { get; set; }
+    }
+
+    public class SearchKnownIssuesBodyInput
+    {
+        public SearchKnownIssuesBodyInput(string searchText, string[] productIds)
+        {
+            this.SearchText = searchText;
+            this.ProductIds = productIds;
+        }
+
+        [JsonProperty("searchText", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string SearchText { get; set; }
+
+        [JsonProperty("productIds", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string[] ProductIds { get; set; }
+
+        [JsonProperty("issueStatus", DefaultValueHandling = DefaultValueHandling.Include)]
+        public SupportKnownIssueStatus? IssueStatus { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2.SupportKnownIssueStatus._0;
+
+        [JsonProperty("maxIssueCount", DefaultValueHandling = DefaultValueHandling.Include)]
+        public int? MaxIssueCount { get; set; } = 25;
+
+        [JsonProperty("minMatchingScore", DefaultValueHandling = DefaultValueHandling.Include)]
+        public double? MinMatchingScore { get; set; } = 0;
+
+        [JsonProperty("skip", DefaultValueHandling = DefaultValueHandling.Include)]
+        public int? Skip { get; set; } = 0;
+
+        [JsonProperty("source")]
+        public string Source { get; set; }
+
+        [JsonProperty("locale")]
+        public string Locale { get; set; }
+    }
+
+    public enum SupportKnownIssueStatus
+    {
+        _0 = 0,
+        _1 = 1,
+        _2 = 2,
+        _3 = 3,
+        _4 = 4
     }
 
     public class DsrFlowRunsResponse
@@ -5789,7 +6337,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public ConversationTranscriptToolCall[] ToolCalls { get; set; }
     }
 
-    public class MCPQueryResponse
+    public class McpQueryResponse
     {
         [JsonProperty("jsonrpc")]
         public string Jsonrpc { get; set; }
@@ -6014,10 +6562,46 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
     public class NeptuneOperationResult
     {
         [JsonProperty("statusCode")]
-        public int StatusCode { get; set; }
+        public string StatusCode { get; set; }
+
+        [JsonProperty("value")]
+        public AllocationPutRequestModel Value { get; set; }
 
         [JsonProperty("isErrorResult")]
         public bool IsErrorResult { get; set; }
+    }
+
+    public class AllocationPutRequestModel
+    {
+        [JsonProperty("scope")]
+        public GetAllocationsAvailabilityScopeModelResponse Scope { get; set; }
+
+        [JsonProperty("allocatedEntitlements")]
+        public PutAllocationsEntitlementAllocationModelResponse[] AllocatedEntitlements { get; set; }
+    }
+
+    public class PutAllocationsEntitlementAllocationModelResponse
+    {
+        [JsonProperty("allocation")]
+        public PutAllocationsAllocationModelResponse Allocation { get; set; }
+
+        [JsonProperty("entitlementId")]
+        public string EntitlementId { get; set; }
+
+        [JsonProperty("enforcementRules")]
+        public GetManyEnvironmentEntitlementsAllocationEnforcementRuleResponse[] EnforcementRules { get; set; }
+    }
+
+    public class PutAllocationsAllocationModelResponse
+    {
+        [JsonProperty("quantity")]
+        public double Quantity { get; set; }
+
+        [JsonProperty("autoAllocated")]
+        public double AutoAllocated { get; set; }
+
+        [JsonProperty("unit")]
+        public GetAllocationsAvailabilityEntitlementUnitResponse Unit { get; set; }
     }
 
     public class PutAllocationsBodyInput
@@ -6026,7 +6610,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public PutAllocationsScopeModel Scope { get; set; }
 
         [JsonProperty("allocatedEntitlements")]
-        public EntitlementAllocationModel[] AllocatedEntitlements { get; set; }
+        public PutAllocationsEntitlementAllocationModel[] AllocatedEntitlements { get; set; }
     }
 
     public class PutAllocationsScopeModel
@@ -6050,10 +6634,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public string UserGroupId { get; set; }
     }
 
-    public class EntitlementAllocationModel
+    public class PutAllocationsEntitlementAllocationModel
     {
         [JsonProperty("allocation")]
-        public AllocationModel Allocation { get; set; }
+        public PutAllocationsAllocationModel Allocation { get; set; }
 
         [JsonProperty("entitlementId")]
         public string EntitlementId { get; set; }
@@ -6062,7 +6646,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
         public PutAllocationsAllocationEnforcementRule[] EnforcementRules { get; set; }
     }
 
-    public class AllocationModel
+    public class PutAllocationsAllocationModel
     {
         [JsonProperty("quantity")]
         public double? Quantity { get; set; }
@@ -6090,6 +6674,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Powerplatformadminv2
 
         [JsonProperty("enabled")]
         public bool? Enabled { get; set; }
+
+        [JsonProperty("ruleData")]
+        public JToken RuleData { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]

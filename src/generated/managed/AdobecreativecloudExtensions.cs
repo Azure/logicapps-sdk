@@ -132,6 +132,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Adobecreativecloud
 
     public class AdobecreativecloudTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "adobecreativecloud")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookSubscribeToAssetCreatedEvents()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -144,6 +145,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Adobecreativecloud
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "adobecreativecloud")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WebhookSubscribeToAssetUpdatedEvents()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -226,7 +228,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Adobecreativecloud
     public class WebhookSubscribeToAssetCreatedEventsBodyInput
     {
         [JsonProperty("webhookUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string WebhookURL { get; set; } = "#{listCallbackUrl()}";
+        internal string WebhookUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

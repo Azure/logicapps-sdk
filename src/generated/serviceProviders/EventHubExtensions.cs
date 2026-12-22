@@ -120,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.EventHub
 
     public class EventHubTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "eventHub")]
         public IBodyWorkflowTrigger<ReceiveEventsOutputItem[], ReceiveEventsTriggerConfiguration> ReceiveEvents(Expression<Func<string>> eventHubName, Expression<Func<string>> consumerGroup = null)
         {
             var __workflow_eventHubName = WorkflowExpression.Compile(eventHubName, nameof(eventHubName), required: true);
@@ -142,6 +143,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.EventHub
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "eventHub")]
         public IWorkflowTrigger<ReceiveEventsForReplicationTriggerConfiguration> ReceiveEventsForReplication(Expression<Func<string>> eventHubName, Expression<Func<string>> consumerGroup = null)
         {
             var __workflow_eventHubName = WorkflowExpression.Compile(eventHubName, nameof(eventHubName), required: true);

@@ -206,17 +206,17 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanageworkforadmins")]
-        public IBodyWorkflowAction<GetRowsFromCSVDocumentResponse, ApiConnectionActionConfiguration> GetRowsFromCSVDocument(Expression<Func<GetRowsFromCSVDocumentBodyInput>> body)
+        public IBodyWorkflowAction<GetRowsFromCsvDocumentResponse, ApiConnectionActionConfiguration> GetRowsFromCsvDocument(Expression<Func<GetRowsFromCsvDocumentBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<GetRowsFromCSVDocumentResponse, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<GetRowsFromCsvDocumentResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/getRowsFromCSVDocument";
                 var apiCallHttpMethod = "post";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Headers["x-im-connector-id"] = Convert.ToString("imanage-work-for-admins");
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<GetRowsFromCSVDocumentResponse>(callPayload);
+                return new ApiConnectionAction<GetRowsFromCsvDocumentResponse>(callPayload);
             });
         }
 
@@ -247,6 +247,50 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins
                 callPayload.Headers["x-im-connector-id"] = Convert.ToString("imanage-work-for-admins");
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
                 return new ApiConnectionAction<UpdateFolderPropertiesResponseBody>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanageworkforadmins")]
+        public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> DeleteContainer(Expression<Func<string>> containerId)
+        {
+            var __workflow_containerId = WorkflowExpression.Compile(containerId, nameof(containerId), required: true);
+            return new DeferredBodyAction<JToken, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/deleteContainer";
+                var apiCallHttpMethod = "delete";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["containerId"] = ExpressionConverter.Convert(__workflow_containerId);
+                return new ApiConnectionAction<JToken>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanageworkforadmins")]
+        public IBodyWorkflowAction<CreateOrUpdateGroupResponseBody, ApiConnectionActionConfiguration> CreateOrUpdateGroup(Expression<Func<CreateOrUpdateGroupBodyInput>> body)
+        {
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<CreateOrUpdateGroupResponseBody, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/createOrUpdateGroup";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Headers["x-im-connector-id"] = Convert.ToString("imanage-work-for-admins");
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<CreateOrUpdateGroupResponseBody>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanageworkforadmins")]
+        public IBodyWorkflowAction<AddOrRemoveGroupMembersResponseBody, ApiConnectionActionConfiguration> AddOrRemoveGroupMembers(Expression<Func<AddOrRemoveGroupMembersBodyInput>> body)
+        {
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<AddOrRemoveGroupMembersResponseBody, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/addOrRemoveGroupMembers";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Headers["x-im-connector-id"] = Convert.ToString("imanage-work-for-admins");
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<AddOrRemoveGroupMembersResponseBody>(callPayload);
             });
         }
     }
@@ -1033,13 +1077,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins
         public string CategoryId { get; set; }
     }
 
-    public class GetRowsFromCSVDocumentResponse
+    public class GetRowsFromCsvDocumentResponse
     {
         [JsonProperty("data")]
-        public GetRowsFromCSVDocumentResponseDataType Data { get; set; }
+        public GetRowsFromCsvDocumentResponseDataType Data { get; set; }
     }
 
-    public class GetRowsFromCSVDocumentResponseDataType
+    public class GetRowsFromCsvDocumentResponseDataType
     {
         [JsonProperty("rows")]
         public JToken[] Rows { get; set; }
@@ -1048,9 +1092,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins
         public int Count { get; set; }
     }
 
-    public class GetRowsFromCSVDocumentBodyInput
+    public class GetRowsFromCsvDocumentBodyInput
     {
-        public GetRowsFromCSVDocumentBodyInput(string documentId, string columnNames)
+        public GetRowsFromCsvDocumentBodyInput(string documentId, string columnNames)
         {
             this.DocumentId = documentId;
             this.ColumnNames = columnNames;
@@ -1156,6 +1200,97 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins
         View,
         [EnumMember(Value = "public")]
         Public
+    }
+
+    public class CreateOrUpdateGroupResponseBody
+    {
+        [JsonProperty("data")]
+        public CreateOrUpdateGroupResponseData Data { get; set; }
+    }
+
+    public class CreateOrUpdateGroupResponseData
+    {
+        [JsonProperty("enabled")]
+        public bool Enabled { get; set; }
+
+        [JsonProperty("full_name")]
+        public string FullName { get; set; }
+
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("is_external")]
+        public bool IsExternal { get; set; }
+
+        [JsonProperty("group_scope")]
+        public string GroupScope { get; set; }
+    }
+
+    public class CreateOrUpdateGroupBodyInput
+    {
+        public CreateOrUpdateGroupBodyInput(JToken groupDetails)
+        {
+            this.GroupDetails = groupDetails;
+        }
+
+        [JsonProperty("group_scope", DefaultValueHandling = DefaultValueHandling.Include)]
+        public BodyInputGroupScopeType GroupScope { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins.BodyInputGroupScopeType.LibraryLevelManagement;
+
+        [JsonProperty("group_details", DefaultValueHandling = DefaultValueHandling.Include)]
+        public JToken GroupDetails { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum BodyInputGroupScopeType
+    {
+        [EnumMember(Value = "Library-level Management")]
+        LibraryLevelManagement,
+        [EnumMember(Value = "Global Management")]
+        GlobalManagement
+    }
+
+    public class AddOrRemoveGroupMembersResponseBody
+    {
+        [JsonProperty("data")]
+        public UserProfileInArray[] Data { get; set; }
+    }
+
+    public class UserProfileInArray
+    {
+        [JsonProperty("allow_logon")]
+        public bool AllowLogon { get; set; }
+
+        [JsonProperty("email")]
+        public string Email { get; set; }
+
+        [JsonProperty("full_name")]
+        public string FullName { get; set; }
+
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("is_external")]
+        public bool IsExternal { get; set; }
+
+        [JsonProperty("preferred_library")]
+        public string PreferredLibrary { get; set; }
+
+        [JsonProperty("ssid")]
+        public string Ssid { get; set; }
+    }
+
+    public class AddOrRemoveGroupMembersBodyInput
+    {
+        public AddOrRemoveGroupMembersBodyInput(JToken memberDetails)
+        {
+            this.MemberDetails = memberDetails;
+        }
+
+        [JsonProperty("group_scope", DefaultValueHandling = DefaultValueHandling.Include)]
+        public BodyInputGroupScopeType GroupScope { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Imanageworkforadmins.BodyInputGroupScopeType.LibraryLevelManagement;
+
+        [JsonProperty("member_details", DefaultValueHandling = DefaultValueHandling.Include)]
+        public JToken MemberDetails { get; set; }
     }
 }
 

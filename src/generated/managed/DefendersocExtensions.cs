@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Defendersoc
 
     public class DefendersocTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "defendersoc")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenDefenderOrSentinelAlertCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -28,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Defendersoc
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "defendersoc")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenDefenderCaseCreatedOrUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

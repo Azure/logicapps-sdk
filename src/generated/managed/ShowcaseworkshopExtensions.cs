@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Showcaseworkshop
 
     public class ShowcaseworkshopTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "showcaseworkshop")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ShowcaseShareSendEmail(Expression<Func<string>> workshopUid)
         {
             var __workflow_workshopUid = WorkflowExpression.Compile(workshopUid, nameof(workshopUid), required: true);
@@ -31,6 +32,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Showcaseworkshop
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "showcaseworkshop")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ShowcaseSharedPageView(Expression<Func<string>> workshopUid)
         {
             var __workflow_workshopUid = WorkflowExpression.Compile(workshopUid, nameof(workshopUid), required: true);
@@ -46,6 +48,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Showcaseworkshop
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "showcaseworkshop")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ShowcaseSharedPageDownload(Expression<Func<string>> workshopUid)
         {
             var __workflow_workshopUid = WorkflowExpression.Compile(workshopUid, nameof(workshopUid), required: true);

@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Lawlift
 
     public class LawliftTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "lawlift")]
         public IBodyWorkflowTrigger<LawliftExportTriggerResponse, ApiConnectionPollingTriggerConfiguration> LawliftExportTrigger(Expression<Func<BodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -32,6 +33,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Lawlift
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "lawlift")]
         public IBodyWorkflowTrigger<LawliftNotificationTriggerResponse, ApiConnectionPollingTriggerConfiguration> LawliftNotificationTrigger(Expression<Func<BodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);

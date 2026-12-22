@@ -276,6 +276,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yeeflow
 
     public class YeeflowTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yeeflow")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> OnItemCreated(Expression<Func<string>> application, Expression<Func<string>> listId)
         {
             var __workflow_application = WorkflowExpression.Compile(application, nameof(application), required: true);
@@ -292,6 +293,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yeeflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yeeflow")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> OnItemModified(Expression<Func<string>> application, Expression<Func<string>> listId)
         {
             var __workflow_application = WorkflowExpression.Compile(application, nameof(application), required: true);
@@ -308,6 +310,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yeeflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yeeflow")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> OnItemCreatedModified(Expression<Func<string>> application, Expression<Func<string>> listId)
         {
             var __workflow_application = WorkflowExpression.Compile(application, nameof(application), required: true);
@@ -324,6 +327,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Yeeflow
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "yeeflow")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> OnItemDeleted(Expression<Func<string>> application, Expression<Func<string>> listId)
         {
             var __workflow_application = WorkflowExpression.Compile(application, nameof(application), required: true);

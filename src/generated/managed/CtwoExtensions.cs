@@ -224,6 +224,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ctwo
 
     public class CtwoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ctwo")]
         public IBodyWorkflowTrigger<StartFlowWithoutTimeoutResponse, ApiConnectionPollingTriggerConfiguration> StartFlowWithoutTimeout(Expression<Func<int>> taskId)
         {
             var __workflow_taskId = WorkflowExpression.Compile(taskId, nameof(taskId), required: true);
@@ -237,6 +238,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ctwo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ctwo")]
         public IBodyWorkflowTrigger<StartFlowWithTimeoutResponse, ApiConnectionPollingTriggerConfiguration> StartFlowWithTimeout(Expression<Func<int>> taskId, Expression<Func<int>> timeout)
         {
             var __workflow_taskId = WorkflowExpression.Compile(taskId, nameof(taskId), required: true);

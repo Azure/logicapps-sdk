@@ -586,6 +586,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Fulcrum
 
     public class FulcrumTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "fulcrum")]
         public IBodyWorkflowTrigger<OnFulcrumEventResponse, ApiConnectionPollingTriggerConfiguration> OnFulcrumEvent(Expression<Func<OnFulcrumEventBodyInput>> body, Expression<Func<string>> contentType = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1737,7 +1738,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Fulcrum
         public bool? RunForBulkActions { get; set; }
 
         [JsonProperty("url", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallbackURL { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

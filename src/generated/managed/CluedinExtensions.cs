@@ -29,7 +29,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
 
     public class CluedinTriggers([ConnectionName] string connectionId)
     {
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRACIRuleApproval()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRaciRuleApproval()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {
@@ -41,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestBatchedCluesApproval()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -53,7 +55,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRACIVocabularyApproval()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRaciVocabularyApproval()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {
@@ -65,7 +68,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRACIVocabularyKeyApproval()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRaciVocabularyKeyApproval()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {
@@ -77,7 +81,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRACIEntityTypeApproval()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRaciEntityTypeApproval()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {
@@ -89,7 +94,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRACIUserInviteApproval()
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> RequestRaciUserInviteApproval()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
             {
@@ -101,6 +107,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> Notification()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -113,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Cluedin
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "cluedin")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> StreamIdleEvent()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

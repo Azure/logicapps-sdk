@@ -109,6 +109,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Processstreet
 
     public class ProcessstreetTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "processstreet")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateTaskStateChangedTrigger(Expression<Func<CreateTaskStateChangedTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -122,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Processstreet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "processstreet")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateWorkflowRunCompletedTrigger(Expression<Func<CreateWorkflowRunCompletedTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -135,6 +137,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Processstreet
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "processstreet")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateWorkflowRunCreatedTrigger(Expression<Func<CreateWorkflowRunCompletedTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -164,7 +167,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Processstreet
         public string UserType { get; set; }
 
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
     }
 
     public class CreateWorkflowRunResponse
@@ -362,7 +365,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Processstreet
         public string Email { get; set; }
 
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
     }
 
     public class CreateTaskStateChangedTriggerBodyInput

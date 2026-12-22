@@ -775,6 +775,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Netdocuments
 
     public class NetdocumentsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "netdocuments")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SearchCab(Expression<Func<string>> cabId, Expression<Func<string>> q, Expression<Func<SearchCabOrderbyInput>> orderby = null, Expression<Func<string>> top = null, Expression<Func<string>> select = null)
         {
             var __workflow_cabId = WorkflowExpression.Compile(cabId, nameof(cabId), required: true);

@@ -312,22 +312,6 @@ public class ApiConnection
     public string ReferenceName { get; set; }
 }
 
-/// <summary>
-/// Response type back to Durable extension.
-/// </summary>
-internal class CodefulConnectorOperationResult
-{
-    /// <summary>
-    /// Gets or sets the body of HTTP response received from the API.
-    /// </summary>
-    public string Content { get; set; }
-
-    /// <summary>
-    /// Gets or sets the HTTP Response message received from the API.
-    /// </summary>
-    public int StatusCode { get; set; }
-}
-
 public class ServiceProviderOperationInput
 {
     public ServiceProviderConfiguration ServiceProviderConfiguration { get; set; }
@@ -363,15 +347,6 @@ public class ServiceProviderConfiguration
     /// </summary>
     [JsonProperty(Required = Required.Always)]
     public string ServiceProviderId { get; }
-}
-
-[AttributeUsage(AttributeTargets.Method)]
-internal class ConnectorOperatorInfoAttribute(string connectorName, string displayName, ConnectorType type) : Attribute
-{
-    public string ConnectorName { get; } = connectorName;
-    public ConnectorType Type { get; } = type;
-
-    public string DisplayName { get; } = displayName;
 }
 
 [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]

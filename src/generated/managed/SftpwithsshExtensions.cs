@@ -219,6 +219,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Sftpwithssh
 
     public class SftpwithsshTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "sftpwithssh")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> OnUpdatedFile(Expression<Func<string>> folderId, Expression<Func<bool>> includeFileContent = null, Expression<Func<bool>> inferContentType = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -241,6 +242,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Sftpwithssh
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "sftpwithssh")]
         public IBodyWorkflowTrigger<BlobMetadata[], ApiConnectionPollingTriggerConfiguration> OnUpdatedFiles(Expression<Func<string>> folderId, Expression<Func<int>> maxFileCount = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);

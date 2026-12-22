@@ -99,6 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leankit
 
     public class LeankitTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "leankit")]
         public IBodyWorkflowTrigger<CardResponse[], ApiConnectionPollingTriggerConfiguration> TrigNewCard(Expression<Func<string>> board, Expression<Func<string>> lane)
         {
             var __workflow_board = WorkflowExpression.Compile(board, nameof(board), required: true);
@@ -114,6 +115,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leankit
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "leankit")]
         public IBodyWorkflowTrigger<CardResponse[], ApiConnectionPollingTriggerConfiguration> TrigUpdateCard(Expression<Func<string>> board, Expression<Func<string>> lane)
         {
             var __workflow_board = WorkflowExpression.Compile(board, nameof(board), required: true);
@@ -217,7 +219,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Leankit
         public string ExternalLinkLabel { get; set; }
 
         [JsonProperty("url")]
-        public string ExternalLinkURL { get; set; }
+        public string ExternalLinkUrl { get; set; }
     }
 
     public class CardResponse

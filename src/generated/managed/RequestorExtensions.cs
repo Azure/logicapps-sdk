@@ -43,6 +43,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
 
     public class RequestorTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TicketCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -55,6 +56,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UserCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -67,6 +69,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TicketMonitoring()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -79,6 +82,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TicketStateChange()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -91,6 +95,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TicketCategoryChange()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -103,6 +108,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TicketCustomFormChange()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -115,6 +121,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UserUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -127,6 +134,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UserDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -139,6 +147,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CompanyCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -151,6 +160,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CompanyUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -163,6 +173,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Requestor
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "requestor")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CompanyDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

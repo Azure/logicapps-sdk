@@ -425,6 +425,19 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
+        public IBodyWorkflowAction<RoleCustomField[], ApiConnectionActionConfiguration> GetRoleCustomfields(Expression<Func<string>> context)
+        {
+            var __workflow_context = WorkflowExpression.Compile(context, nameof(context), required: true);
+            return new DeferredBodyAction<RoleCustomField[], ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/settings/rolecustomfields/{0}", __workflow_context.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<RoleCustomField[]>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
         public IBodyWorkflowAction<ResponseMessage, ApiConnectionActionConfiguration> CreateNonBillableTimesheetType(Expression<Func<CreateNonBillableTimesheetTypeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -655,6 +668,32 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
+        public IBodyWorkflowAction<TaskTypeModel[], ApiConnectionActionConfiguration> GetTaskTypes()
+        {
+            return new DeferredBodyAction<TaskTypeModel[], ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/v1/settings/workflows/tasktypes";
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<TaskTypeModel[]>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
+        public IBodyWorkflowAction<ResponseMessage, ApiConnectionActionConfiguration> CreateTaskType(Expression<Func<CreateTaskTypeBodyInput>> body)
+        {
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<ResponseMessage, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/v1/settings/workflows/tasktypes";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<ResponseMessage>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
         public IBodyWorkflowAction<EmailType[], ApiConnectionActionConfiguration> GetEmailTypes()
         {
             return new DeferredBodyAction<EmailType[], ApiConnectionActionConfiguration>(() =>
@@ -691,16 +730,27 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
-        public IBodyWorkflowAction<ResponseMessage, ApiConnectionActionConfiguration> CreateTaskType(Expression<Func<CreateTaskTypeBodyInput>> body)
+        public IBodyWorkflowAction<TimesheetSettingsModel, ApiConnectionActionConfiguration> GetTimesheetSettings()
         {
-            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<ResponseMessage, ApiConnectionActionConfiguration>(() =>
+            return new DeferredBodyAction<TimesheetSettingsModel, ApiConnectionActionConfiguration>(() =>
             {
-                var apiCallPath = "/v1/settings/workflows/tasktypes";
-                var apiCallHttpMethod = "post";
+                var apiCallPath = "/v1/settings/timesheet";
+                var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<ResponseMessage>(callPayload);
+                return new ApiConnectionAction<TimesheetSettingsModel>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
+        public IBodyWorkflowAction<State[], ApiConnectionActionConfiguration> GetStates(Expression<Func<int>> countryId)
+        {
+            var __workflow_countryId = WorkflowExpression.Compile(countryId, nameof(countryId), required: true);
+            return new DeferredBodyAction<State[], ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/settings/clients/States/{0}", __workflow_countryId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<State[]>(callPayload);
             });
         }
 
@@ -783,6 +833,34 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
             {
                 var apiCallPath = "/v1/timesheet/logtime";
                 var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<PostJobLogTimeResponse[]>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
+        public IBodyWorkflowAction<ResponseMessage, ApiConnectionActionConfiguration> DeleteTimesheet(Expression<Func<int>> logTimeId)
+        {
+            var __workflow_logTimeId = WorkflowExpression.Compile(logTimeId, nameof(logTimeId), required: true);
+            return new DeferredBodyAction<ResponseMessage, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/timesheet/logtime/{0}", __workflow_logTimeId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "delete";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                return new ApiConnectionAction<ResponseMessage>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "kc")]
+        public IBodyWorkflowAction<PostJobLogTimeResponse[], ApiConnectionActionConfiguration> UpdateTimesheet(Expression<Func<int>> logTimeId, Expression<Func<UpdateTimesheetBodyInput>> body)
+        {
+            var __workflow_logTimeId = WorkflowExpression.Compile(logTimeId, nameof(logTimeId), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<PostJobLogTimeResponse[], ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/v1/timesheet/logtime/{0}", __workflow_logTimeId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "put";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
                 callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
                 return new ApiConnectionAction<PostJobLogTimeResponse[]>(callPayload);
@@ -1238,6 +1316,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         [JsonProperty("lastModified")]
         public string LastModified { get; set; }
 
+        [JsonProperty("linkedInProfileID")]
+        public string LinkedInProfileId { get; set; }
+
         [JsonProperty("wip")]
         public string Wip { get; set; }
 
@@ -1649,7 +1730,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public string BankAccountName { get; set; }
 
         [JsonProperty("bankBSB")]
-        public string BankBSB { get; set; }
+        public string BankBsb { get; set; }
 
         [JsonProperty("bankAccountNumber")]
         public string BankAccountNumber { get; set; }
@@ -1792,7 +1873,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         [EnumMember(Value = "hybrid")]
         Hybrid,
         [EnumMember(Value = "unit")]
-        Unit
+        Unit,
+        [EnumMember(Value = "estate")]
+        Estate
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -1928,6 +2011,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         [JsonProperty("lastModified")]
         public string LastModified { get; set; }
 
+        [JsonProperty("linkedInProfileID")]
+        public string LinkedInProfileId { get; set; }
+
         [JsonProperty("wip")]
         public string Wip { get; set; }
 
@@ -1995,7 +2081,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public string BankAccountName { get; set; }
 
         [JsonProperty("bankBSB")]
-        public string BankBSB { get; set; }
+        public string BankBsb { get; set; }
 
         [JsonProperty("bankAccountNumber")]
         public string BankAccountNumber { get; set; }
@@ -2649,6 +2735,30 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public string LastModified { get; set; }
     }
 
+    public class RoleCustomField
+    {
+        [JsonProperty("id")]
+        public int Id { get; set; }
+
+        [JsonProperty("fieldLabel")]
+        public string FieldLabel { get; set; }
+
+        [JsonProperty("fieldType")]
+        public string FieldType { get; set; }
+
+        [JsonProperty("fielddataType")]
+        public string FielddataType { get; set; }
+
+        [JsonProperty("options")]
+        public string Options { get; set; }
+
+        [JsonProperty("isReadOnly")]
+        public bool IsReadOnly { get; set; }
+
+        [JsonProperty("isVisible")]
+        public bool IsVisible { get; set; }
+    }
+
     public class CreateNonBillableTimesheetTypeBodyInput
     {
         [JsonProperty("name")]
@@ -2776,6 +2886,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
 
         [JsonProperty("jobTypeId")]
         public int JobTypeId { get; set; }
+
+        [JsonProperty("isEnabled")]
+        public bool IsEnabled { get; set; }
 
         [JsonProperty("createdBy")]
         public string CreatedBy { get; set; }
@@ -2983,6 +3096,58 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public int? Unit { get; set; }
     }
 
+    public class TaskTypeModel
+    {
+        [JsonProperty("taskTypeId")]
+        public int TaskTypeId { get; set; }
+
+        [JsonProperty("taskType")]
+        public string TaskType { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("taskCategory")]
+        public GetJobTaskGroupTasksTaskCategoryResponse TaskCategory { get; set; }
+
+        [JsonProperty("createdBy")]
+        public string CreatedBy { get; set; }
+
+        [JsonProperty("created")]
+        public string Created { get; set; }
+
+        [JsonProperty("lastmodified")]
+        public string Lastmodified { get; set; }
+
+        [JsonProperty("accountingFirmId")]
+        public int AccountingFirmId { get; set; }
+    }
+
+    public class CreateTaskTypeBodyInput
+    {
+        [JsonProperty("taskType")]
+        public string TaskType { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("taskCategory")]
+        public string TaskCategory { get; set; }
+
+        [JsonProperty("enumTaskCategory")]
+        public CreateTaskTypeTaskCategory? EnumTaskCategory { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CreateTaskTypeTaskCategory
+    {
+        Workflow,
+        Timesheet,
+        WorkflowTimesheet,
+        NonBillable,
+        WorkflowNonBillable
+    }
+
     public class EmailType
     {
         [JsonProperty("emailTypeId")]
@@ -3034,29 +3199,34 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public int IsdCode { get; set; }
     }
 
-    public class CreateTaskTypeBodyInput
+    public class TimesheetSettingsModel
     {
-        [JsonProperty("taskType")]
-        public string TaskType { get; set; }
+        [JsonProperty("firmName")]
+        public string FirmName { get; set; }
 
-        [JsonProperty("description")]
-        public string Description { get; set; }
+        [JsonProperty("logFormat")]
+        public string LogFormat { get; set; }
 
-        [JsonProperty("taskCategory")]
-        public string TaskCategory { get; set; }
+        [JsonProperty("minutesPerUnit")]
+        public int MinutesPerUnit { get; set; }
 
-        [JsonProperty("enumTaskCategory")]
-        public CreateTaskTypeTaskCategory? EnumTaskCategory { get; set; }
+        [JsonProperty("logLevel")]
+        public string LogLevel { get; set; }
+
+        [JsonProperty("approvalRequired")]
+        public bool ApprovalRequired { get; set; }
     }
 
-    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum CreateTaskTypeTaskCategory
+    public class State
     {
-        Workflow,
-        Timesheet,
-        WorkflowTimesheet,
-        NonBillable,
-        WorkflowNonBillable
+        [JsonProperty("stateId")]
+        public int StateId { get; set; }
+
+        [JsonProperty("stateName")]
+        public string StateName { get; set; }
+
+        [JsonProperty("countryId")]
+        public int CountryId { get; set; }
     }
 
     public class UpdateJobTemplateBodyInput
@@ -3142,11 +3312,47 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         [JsonProperty("isSuccess")]
         public bool IsSuccess { get; set; }
 
+        [JsonProperty("totalMinutes")]
+        public int TotalMinutes { get; set; }
+
         [JsonProperty("message")]
         public string Message { get; set; }
     }
 
     public class JobLogTime
+    {
+        [JsonProperty("isbillable")]
+        public bool? Isbillable { get; set; }
+
+        [JsonProperty("jobId")]
+        public int? JobId { get; set; }
+
+        [JsonProperty("taskId")]
+        public int? TaskId { get; set; }
+
+        [JsonProperty("nonbillableId")]
+        public int? NonbillableId { get; set; }
+
+        [JsonProperty("date")]
+        public string Date { get; set; }
+
+        [JsonProperty("starttime")]
+        public string Starttime { get; set; }
+
+        [JsonProperty("units")]
+        public double? Units { get; set; }
+
+        [JsonProperty("timeSheetTime")]
+        public string TimeSheetTime { get; set; }
+
+        [JsonProperty("rate")]
+        public double? Rate { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+    }
+
+    public class UpdateTimesheetBodyInput
     {
         [JsonProperty("isbillable")]
         public bool? Isbillable { get; set; }
@@ -3234,6 +3440,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
 
         [JsonProperty("created")]
         public string Created { get; set; }
+
+        [JsonProperty("unitValue")]
+        public double UnitValue { get; set; }
+
+        [JsonProperty("totalMinutes")]
+        public int TotalMinutes { get; set; }
 
         [JsonProperty("status")]
         public string Status { get; set; }
@@ -3380,7 +3592,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public string DueDate { get; set; }
 
         [JsonProperty("estimatedTime")]
-        public double EstimatedTime { get; set; }
+        public string EstimatedTime { get; set; }
 
         [JsonProperty("wip")]
         public double Wip { get; set; }
@@ -3608,7 +3820,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Kc
         public string DueDate { get; set; }
 
         [JsonProperty("estimatedTime")]
-        public double EstimatedTime { get; set; }
+        public string EstimatedTime { get; set; }
 
         [JsonProperty("wip")]
         public double Wip { get; set; }

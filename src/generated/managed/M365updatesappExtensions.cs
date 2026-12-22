@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.M365updatesapp
 
     public class M365updatesappTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "m365updatesapp")]
         public IBodyWorkflowTrigger<JToken[], ApiConnectionPollingTriggerConfiguration> ListReceivedReportsByReportDefinition(Expression<Func<string>> reportDefinitionId)
         {
             var __workflow_reportDefinitionId = WorkflowExpression.Compile(reportDefinitionId, nameof(reportDefinitionId), required: true);
@@ -28,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.M365updatesapp
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "m365updatesapp")]
         public IBodyWorkflowTrigger<JToken[], ApiConnectionPollingTriggerConfiguration> ListReceivedReports()
         {
             return new DeferredBodyTrigger<JToken[], ApiConnectionPollingTriggerConfiguration>(() =>

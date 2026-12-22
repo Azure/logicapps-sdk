@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ubiqodbyskiplyv2
 
     public class Ubiqodbyskiplyv2Triggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ubiqodbyskiplyv2")]
         public IBodyWorkflowTrigger<ReceiveDataFromTrackersResponseItem[], ApiConnectionPollingTriggerConfiguration> ReceiveDataFromTrackers(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

@@ -159,6 +159,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
 
     public class _365trainingTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "365training")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewCourseUserNotification()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -171,6 +172,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "365training")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewIdeaNotification()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -183,6 +185,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "365training")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewCoursePublishedNotification()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -286,7 +289,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
         public string Name { get; set; }
 
         [JsonProperty("onelineBIO")]
-        public string OnelineBIO { get; set; }
+        public string OnelineBio { get; set; }
 
         [JsonProperty("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
@@ -511,7 +514,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
         public string Name { get; set; }
 
         [JsonProperty("onelineBIO")]
-        public string OnelineBIO { get; set; }
+        public string OnelineBio { get; set; }
 
         [JsonProperty("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
@@ -526,7 +529,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
         public string InstructorUrl { get; set; }
 
         [JsonProperty("blogURL")]
-        public string BlogURL { get; set; }
+        public string BlogUrl { get; set; }
 
         [JsonProperty("twitterHandle")]
         public string TwitterHandle { get; set; }
@@ -547,7 +550,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
         public string Name { get; set; }
 
         [JsonProperty("onelineBIO")]
-        public string OnelineBIO { get; set; }
+        public string OnelineBio { get; set; }
 
         [JsonProperty("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
@@ -673,7 +676,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors._365training
         public string Url { get; set; }
 
         [JsonProperty("displayURL")]
-        public string DisplayURL { get; set; }
+        public string DisplayUrl { get; set; }
 
         [JsonProperty("snippet")]
         public string Snippet { get; set; }

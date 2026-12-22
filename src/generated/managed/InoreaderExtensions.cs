@@ -147,6 +147,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Inoreader
 
     public class InoreaderTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "inoreader")]
         public IBodyWorkflowTrigger<Subscription[], ApiConnectionPollingTriggerConfiguration> OnNewSubscription()
         {
             return new DeferredBodyTrigger<Subscription[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -158,6 +159,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Inoreader
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "inoreader")]
         public IBodyWorkflowTrigger<UnreadCount, ApiConnectionPollingTriggerConfiguration> OnUnreadItemCountForStreamExceedsTarget(Expression<Func<string>> streamId, Expression<Func<int>> target)
         {
             var __workflow_streamId = WorkflowExpression.Compile(streamId, nameof(streamId), required: true);

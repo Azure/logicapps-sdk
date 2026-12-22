@@ -31,6 +31,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Sasdecisioning
 
     public class SasdecisioningTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "sasdecisioning")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateValidateWebhook(Expression<Func<CreateValidateWebhookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -44,6 +45,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Sasdecisioning
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "sasdecisioning")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreatePublishWebhook(Expression<Func<CreatePublishWebhookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -57,6 +59,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Sasdecisioning
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "sasdecisioning")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> CreateGenericWebhook(Expression<Func<CreateGenericWebhookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

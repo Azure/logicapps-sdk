@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vimeo
 
     public class VimeoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vimeo")]
         public IBodyWorkflowTrigger<Video[], ApiConnectionPollingTriggerConfiguration> OnVideoUpload()
         {
             return new DeferredBodyTrigger<Video[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -29,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vimeo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vimeo")]
         public IBodyWorkflowTrigger<VideoWithChannelId[], ApiConnectionPollingTriggerConfiguration> OnNewVideoInChannel(Expression<Func<string>> channelId)
         {
             var __workflow_channelId = WorkflowExpression.Compile(channelId, nameof(channelId), required: true);

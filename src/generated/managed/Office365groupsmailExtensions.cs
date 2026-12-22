@@ -271,6 +271,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Office365groupsmail
 
     public class Office365groupsmailTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "office365groupsmail")]
         public IBodyWorkflowTrigger<OnNewEmailInGroupResponse, ApiConnectionPollingTriggerConfiguration> OnNewEmailInGroup(Expression<Func<string>> groupId)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -296,7 +297,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Office365groupsmail
         public string ConversationId { get; set; }
 
         [JsonProperty("threads@odata.context")]
-        public string ThreadsOdataContext { get; set; }
+        public string ThreadsODataContext { get; set; }
 
         [JsonProperty("threads")]
         public CreateConversationResponseConversationThreadsTypeItem[] ConversationThreads { get; set; }
@@ -370,7 +371,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Office365groupsmail
         }
 
         [JsonProperty("@odata.type", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string FileAttachmentOdataType { get; set; } = "#microsoft.graph.fileAttachment";
+        internal string FileAttachmentODataType { get; set; } = "#microsoft.graph.fileAttachment";
 
         [JsonProperty("Name", DefaultValueHandling = DefaultValueHandling.Include)]
         public string AttachmentName { get; set; }
@@ -586,11 +587,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Office365groupsmail
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum MethodInput
     {
-        GET,
-        POST,
-        PUT,
-        PATCH,
-        DELETE
+        [EnumMember(Value = "GET")]
+        Get,
+        [EnumMember(Value = "POST")]
+        Post,
+        [EnumMember(Value = "PUT")]
+        Put,
+        [EnumMember(Value = "PATCH")]
+        Patch,
+        [EnumMember(Value = "DELETE")]
+        Delete
     }
 
     public class ForwardBodyInput

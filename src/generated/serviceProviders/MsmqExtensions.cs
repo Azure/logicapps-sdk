@@ -74,13 +74,34 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Msmq
 
     public class MsmqTriggers([ConnectionName] string connectionId)
     {
-        public IBodyWorkflowTrigger<WhenMessageIsAvailableInMsmqQueueOutput, WhenMessageIsAvailableInMsmqQueueTriggerConfiguration> WhenMessageIsAvailableInMsmqQueue(Expression<Func<string>> queueName)
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "msmq")]
+        public IBodyWorkflowTrigger<WhenMessageIsAvailableInMsmqQueueOutput, WhenMessageIsAvailableInMsmqQueueTriggerConfiguration> WhenMessageIsAvailableInMsmqQueue(Expression<Func<string>> queueName, Expression<Func<bool>> orderedProcessing = null, Expression<Func<WhenMessageIsAvailableInMsmqQueueInputOnFailureType>> onFailure = null)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
+            var __workflow_orderedProcessing = WorkflowExpression.Compile(orderedProcessing, nameof(orderedProcessing), required: false);
+            var __workflow_onFailure = WorkflowExpression.Compile(onFailure, nameof(onFailure), required: false);
             return new DeferredBodyTrigger<WhenMessageIsAvailableInMsmqQueueOutput, WhenMessageIsAvailableInMsmqQueueTriggerConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["queueName"] = ExpressionConverter.ConvertO(__workflow_queueName);
+                if (__workflow_orderedProcessing != null)
+                {
+                    serviceProviderParameters["orderedProcessing"] = ExpressionConverter.ConvertO(__workflow_orderedProcessing);
+                }
+                else
+                {
+                    serviceProviderParameters["orderedProcessing"] = false;
+                }
+
+                if (__workflow_onFailure != null)
+                {
+                    serviceProviderParameters["onFailure"] = ExpressionConverter.ConvertO(__workflow_onFailure);
+                }
+                else
+                {
+                    serviceProviderParameters["onFailure"] = "DeadLetter";
+                }
+
                 var serviceProviderInput = new ServiceProviderOperationInput
                 {
                     ServiceProviderConfiguration = new ServiceProviderConfiguration(serviceProviderId: "/serviceProviders/msmq", operationId: "whenMessageIsAvailableInMsmqQueue", connectionName: connectionId),
@@ -114,6 +135,12 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Msmq
 
         [JsonProperty("timestamp")]
         public string Timestamp { get; set; }
+    }
+
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum WhenMessageIsAvailableInMsmqQueueInputOnFailureType
+    {
+        DeadLetter
     }
 
     public class SendMsmqMessageOutput

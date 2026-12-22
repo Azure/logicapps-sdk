@@ -207,6 +207,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Windows365
 
     public class Windows365Triggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "windows365")]
         public IBodyWorkflowTrigger<WebhookCloudPcProvisionedResponse, ApiConnectionPollingTriggerConfiguration> WebhookCloudPcProvisioned(Expression<Func<WebhookCloudPcProvisionedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -220,6 +221,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Windows365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "windows365")]
         public IBodyWorkflowTrigger<WebhookCloudPcRemoteActionTriggeredResponse, ApiConnectionPollingTriggerConfiguration> WebhookCloudPcRemoteActionTriggered(Expression<Func<WebhookCloudPcProvisionedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -233,6 +235,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Windows365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "windows365")]
         public IBodyWorkflowTrigger<WebhookCloudPcRemoteActionCompletedResponse, ApiConnectionPollingTriggerConfiguration> WebhookCloudPcRemoteActionCompleted(Expression<Func<WebhookCloudPcProvisionedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -246,6 +249,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Windows365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "windows365")]
         public IBodyWorkflowTrigger<WebhookProvisioningPolicyCreatedResponse, ApiConnectionPollingTriggerConfiguration> WebhookProvisioningPolicyCreated(Expression<Func<WebhookProvisioningPolicyCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -259,6 +263,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Windows365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "windows365")]
         public IBodyWorkflowTrigger<WebhookProvisioningPolicyUpdatedResponse, ApiConnectionPollingTriggerConfiguration> WebhookProvisioningPolicyUpdated(Expression<Func<WebhookProvisioningPolicyCreatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -489,11 +494,16 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Windows365
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum MethodInput
     {
-        GET,
-        POST,
-        PUT,
-        PATCH,
-        DELETE
+        [EnumMember(Value = "GET")]
+        Get,
+        [EnumMember(Value = "POST")]
+        Post,
+        [EnumMember(Value = "PUT")]
+        Put,
+        [EnumMember(Value = "PATCH")]
+        Patch,
+        [EnumMember(Value = "DELETE")]
+        Delete
     }
 
     public class AssignAProvisioningPolicyToAGroupBodyInput

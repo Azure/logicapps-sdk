@@ -13,7 +13,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
     public class OrbusinfinityActions([ConnectionName] string connectionId)
     {
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "orbusinfinity")]
-        public IBodyWorkflowAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelRelationship, ApiConnectionActionConfiguration> RelationshipsGet(Expression<Func<bool>> includeIntersectional = null, Expression<Func<string>> select = null, Expression<Func<string>> expand = null, Expression<Func<string>> filter = null, Expression<Func<string>> orderby = null, Expression<Func<int>> top = null, Expression<Func<int>> skip = null, Expression<Func<bool>> count = null)
+        public IBodyWorkflowAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelRelationship, ApiConnectionActionConfiguration> RelationshipsGet(Expression<Func<bool>> includeIntersectional = null, Expression<Func<string>> select = null, Expression<Func<string>> expand = null, Expression<Func<string>> filter = null, Expression<Func<string>> orderby = null, Expression<Func<int>> top = null, Expression<Func<int>> skip = null, Expression<Func<string>> skipToken = null, Expression<Func<bool>> count = null)
         {
             var __workflow_includeIntersectional = WorkflowExpression.Compile(includeIntersectional, nameof(includeIntersectional), required: false);
             var __workflow_select = WorkflowExpression.Compile(select, nameof(select), required: false);
@@ -22,6 +22,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
             var __workflow_orderby = WorkflowExpression.Compile(orderby, nameof(orderby), required: false);
             var __workflow_top = WorkflowExpression.Compile(top, nameof(top), required: false);
             var __workflow_skip = WorkflowExpression.Compile(skip, nameof(skip), required: false);
+            var __workflow_skipToken = WorkflowExpression.Compile(skipToken, nameof(skipToken), required: false);
             var __workflow_count = WorkflowExpression.Compile(count, nameof(count), required: false);
             return new DeferredBodyAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelRelationship, ApiConnectionActionConfiguration>(() =>
             {
@@ -43,6 +44,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
                     callPayload.Queries["$top"] = ExpressionConverter.Convert(__workflow_top);
                 if (__workflow_skip != null)
                     callPayload.Queries["$skip"] = ExpressionConverter.Convert(__workflow_skip);
+                if (__workflow_skipToken != null)
+                    callPayload.Queries["$skipToken"] = ExpressionConverter.Convert(__workflow_skipToken);
                 if (__workflow_count != null)
                     callPayload.Queries["$count"] = ExpressionConverter.Convert(__workflow_count);
                 return new ApiConnectionAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelRelationship>(callPayload);
@@ -111,7 +114,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "orbusinfinity")]
-        public IBodyWorkflowAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelObject, ApiConnectionActionConfiguration> ObjectsGet(Expression<Func<string>> select = null, Expression<Func<string>> expand = null, Expression<Func<string>> filter = null, Expression<Func<string>> orderby = null, Expression<Func<int>> top = null, Expression<Func<int>> skip = null, Expression<Func<bool>> count = null)
+        public IBodyWorkflowAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelObject, ApiConnectionActionConfiguration> ObjectsGet(Expression<Func<string>> select = null, Expression<Func<string>> expand = null, Expression<Func<string>> filter = null, Expression<Func<string>> orderby = null, Expression<Func<int>> top = null, Expression<Func<int>> skip = null, Expression<Func<string>> skipToken = null, Expression<Func<bool>> count = null)
         {
             var __workflow_select = WorkflowExpression.Compile(select, nameof(select), required: false);
             var __workflow_expand = WorkflowExpression.Compile(expand, nameof(expand), required: false);
@@ -119,6 +122,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
             var __workflow_orderby = WorkflowExpression.Compile(orderby, nameof(orderby), required: false);
             var __workflow_top = WorkflowExpression.Compile(top, nameof(top), required: false);
             var __workflow_skip = WorkflowExpression.Compile(skip, nameof(skip), required: false);
+            var __workflow_skipToken = WorkflowExpression.Compile(skipToken, nameof(skipToken), required: false);
             var __workflow_count = WorkflowExpression.Compile(count, nameof(count), required: false);
             return new DeferredBodyAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelObject, ApiConnectionActionConfiguration>(() =>
             {
@@ -137,6 +141,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
                     callPayload.Queries["$top"] = ExpressionConverter.Convert(__workflow_top);
                 if (__workflow_skip != null)
                     callPayload.Queries["$skip"] = ExpressionConverter.Convert(__workflow_skip);
+                if (__workflow_skipToken != null)
+                    callPayload.Queries["$skipToken"] = ExpressionConverter.Convert(__workflow_skipToken);
                 if (__workflow_count != null)
                     callPayload.Queries["$count"] = ExpressionConverter.Convert(__workflow_count);
                 return new ApiConnectionAction<OfficeArchitectContractsSwaggerResponseODataPageResponseOfOfficeArchitectContractsODataModelObject>(callPayload);
@@ -207,6 +213,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
 
     public class OrbusinfinityTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "orbusinfinity")]
         public IBodyWorkflowTrigger<OfficeArchitectContractsNotificationResponseSaveWebhookResponseLevel0, ApiConnectionPollingTriggerConfiguration> PostWebhooks(Expression<Func<PostWebhooksBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -1147,7 +1154,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
         IdentifyingAttributeAssignmentWithInstancesExists,
         DocumentTypeDoesNotExist,
         DocumentTypeNameIsInvalid,
-        DocumentTypeFilenameInvalid,
+        [EnumMember(Value = "DocumentTypeFilenameInvalid")]
+        DocumentTypeFileNameInvalid,
         DocumentTypePrimaryTemplateAlreadyExists,
         DocumentTypeDoesNotSupportAncillaryTemplateFiles,
         MissingDocumentTypeTemplateFile,
@@ -1515,8 +1523,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orbusinfinity
         DocumentFilePathIsInvalid,
         DocumentModelRootPathIsNotValid,
         DocumentFilePathIsTooLong,
-        DocumentFilenameRequiresFileExtension,
-        DocumentFilenameContainsInvalidCharacters,
+        [EnumMember(Value = "DocumentFilenameRequiresFileExtension")]
+        DocumentFileNameRequiresFileExtension,
+        [EnumMember(Value = "DocumentFilenameContainsInvalidCharacters")]
+        DocumentFileNameContainsInvalidCharacters,
         DocumentFileExtensionNotSupportedForCategory,
         DocumentFileExtensionNotSupportedForCustomCategory,
         DocumentFileExtensionNotSupportedForFileTypeFilter,

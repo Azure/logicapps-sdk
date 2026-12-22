@@ -99,6 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pipedrive
 
     public class PipedriveTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pipedrive")]
         public IBodyWorkflowTrigger<ActivityResponse[], ApiConnectionPollingTriggerConfiguration> TrigNewActivity()
         {
             return new DeferredBodyTrigger<ActivityResponse[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -110,6 +111,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pipedrive
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pipedrive")]
         public IBodyWorkflowTrigger<DealResponseV2[], ApiConnectionPollingTriggerConfiguration> TrigNewDeal()
         {
             return new DeferredBodyTrigger<DealResponseV2[], ApiConnectionPollingTriggerConfiguration>(() =>

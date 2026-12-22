@@ -42,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Act
 
     public class ActTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "act")]
         public IBodyWorkflowTrigger<ActWebApiModelsContact[], ApiConnectionPollingTriggerConfiguration> TrigNewContact()
         {
             return new DeferredBodyTrigger<ActWebApiModelsContact[], ApiConnectionPollingTriggerConfiguration>(() =>

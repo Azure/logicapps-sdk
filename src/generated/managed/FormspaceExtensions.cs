@@ -28,6 +28,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Formspace
 
     public class FormspaceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "formspace")]
         public IBodyWorkflowTrigger<Subscription, ApiConnectionPollingTriggerConfiguration> WhenResponseSubmitted(Expression<Func<string>> organizationId, Expression<Func<string>> formId)
         {
             var __workflow_organizationId = WorkflowExpression.Compile(organizationId, nameof(organizationId), required: true);
@@ -42,6 +43,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Formspace
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "formspace")]
         public IBodyWorkflowTrigger<Subscription, ApiConnectionPollingTriggerConfiguration> WhenInvokedByWorkflow(Expression<Func<string>> organizationId, Expression<Func<WhenInvokedByWorkflowSubscriptionInput>> subscription)
         {
             var __workflow_organizationId = WorkflowExpression.Compile(organizationId, nameof(organizationId), required: true);

@@ -84,6 +84,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Apppowerforms
 
     public class ApppowerformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "apppowerforms")]
         public IBodyWorkflowTrigger<TriggerGetCardResponseResponse, ApiConnectionPollingTriggerConfiguration> TriggerGetCardResponse(Expression<Func<string>> name)
         {
             var __workflow_name = WorkflowExpression.Compile(name, nameof(name), required: true);

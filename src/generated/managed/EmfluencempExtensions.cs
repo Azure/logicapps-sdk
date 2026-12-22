@@ -13,6 +13,35 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
     public class EmfluencempActions([ConnectionName] string connectionId)
     {
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "emfluencemp")]
+        public IBodyWorkflowAction<ContactsLookupResponse, ApiConnectionActionConfiguration> ContactsLookup(Expression<Func<string>> email)
+        {
+            var __workflow_email = WorkflowExpression.Compile(email, nameof(email), required: true);
+            return new DeferredBodyAction<ContactsLookupResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/contacts/lookup";
+                var apiCallHttpMethod = "get";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["email"] = ExpressionConverter.Convert(__workflow_email);
+                return new ApiConnectionAction<ContactsLookupResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "emfluencemp")]
+        public IBodyWorkflowAction<ContactsSaveResponse, ApiConnectionActionConfiguration> ContactsSave(Expression<Func<ContactsSaveBodyInput>> body)
+        {
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<ContactsSaveResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/contacts/save";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Headers["Content-Type"] = Convert.ToString("application/json");
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<ContactsSaveResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "emfluencemp")]
         public IBodyWorkflowAction<ContactsSearchSimpleResponse, ApiConnectionActionConfiguration> ContactsSearchSimple(Expression<Func<string>> email = null, Expression<Func<int>> groupId = null, Expression<Func<bool>> suppressed = null, Expression<Func<bool>> held = null, Expression<Func<int>> page = null, Expression<Func<SortFieldInput>> sortField = null, Expression<Func<SortDirectionInput>> sortDirection = null)
         {
             var __workflow_email = WorkflowExpression.Compile(email, nameof(email), required: false);
@@ -62,39 +91,262 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
                 return new ApiConnectionAction<ContactsSearchResponse>(callPayload);
             });
         }
-
-        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "emfluencemp")]
-        public IBodyWorkflowAction<ContactsLookupResponse, ApiConnectionActionConfiguration> ContactsLookup(Expression<Func<string>> email)
-        {
-            var __workflow_email = WorkflowExpression.Compile(email, nameof(email), required: true);
-            return new DeferredBodyAction<ContactsLookupResponse, ApiConnectionActionConfiguration>(() =>
-            {
-                var apiCallPath = "/contacts/lookup";
-                var apiCallHttpMethod = "get";
-                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Queries["email"] = ExpressionConverter.Convert(__workflow_email);
-                return new ApiConnectionAction<ContactsLookupResponse>(callPayload);
-            });
-        }
-
-        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "emfluencemp")]
-        public IBodyWorkflowAction<ContactsSaveResponse, ApiConnectionActionConfiguration> ContactsSave(Expression<Func<ContactsSaveBodyInput>> body)
-        {
-            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
-            return new DeferredBodyAction<ContactsSaveResponse, ApiConnectionActionConfiguration>(() =>
-            {
-                var apiCallPath = "/contacts/save";
-                var apiCallHttpMethod = "post";
-                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
-                callPayload.Headers["Content-Type"] = Convert.ToString("application/json");
-                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
-                return new ApiConnectionAction<ContactsSaveResponse>(callPayload);
-            });
-        }
     }
 
     public class EmfluencempTriggers([ConnectionName] string connectionId)
     {
+    }
+
+    public class ContactsLookupResponse
+    {
+        [JsonProperty("code")]
+        public int Code { get; set; }
+
+        [JsonProperty("data")]
+        public ContactsLookupResponseDataType Data { get; set; }
+
+        [JsonProperty("success")]
+        public int Success { get; set; }
+    }
+
+    public class ContactsLookupResponseDataType
+    {
+        [JsonProperty("address1")]
+        public string Address1 { get; set; }
+
+        [JsonProperty("address2")]
+        public string Address2 { get; set; }
+
+        [JsonProperty("city")]
+        public string City { get; set; }
+
+        [JsonProperty("company")]
+        public string Company { get; set; }
+
+        [JsonProperty("contactID")]
+        public int ContactId { get; set; }
+
+        [JsonProperty("contactScore")]
+        public ContactsLookupResponseDataTypeContactScoreType ContactScore { get; set; }
+
+        [JsonProperty("country")]
+        public string Country { get; set; }
+
+        [JsonProperty("customerID")]
+        public string CustomerId { get; set; }
+
+        [JsonProperty("dateAdded")]
+        public string DateAdded { get; set; }
+
+        [JsonProperty("dateHeld")]
+        public string DateHeld { get; set; }
+
+        [JsonProperty("dateModified")]
+        public string DateModified { get; set; }
+
+        [JsonProperty("dateOfBirth")]
+        public string DateOfBirth { get; set; }
+
+        [JsonProperty("dateSuppressed")]
+        public string DateSuppressed { get; set; }
+
+        [JsonProperty("email")]
+        public string Email { get; set; }
+
+        [JsonProperty("fax")]
+        public string Fax { get; set; }
+
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
+
+        [JsonProperty("groupIDs")]
+        public JToken[] GroupIds { get; set; }
+
+        [JsonProperty("held")]
+        public int Held { get; set; }
+
+        [JsonProperty("ipAddress")]
+        public string IpAddress { get; set; }
+
+        [JsonProperty("lastActivityDate")]
+        public string LastActivityDate { get; set; }
+
+        [JsonProperty("lastClickDate")]
+        public string LastClickDate { get; set; }
+
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
+
+        [JsonProperty("memo")]
+        public string Memo { get; set; }
+
+        [JsonProperty("mobileNumber")]
+        public string MobileNumber { get; set; }
+
+        [JsonProperty("notes")]
+        public string Notes { get; set; }
+
+        [JsonProperty("originalSource")]
+        public string OriginalSource { get; set; }
+
+        [JsonProperty("phone")]
+        public string Phone { get; set; }
+
+        [JsonProperty("purl")]
+        public string Purl { get; set; }
+
+        [JsonProperty("smsOptOut")]
+        public ContactsLookupResponseDataTypeSmsOptOutTypeItem[] SmsOptOut { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+
+        [JsonProperty("suppressed")]
+        public int Suppressed { get; set; }
+
+        [JsonProperty("title")]
+        public string Title { get; set; }
+
+        [JsonProperty("userID")]
+        public int UserId { get; set; }
+
+        [JsonProperty("zipCode")]
+        public string ZipCode { get; set; }
+    }
+
+    public class ContactsLookupResponseDataTypeContactScoreType
+    {
+        [JsonProperty("dateModified")]
+        public string DateModified { get; set; }
+
+        [JsonProperty("percentile")]
+        public int Percentile { get; set; }
+
+        [JsonProperty("value")]
+        public int Value { get; set; }
+    }
+
+    public class ContactsLookupResponseDataTypeSmsOptOutTypeItem
+    {
+        [JsonProperty("messagingServiceID")]
+        public string MessagingServiceId { get; set; }
+
+        [JsonProperty("optOutDate")]
+        public string OptOutDate { get; set; }
+    }
+
+    public class ContactsSaveResponse
+    {
+        [JsonProperty("code")]
+        public int Code { get; set; }
+
+        [JsonProperty("data")]
+        public ContactsSaveResponseDataType Data { get; set; }
+
+        [JsonProperty("success")]
+        public int Success { get; set; }
+    }
+
+    public class ContactsSaveResponseDataType
+    {
+        [JsonProperty("contactID")]
+        public int ContactId { get; set; }
+
+        [JsonProperty("email")]
+        public string Email { get; set; }
+
+        [JsonProperty("groupIDs")]
+        public JToken[] GroupIds { get; set; }
+    }
+
+    public class ContactsSaveBodyInput
+    {
+        [JsonProperty("address1")]
+        public string Address1 { get; set; }
+
+        [JsonProperty("address2")]
+        public string Address2 { get; set; }
+
+        [JsonProperty("city")]
+        public string City { get; set; }
+
+        [JsonProperty("company")]
+        public string Company { get; set; }
+
+        [JsonProperty("contactID")]
+        public int? ContactId { get; set; }
+
+        [JsonProperty("contentVariables")]
+        public JToken ContentVariables { get; set; }
+
+        [JsonProperty("country")]
+        public string Country { get; set; }
+
+        [JsonProperty("customFields")]
+        public JToken CustomFields { get; set; }
+
+        [JsonProperty("customerID")]
+        public string CustomerId { get; set; }
+
+        [JsonProperty("dateOfBirth")]
+        public string DateOfBirth { get; set; }
+
+        [JsonProperty("email")]
+        public string Email { get; set; }
+
+        [JsonProperty("fax")]
+        public string Fax { get; set; }
+
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
+
+        [JsonProperty("groupIDs")]
+        public int[] GroupIds { get; set; }
+
+        [JsonProperty("held")]
+        public bool? Held { get; set; }
+
+        [JsonProperty("ipAddress")]
+        public string IpAddress { get; set; }
+
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
+
+        [JsonProperty("memo")]
+        public string Memo { get; set; }
+
+        [JsonProperty("mobileNumber")]
+        public string MobileNumber { get; set; }
+
+        [JsonProperty("notes")]
+        public string Notes { get; set; }
+
+        [JsonProperty("originalSource")]
+        public string OriginalSource { get; set; }
+
+        [JsonProperty("phone")]
+        public string Phone { get; set; }
+
+        [JsonProperty("purl")]
+        public string Purl { get; set; }
+
+        [JsonProperty("removeGroupIDs")]
+        public int[] RemoveGroupIds { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+
+        [JsonProperty("suppressed")]
+        public bool? Suppressed { get; set; }
+
+        [JsonProperty("title")]
+        public string Title { get; set; }
+
+        [JsonProperty("userID")]
+        public int? UserId { get; set; }
+
+        [JsonProperty("zipCode")]
+        public string ZipCode { get; set; }
     }
 
     public class ContactsSearchSimpleResponse
@@ -102,29 +354,47 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
         [JsonProperty("code")]
         public int Code { get; set; }
 
-        [JsonProperty("success")]
-        public int Success { get; set; }
-
         [JsonProperty("data")]
         public ContactsSearchSimpleResponseDataType Data { get; set; }
+
+        [JsonProperty("success")]
+        public int Success { get; set; }
     }
 
     public class ContactsSearchSimpleResponseDataType
     {
-        [JsonProperty("records")]
-        public ContactsSearchSimpleResponseDataTypeRecordsTypeItem[] Records { get; set; }
-
         [JsonProperty("paging")]
         public ContactsSearchSimpleResponseDataTypePagingType Paging { get; set; }
+
+        [JsonProperty("records")]
+        public ContactsSearchSimpleResponseDataTypeRecordsTypeItem[] Records { get; set; }
+    }
+
+    public class ContactsSearchSimpleResponseDataTypePagingType
+    {
+        [JsonProperty("next")]
+        public string Next { get; set; }
+
+        [JsonProperty("page")]
+        public int Page { get; set; }
+
+        [JsonProperty("prev")]
+        public string Prev { get; set; }
+
+        [JsonProperty("rpp")]
+        public int Rpp { get; set; }
+
+        [JsonProperty("totalPages")]
+        public int TotalPages { get; set; }
+
+        [JsonProperty("totalRecords")]
+        public int TotalRecords { get; set; }
     }
 
     public class ContactsSearchSimpleResponseDataTypeRecordsTypeItem
     {
-        [JsonProperty("held")]
-        public int Held { get; set; }
-
-        [JsonProperty("lastName")]
-        public string LastName { get; set; }
+        [JsonProperty("contactID")]
+        public int ContactId { get; set; }
 
         [JsonProperty("dateAdded")]
         public string DateAdded { get; set; }
@@ -132,41 +402,23 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
         [JsonProperty("dateModified")]
         public string DateModified { get; set; }
 
-        [JsonProperty("userID")]
-        public int UserId { get; set; }
+        [JsonProperty("email")]
+        public string Email { get; set; }
 
         [JsonProperty("firstName")]
         public string FirstName { get; set; }
 
-        [JsonProperty("email")]
-        public string Email { get; set; }
+        [JsonProperty("held")]
+        public int Held { get; set; }
 
-        [JsonProperty("contactID")]
-        public int ContactId { get; set; }
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
 
         [JsonProperty("suppressed")]
         public int Suppressed { get; set; }
-    }
 
-    public class ContactsSearchSimpleResponseDataTypePagingType
-    {
-        [JsonProperty("rpp")]
-        public int Rpp { get; set; }
-
-        [JsonProperty("totalPages")]
-        public int TotalPages { get; set; }
-
-        [JsonProperty("prev")]
-        public string Prev { get; set; }
-
-        [JsonProperty("next")]
-        public string Next { get; set; }
-
-        [JsonProperty("page")]
-        public int Page { get; set; }
-
-        [JsonProperty("totalRecords")]
-        public int TotalRecords { get; set; }
+        [JsonProperty("userID")]
+        public int UserId { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -193,14 +445,14 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
 
     public class ContactsSearchResponse
     {
-        [JsonProperty("success")]
-        public int Success { get; set; }
-
         [JsonProperty("code")]
         public int Code { get; set; }
 
         [JsonProperty("data")]
         public ContactsSearchResponseDataType Data { get; set; }
+
+        [JsonProperty("success")]
+        public int Success { get; set; }
     }
 
     public class ContactsSearchResponseDataType
@@ -220,6 +472,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
         [JsonProperty("page")]
         public int Page { get; set; }
 
+        [JsonProperty("prev")]
+        public string Prev { get; set; }
+
         [JsonProperty("rpp")]
         public int Rpp { get; set; }
 
@@ -228,15 +483,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
 
         [JsonProperty("totalRecords")]
         public int TotalRecords { get; set; }
-
-        [JsonProperty("prev")]
-        public string Prev { get; set; }
     }
 
     public class ContactsSearchResponseDataTypeRecordsTypeItem
     {
-        [JsonProperty("firstName")]
-        public string FirstName { get; set; }
+        [JsonProperty("contactID")]
+        public int ContactId { get; set; }
 
         [JsonProperty("dateAdded")]
         public string DateAdded { get; set; }
@@ -244,92 +496,101 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
         [JsonProperty("dateModified")]
         public string DateModified { get; set; }
 
-        [JsonProperty("contactID")]
-        public int ContactId { get; set; }
+        [JsonProperty("email")]
+        public string Email { get; set; }
 
-        [JsonProperty("suppressed")]
-        public int Suppressed { get; set; }
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
 
         [JsonProperty("held")]
         public int Held { get; set; }
 
-        [JsonProperty("email")]
-        public string Email { get; set; }
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
+
+        [JsonProperty("suppressed")]
+        public int Suppressed { get; set; }
 
         [JsonProperty("userID")]
         public int UserId { get; set; }
-
-        [JsonProperty("lastName")]
-        public string LastName { get; set; }
     }
 
     public class ContactsSearchBodyInput
     {
-        [JsonProperty("groupID")]
-        public int? GroupId { get; set; }
-
-        [JsonProperty("suppressed")]
-        public bool? Suppressed { get; set; }
-
-        [JsonProperty("held")]
-        public bool? Held { get; set; }
-
-        [JsonProperty("contactIDs")]
-        public JToken[] ContactIDs { get; set; }
-
-        [JsonProperty("email")]
-        public string Email { get; set; }
-
-        [JsonProperty("userID")]
-        public int? UserId { get; set; }
-
-        [JsonProperty("customerID")]
-        public string CustomerId { get; set; }
-
-        [JsonProperty("company")]
-        public string Company { get; set; }
-
-        [JsonProperty("title")]
-        public string Title { get; set; }
-
-        [JsonProperty("phone")]
-        public string Phone { get; set; }
-
-        [JsonProperty("fax")]
-        public string Fax { get; set; }
+        [JsonProperty("_internal", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal bool Internal { get; set; } = true;
 
         [JsonProperty("city")]
         public string City { get; set; }
 
-        [JsonProperty("state")]
-        public string State { get; set; }
+        [JsonProperty("company")]
+        public string Company { get; set; }
 
-        [JsonProperty("zipCode")]
-        public string ZipCode { get; set; }
+        [JsonProperty("contactIDs")]
+        public JToken[] ContactIds { get; set; }
 
         [JsonProperty("country")]
         public string Country { get; set; }
 
-        [JsonProperty("purl")]
-        public string Purl { get; set; }
+        [JsonProperty("customerID")]
+        public string CustomerId { get; set; }
+
+        [JsonProperty("email")]
+        public string Email { get; set; }
+
+        [JsonProperty("fax")]
+        public string Fax { get; set; }
 
         [JsonProperty("fields")]
         public string Fields { get; set; }
 
+        [JsonProperty("groupID")]
+        public int? GroupId { get; set; }
+
+        [JsonProperty("held")]
+        public bool? Held { get; set; }
+
         [JsonProperty("page", DefaultValueHandling = DefaultValueHandling.Include)]
         public int? Page { get; set; } = 1;
+
+        [JsonProperty("phone")]
+        public string Phone { get; set; }
+
+        [JsonProperty("purl")]
+        public string Purl { get; set; }
 
         [JsonProperty("rpp")]
         public int? Rpp { get; set; }
 
-        [JsonProperty("sortField")]
-        public BodyInputSortFieldType? SortField { get; set; }
-
         [JsonProperty("sortDirection")]
         public BodyInputSortDirectionType? SortDirection { get; set; }
 
-        [JsonProperty("_internal", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal bool Internal { get; set; } = true;
+        [JsonProperty("sortField")]
+        public BodyInputSortFieldType? SortField { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+
+        [JsonProperty("suppressed")]
+        public bool? Suppressed { get; set; }
+
+        [JsonProperty("title")]
+        public string Title { get; set; }
+
+        [JsonProperty("userID")]
+        public int? UserId { get; set; }
+
+        [JsonProperty("zipCode")]
+        public string ZipCode { get; set; }
+    }
+
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum BodyInputSortDirectionType
+    {
+        [EnumMember(Value = "asc")]
+        Asc,
+        [EnumMember(Value = "desc")]
+        Desc
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -343,246 +604,6 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Emfluencemp
         DateModified,
         [EnumMember(Value = "contactScore")]
         ContactScore
-    }
-
-    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-    public enum BodyInputSortDirectionType
-    {
-        [EnumMember(Value = "asc")]
-        Asc,
-        [EnumMember(Value = "desc")]
-        Desc
-    }
-
-    public class ContactsLookupResponse
-    {
-        [JsonProperty("code")]
-        public int Code { get; set; }
-
-        [JsonProperty("success")]
-        public int Success { get; set; }
-
-        [JsonProperty("data")]
-        public ContactsLookupResponseDataType Data { get; set; }
-    }
-
-    public class ContactsLookupResponseDataType
-    {
-        [JsonProperty("phone")]
-        public string Phone { get; set; }
-
-        [JsonProperty("state")]
-        public string State { get; set; }
-
-        [JsonProperty("ipAddress")]
-        public string IpAddress { get; set; }
-
-        [JsonProperty("firstName")]
-        public string FirstName { get; set; }
-
-        [JsonProperty("email")]
-        public string Email { get; set; }
-
-        [JsonProperty("contactID")]
-        public int ContactId { get; set; }
-
-        [JsonProperty("groupIDs")]
-        public JToken[] GroupIDs { get; set; }
-
-        [JsonProperty("notes")]
-        public string Notes { get; set; }
-
-        [JsonProperty("customerID")]
-        public string CustomerId { get; set; }
-
-        [JsonProperty("dateSuppressed")]
-        public string DateSuppressed { get; set; }
-
-        [JsonProperty("held")]
-        public int Held { get; set; }
-
-        [JsonProperty("country")]
-        public string Country { get; set; }
-
-        [JsonProperty("lastName")]
-        public string LastName { get; set; }
-
-        [JsonProperty("userID")]
-        public int UserId { get; set; }
-
-        [JsonProperty("purl")]
-        public string Purl { get; set; }
-
-        [JsonProperty("address1")]
-        public string Address1 { get; set; }
-
-        [JsonProperty("memo")]
-        public string Memo { get; set; }
-
-        [JsonProperty("address2")]
-        public string Address2 { get; set; }
-
-        [JsonProperty("originalSource")]
-        public string OriginalSource { get; set; }
-
-        [JsonProperty("dateAdded")]
-        public string DateAdded { get; set; }
-
-        [JsonProperty("zipCode")]
-        public string ZipCode { get; set; }
-
-        [JsonProperty("dateHeld")]
-        public string DateHeld { get; set; }
-
-        [JsonProperty("suppressed")]
-        public int Suppressed { get; set; }
-
-        [JsonProperty("contactScore")]
-        public ContactsLookupResponseDataTypeContactScoreType ContactScore { get; set; }
-
-        [JsonProperty("company")]
-        public string Company { get; set; }
-
-        [JsonProperty("city")]
-        public string City { get; set; }
-
-        [JsonProperty("dateOfBirth")]
-        public string DateOfBirth { get; set; }
-
-        [JsonProperty("dateModified")]
-        public string DateModified { get; set; }
-
-        [JsonProperty("lastActivityDate")]
-        public string LastActivityDate { get; set; }
-
-        [JsonProperty("title")]
-        public string Title { get; set; }
-
-        [JsonProperty("fax")]
-        public string Fax { get; set; }
-
-        [JsonProperty("lastClickDate")]
-        public string LastClickDate { get; set; }
-    }
-
-    public class ContactsLookupResponseDataTypeContactScoreType
-    {
-        [JsonProperty("dateModified")]
-        public string DateModified { get; set; }
-
-        [JsonProperty("percentile")]
-        public string Percentile { get; set; }
-
-        [JsonProperty("value")]
-        public int Value { get; set; }
-    }
-
-    public class ContactsSaveResponse
-    {
-        [JsonProperty("success")]
-        public int Success { get; set; }
-
-        [JsonProperty("code")]
-        public int Code { get; set; }
-
-        [JsonProperty("data")]
-        public ContactsSaveResponseDataType Data { get; set; }
-    }
-
-    public class ContactsSaveResponseDataType
-    {
-        [JsonProperty("email")]
-        public string Email { get; set; }
-
-        [JsonProperty("contactID")]
-        public int ContactId { get; set; }
-
-        [JsonProperty("groupIDs")]
-        public JToken[] GroupIDs { get; set; }
-    }
-
-    public class ContactsSaveBodyInput
-    {
-        [JsonProperty("contactID")]
-        public int? ContactId { get; set; }
-
-        [JsonProperty("email")]
-        public string Email { get; set; }
-
-        [JsonProperty("userID")]
-        public int? UserId { get; set; }
-
-        [JsonProperty("customerID")]
-        public string CustomerId { get; set; }
-
-        [JsonProperty("suppressed")]
-        public bool? Suppressed { get; set; }
-
-        [JsonProperty("held")]
-        public bool? Held { get; set; }
-
-        [JsonProperty("originalSource")]
-        public string OriginalSource { get; set; }
-
-        [JsonProperty("firstName")]
-        public string FirstName { get; set; }
-
-        [JsonProperty("lastName")]
-        public string LastName { get; set; }
-
-        [JsonProperty("company")]
-        public string Company { get; set; }
-
-        [JsonProperty("title")]
-        public string Title { get; set; }
-
-        [JsonProperty("phone")]
-        public string Phone { get; set; }
-
-        [JsonProperty("fax")]
-        public string Fax { get; set; }
-
-        [JsonProperty("address1")]
-        public string Address1 { get; set; }
-
-        [JsonProperty("address2")]
-        public string Address2 { get; set; }
-
-        [JsonProperty("city")]
-        public string City { get; set; }
-
-        [JsonProperty("state")]
-        public string State { get; set; }
-
-        [JsonProperty("zipCode")]
-        public string ZipCode { get; set; }
-
-        [JsonProperty("country")]
-        public string Country { get; set; }
-
-        [JsonProperty("purl")]
-        public string Purl { get; set; }
-
-        [JsonProperty("dateOfBirth")]
-        public string DateOfBirth { get; set; }
-
-        [JsonProperty("notes")]
-        public string Notes { get; set; }
-
-        [JsonProperty("memo")]
-        public string Memo { get; set; }
-
-        [JsonProperty("customFields")]
-        public JToken CustomFields { get; set; }
-
-        [JsonProperty("contentVariables")]
-        public JToken ContentVariables { get; set; }
-
-        [JsonProperty("groupIDs")]
-        public int[] GroupIDs { get; set; }
-
-        [JsonProperty("removeGroupIDs")]
-        public int[] RemoveGroupIDs { get; set; }
     }
 }
 

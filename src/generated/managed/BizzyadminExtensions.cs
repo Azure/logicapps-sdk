@@ -100,6 +100,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Bizzyadmin
 
     public class BizzyadminTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "bizzyadmin")]
         public IBodyWorkflowTrigger<WebHook, ApiConnectionPollingTriggerConfiguration> WebHookRegistrationsPostSkillModified(Expression<Func<WebHookInput>> webHook)
         {
             var __workflow_webHook = WorkflowExpression.Compile(webHook, nameof(webHook), required: true);

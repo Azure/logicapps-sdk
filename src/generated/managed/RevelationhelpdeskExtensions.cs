@@ -206,6 +206,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
 
     public class RevelationhelpdeskTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketLoggedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -218,6 +219,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketUpdatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -230,6 +232,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketDeletedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -242,6 +245,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketClosedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -254,6 +258,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketReopenedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -266,6 +271,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketAtRiskWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -278,6 +284,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> TicketDueWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -290,6 +297,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> ClientCreatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -302,6 +310,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> ClientUpdatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -314,6 +323,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> OfficeCreatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -326,6 +336,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> OfficeUpdatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -338,6 +349,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> UserCreatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -350,6 +362,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> UserUpdatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -362,6 +375,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> AssetCreatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -374,6 +388,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Revelationhelpdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "revelationhelpdesk")]
         public IBodyWorkflowTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration> AssetUpdatedWebhook()
         {
             return new DeferredBodyTrigger<WebhookCreatedResponse, ApiConnectionPollingTriggerConfiguration>(() =>

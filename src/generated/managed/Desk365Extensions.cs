@@ -113,6 +113,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Desk365
 
     public class Desk365Triggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "desk365")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateTicketWebhook(Expression<Func<CreateTicketWebhookBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -129,6 +130,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Desk365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "desk365")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdateTicketWebhook(Expression<Func<CreateTicketWebhookBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -145,6 +147,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Desk365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "desk365")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AddNoteWebhook(Expression<Func<AddNoteWebhookBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -161,6 +164,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Desk365
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "desk365")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AddReplyWebhook(Expression<Func<AddReplyWebhookBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);

@@ -762,6 +762,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Lexoffice
 
     public class LexofficeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "lexoffice")]
         public IBodyWorkflowTrigger<ResponseEventSubscriptionsPost, ApiConnectionPollingTriggerConfiguration> EventSubscriptionLexoffice(Expression<Func<EventSubscriptionLexofficeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -925,8 +926,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Lexoffice
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum CreateArticleBodyInputTypeType
     {
-        PRODUCT,
-        SERVICE
+        [EnumMember(Value = "PRODUCT")]
+        Product,
+        [EnumMember(Value = "SERVICE")]
+        Service
     }
 
     public class RetrieveAnArticleResponse
@@ -1066,7 +1069,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Lexoffice
         public double GrossPrice { get; set; }
 
         [JsonProperty("leadingPrice", DefaultValueHandling = DefaultValueHandling.Include)]
-        public BodyInputPriceTypeLeadingPriceType LeadingPrice { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Lexoffice.BodyInputPriceTypeLeadingPriceType.GROSS;
+        public BodyInputPriceTypeLeadingPriceType LeadingPrice { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Lexoffice.BodyInputPriceTypeLeadingPriceType.Gross;
 
         [JsonProperty("netPrice", DefaultValueHandling = DefaultValueHandling.Include)]
         public double NetPrice { get; set; }
@@ -1078,8 +1081,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Lexoffice
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputPriceTypeLeadingPriceType
     {
-        GROSS,
-        NET
+        [EnumMember(Value = "GROSS")]
+        Gross,
+        [EnumMember(Value = "NET")]
+        Net
     }
 
     public class ResponseContactsGet

@@ -16,7 +16,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ramquestevents
 
     public class RamquesteventsTriggers([ConnectionName] string connectionId)
     {
-        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CCEEventTrigger(Expression<Func<CCEEventTriggerBodyInput>> body)
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ramquestevents")]
+        public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CceEventTrigger(Expression<Func<CceEventTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -29,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ramquestevents
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ramquestevents")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> HorizonEventTrigger(Expression<Func<HorizonEventTriggerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -43,7 +45,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ramquestevents
         }
     }
 
-    public class CCEEventTriggerBodyInput
+    public class CceEventTriggerBodyInput
     {
         [JsonProperty("webHook", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string WebHook { get; set; } = "#{listCallbackUrl()}";

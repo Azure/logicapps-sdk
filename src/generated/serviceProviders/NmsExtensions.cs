@@ -145,16 +145,26 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
         }
 
         [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
-        public IBodyWorkflowAction<CheckDestinationAccessActionOutput, CheckDestinationAccessActionActionConfiguration> CheckDestinationAccessAction(Expression<Func<CheckDestinationAccessActionInputDestinationTypeType>> destinationType, Expression<Func<string>> destinationName, Expression<Func<bool>> brokerDoesNotAutoCreateDestinations)
+        public IBodyWorkflowAction<CheckDestinationAccessActionOutput, CheckDestinationAccessActionActionConfiguration> CheckDestinationAccessAction(Expression<Func<CheckDestinationAccessActionInputDestinationTypeType>> destinationType, Expression<Func<string>> destinationName, Expression<Func<bool>> brokerDoesNotAutoCreateDestinations, Expression<Func<bool>> probeWriteAccess = null)
         {
             var __workflow_destinationType = WorkflowExpression.Compile(destinationType, nameof(destinationType), required: true);
             var __workflow_destinationName = WorkflowExpression.Compile(destinationName, nameof(destinationName), required: true);
             var __workflow_brokerDoesNotAutoCreateDestinations = WorkflowExpression.Compile(brokerDoesNotAutoCreateDestinations, nameof(brokerDoesNotAutoCreateDestinations), required: true);
+            var __workflow_probeWriteAccess = WorkflowExpression.Compile(probeWriteAccess, nameof(probeWriteAccess), required: false);
             return new DeferredBodyAction<CheckDestinationAccessActionOutput, CheckDestinationAccessActionActionConfiguration>(() =>
             {
                 var serviceProviderParameters = new JObject();
                 serviceProviderParameters["destinationType"] = ExpressionConverter.ConvertO(__workflow_destinationType);
                 serviceProviderParameters["destinationName"] = ExpressionConverter.ConvertO(__workflow_destinationName);
+                if (__workflow_probeWriteAccess != null)
+                {
+                    serviceProviderParameters["probeWriteAccess"] = ExpressionConverter.ConvertO(__workflow_probeWriteAccess);
+                }
+                else
+                {
+                    serviceProviderParameters["probeWriteAccess"] = false;
+                }
+
                 serviceProviderParameters["brokerDoesNotAutoCreateDestinations"] = ExpressionConverter.ConvertO(__workflow_brokerDoesNotAutoCreateDestinations);
                 var serviceProviderInput = new ServiceProviderOperationInput
                 {
@@ -298,6 +308,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
 
     public class NmsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
         public IBodyWorkflowTrigger<PeekLockQueueMessagesTriggerOutput, PeekLockQueueMessagesTriggerTriggerConfiguration> PeekLockQueueMessagesTrigger(Expression<Func<string>> destinationName, Expression<Func<PeekLockQueueMessagesTriggerInputGetMessagesOptionsType>> getMessagesOptions = null)
         {
             var __workflow_destinationName = WorkflowExpression.Compile(destinationName, nameof(destinationName), required: true);
@@ -320,6 +331,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
         public IBodyWorkflowTrigger<PeekLockTopicMessagesTriggerOutput, PeekLockTopicMessagesTriggerTriggerConfiguration> PeekLockTopicMessagesTrigger(Expression<Func<string>> destinationName, Expression<Func<bool>> durable, Expression<Func<string>> subscriptionName, Expression<Func<PeekLockTopicMessagesTriggerInputGetMessagesOptionsType>> getMessagesOptions = null)
         {
             var __workflow_destinationName = WorkflowExpression.Compile(destinationName, nameof(destinationName), required: true);
@@ -346,6 +358,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
         public IBodyWorkflowTrigger<ReceiveQueueMessagesTriggerOutput, ReceiveQueueMessagesTriggerTriggerConfiguration> ReceiveQueueMessagesTrigger(Expression<Func<string>> destinationName, Expression<Func<ReceiveQueueMessagesTriggerInputGetMessagesOptionsType>> getMessagesOptions = null)
         {
             var __workflow_destinationName = WorkflowExpression.Compile(destinationName, nameof(destinationName), required: true);
@@ -368,6 +381,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
         public IBodyWorkflowTrigger<ReceiveTopicMessagesTriggerOutput, ReceiveTopicMessagesTriggerTriggerConfiguration> ReceiveTopicMessagesTrigger(Expression<Func<string>> destinationName, Expression<Func<string>> subscriptionName, Expression<Func<bool>> durable, Expression<Func<ReceiveTopicMessagesTriggerInputGetMessagesOptionsType>> getMessagesOptions = null)
         {
             var __workflow_destinationName = WorkflowExpression.Compile(destinationName, nameof(destinationName), required: true);
@@ -394,6 +408,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
         public IBodyWorkflowTrigger<PeekLockActiveMqAdvisoryTopicEventsTriggerOutput, PeekLockActiveMqAdvisoryTopicEventsTriggerTriggerConfiguration> PeekLockActiveMqAdvisoryTopicEventsTrigger(Expression<Func<PeekLockActiveMqAdvisoryTopicEventsTriggerInputAdvisoryCategoryType>> advisoryCategory, Expression<Func<PeekLockActiveMqAdvisoryTopicEventsTriggerInputDestinationTypeType>> destinationType = null, Expression<Func<string>> destinationName = null)
         {
             var __workflow_advisoryCategory = WorkflowExpression.Compile(advisoryCategory, nameof(advisoryCategory), required: true);
@@ -422,6 +437,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "nms")]
         public IBodyWorkflowTrigger<ReceiveActiveMqAdvisoryTopicEventsTriggerOutput, ReceiveActiveMqAdvisoryTopicEventsTriggerTriggerConfiguration> ReceiveActiveMqAdvisoryTopicEventsTrigger(Expression<Func<ReceiveActiveMqAdvisoryTopicEventsTriggerInputAdvisoryCategoryType>> advisoryCategory, Expression<Func<ReceiveActiveMqAdvisoryTopicEventsTriggerInputDestinationTypeType>> destinationType = null, Expression<Func<string>> destinationName = null)
         {
             var __workflow_advisoryCategory = WorkflowExpression.Compile(advisoryCategory, nameof(advisoryCategory), required: true);
@@ -1716,7 +1732,9 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Nms
     [JsonConverter(typeof(StringEnumConverter))]
     public enum CheckDestinationAccessActionOutputProbeMethodType
     {
-        QueueBrowse
+        QueueBrowse,
+        ProducerCreateAndRemove,
+        NonDurableSubscriptionCreateAndRemove
     }
 
     [JsonConverter(typeof(StringEnumConverter))]

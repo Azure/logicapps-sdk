@@ -30,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Theeventscalendar
 
     public class TheeventscalendarTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "theeventscalendar")]
         public IBodyWorkflowTrigger<NewEventTriggerResponse, ApiConnectionPollingTriggerConfiguration> NewEventTrigger()
         {
             return new DeferredBodyTrigger<NewEventTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -41,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Theeventscalendar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "theeventscalendar")]
         public IBodyWorkflowTrigger<UpdatedEventTriggerResponse, ApiConnectionPollingTriggerConfiguration> UpdatedEventTrigger()
         {
             return new DeferredBodyTrigger<UpdatedEventTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -52,6 +54,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Theeventscalendar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "theeventscalendar")]
         public IBodyWorkflowTrigger<CanceledEventTriggerResponse, ApiConnectionPollingTriggerConfiguration> CanceledEventTrigger()
         {
             return new DeferredBodyTrigger<CanceledEventTriggerResponse, ApiConnectionPollingTriggerConfiguration>(() =>

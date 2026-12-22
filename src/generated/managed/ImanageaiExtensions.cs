@@ -12,10 +12,55 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Imanageai
 
     public class ImanageaiActions([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "imanageai")]
+        public IBodyWorkflowAction<DetectDocumentLanguageResponse, ApiConnectionActionConfiguration> DetectDocumentLanguage(Expression<Func<BodyInput>> body)
+        {
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<DetectDocumentLanguageResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/detectDocumentLanguage";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<DetectDocumentLanguageResponse>(callPayload);
+            });
+        }
     }
 
     public class ImanageaiTriggers([ConnectionName] string connectionId)
     {
+    }
+
+    public class DetectDocumentLanguageResponse
+    {
+        [JsonProperty("data")]
+        public DetectDocumentLanguageResponseDataType Data { get; set; }
+    }
+
+    public class DetectDocumentLanguageResponseDataType
+    {
+        [JsonProperty("language")]
+        public string Language { get; set; }
+
+        [JsonProperty("language_iso_639_1")]
+        public string LanguageIso6391 { get; set; }
+
+        [JsonProperty("confidence")]
+        public double Confidence { get; set; }
+
+        [JsonProperty("detected_language")]
+        public bool DetectedLanguage { get; set; }
+    }
+
+    public class BodyInput
+    {
+        public BodyInput(string documentId)
+        {
+            this.DocumentId = documentId;
+        }
+
+        [JsonProperty("document_id", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string DocumentId { get; set; }
     }
 }
 

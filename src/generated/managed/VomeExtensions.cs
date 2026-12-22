@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
 
     public class VomeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewProfile(Expression<Func<NewProfileBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -32,6 +33,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdatedProfile(Expression<Func<UpdatedProfileBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -48,6 +50,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ArchivedProfile(Expression<Func<ArchivedProfileBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -64,6 +67,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> DeletedProfile(Expression<Func<DeletedProfileBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -80,6 +84,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewFormSubmission(Expression<Func<NewFormSubmissionBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -96,6 +101,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdatedFormSubmission(Expression<Func<UpdatedFormSubmissionBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -112,6 +118,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> DeletedFormSubmission(Expression<Func<DeletedFormSubmissionBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -128,6 +135,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewReservation(Expression<Func<NewReservationBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -144,6 +152,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdatedReservation(Expression<Func<UpdatedReservationBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -160,6 +169,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> DeletedReservation(Expression<Func<DeletedReservationBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -176,6 +186,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewSequence(Expression<Func<NewSequenceBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -192,6 +203,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> UpdatedSequence(Expression<Func<UpdatedSequenceBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -208,6 +220,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Vome
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "vome")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> DeletedSequence(Expression<Func<DeletedSequenceBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);

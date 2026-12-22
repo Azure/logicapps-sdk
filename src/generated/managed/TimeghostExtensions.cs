@@ -602,6 +602,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Timeghost
 
     public class TimeghostTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "timeghost")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ClientChanges(Expression<Func<string>> workspaceId, Expression<Func<ClientChangesBodyInput>> body)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -617,6 +618,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Timeghost
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "timeghost")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TagChanges(Expression<Func<string>> workspaceId, Expression<Func<TagChangesBodyInput>> body)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -632,6 +634,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Timeghost
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "timeghost")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ProjectChanges(Expression<Func<string>> workspaceId, Expression<Func<ProjectChangesBodyInput>> body)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -647,6 +650,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Timeghost
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "timeghost")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TaskChanges(Expression<Func<string>> workspaceId, Expression<Func<TaskChangesBodyInput>> body)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -662,6 +666,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Timeghost
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "timeghost")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TimeChanges(Expression<Func<string>> workspaceId, Expression<Func<TimeChangesBodyInput>> body)
         {
             var __workflow_workspaceId = WorkflowExpression.Compile(workspaceId, nameof(workspaceId), required: true);
@@ -2938,8 +2943,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Timeghost
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputTimeZoneType
     {
-        KEEP,
-        ADJUST
+        [EnumMember(Value = "KEEP")]
+        Keep,
+        [EnumMember(Value = "ADJUST")]
+        Adjust
     }
 
     public class ClientChangesBodyInput

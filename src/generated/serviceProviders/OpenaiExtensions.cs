@@ -414,7 +414,6 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Openai
     public class GetChatCompletionsInputMessagesTypeItem
     {
         [JsonProperty("role", DefaultValueHandling = DefaultValueHandling.Include)]
-        [System.ComponentModel.DefaultValue(GetChatCompletionsInputMessagesTypeItemRoleType.User)]
         public GetChatCompletionsInputMessagesTypeItemRoleType Role { get; set; } = global::Microsoft.Azure.Workflows.Sdk.ServiceProviders.Openai.GetChatCompletionsInputMessagesTypeItemRoleType.User;
 
         [JsonProperty("content")]
@@ -476,7 +475,6 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Openai
         }
 
         [JsonProperty("role", DefaultValueHandling = DefaultValueHandling.Include)]
-        [System.ComponentModel.DefaultValue(GetMultipleChatCompletionsInputMessagesTypeItemRoleType.User)]
         public GetMultipleChatCompletionsInputMessagesTypeItemRoleType Role { get; set; } = global::Microsoft.Azure.Workflows.Sdk.ServiceProviders.Openai.GetMultipleChatCompletionsInputMessagesTypeItemRoleType.User;
 
         [JsonProperty("content", DefaultValueHandling = DefaultValueHandling.Include)]

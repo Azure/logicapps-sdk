@@ -59,6 +59,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Freshservice
 
     public class FreshserviceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "freshservice")]
         public IBodyWorkflowTrigger<ListTicketResponseV2[], ApiConnectionPollingTriggerConfiguration> OnTicketCreated()
         {
             return new DeferredBodyTrigger<ListTicketResponseV2[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -98,7 +99,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Freshservice
         public string Body { get; set; }
 
         [JsonProperty("body")]
-        public string BodyHTML { get; set; }
+        public string BodyHtml { get; set; }
 
         [JsonProperty("attachments")]
         public string[] Attachments { get; set; }
@@ -178,7 +179,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Freshservice
         public string Description { get; set; }
 
         [JsonProperty("description")]
-        public string DescriptionHTML { get; set; }
+        public string DescriptionHtml { get; set; }
 
         [JsonProperty("to_emails")]
         public string[] ToEmails { get; set; }
@@ -346,7 +347,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Freshservice
         public string Description { get; set; }
 
         [JsonProperty("description")]
-        public string DescriptionHTML { get; set; }
+        public string DescriptionHtml { get; set; }
 
         [JsonProperty("to_emails")]
         public string[] ToEmails { get; set; }

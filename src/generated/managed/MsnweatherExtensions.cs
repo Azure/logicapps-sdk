@@ -60,6 +60,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Msnweather
 
     public class MsnweatherTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "msnweather")]
         public IBodyWorkflowTrigger<CurrentWeather, ApiConnectionPollingTriggerConfiguration> OnCurrentWeatherChange(Expression<Func<string>> location, Expression<Func<MeasureInput>> measure, Expression<Func<WhenInput>> when, Expression<Func<double>> target, Expression<Func<string>> units)
         {
             var __workflow_location = WorkflowExpression.Compile(location, nameof(location), required: true);
@@ -80,6 +81,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Msnweather
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "msnweather")]
         public IBodyWorkflowTrigger<CurrentWeather, ApiConnectionPollingTriggerConfiguration> OnCurrentConditionsChange(Expression<Func<string>> location, Expression<Func<UnitsInput>> units)
         {
             var __workflow_location = WorkflowExpression.Compile(location, nameof(location), required: true);
@@ -137,10 +139,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Msnweather
         public double Humidity { get; set; }
 
         [JsonProperty("wx")]
-        public string METARWeatherConditions { get; set; }
+        public string MetarWeatherConditions { get; set; }
 
         [JsonProperty("sky")]
-        public string METARSkyConditions { get; set; }
+        public string MetarSkyConditions { get; set; }
 
         [JsonProperty("temp")]
         public double Temperature { get; set; }
@@ -287,10 +289,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Msnweather
         public double RainChance { get; set; }
 
         [JsonProperty("wx")]
-        public string METARWeatherConditions { get; set; }
+        public string MetarWeatherConditions { get; set; }
 
         [JsonProperty("sky")]
-        public string METARSkyConditions { get; set; }
+        public string MetarSkyConditions { get; set; }
 
         [JsonProperty("windDir")]
         public int WindDirection { get; set; }
@@ -311,10 +313,10 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Msnweather
         public double RainChance { get; set; }
 
         [JsonProperty("wx")]
-        public string METARWeatherConditions { get; set; }
+        public string MetarWeatherConditions { get; set; }
 
         [JsonProperty("sky")]
-        public string METARSkyConditions { get; set; }
+        public string MetarSkyConditions { get; set; }
 
         [JsonProperty("windDir")]
         public int WindDirection { get; set; }

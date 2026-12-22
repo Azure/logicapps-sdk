@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Appstudioapi
 
     public class AppstudioapiTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "appstudioapi")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ApiHooksSubscribePost(Expression<Func<string>> solutionId)
         {
             var __workflow_solutionId = WorkflowExpression.Compile(solutionId, nameof(solutionId), required: true);

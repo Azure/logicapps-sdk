@@ -128,12 +128,11 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "service-now")]
-        public IBodyWorkflowAction<SingleRecordResponse, ApiConnectionActionConfiguration> CreateRecord(Expression<Func<string>> tableType, Expression<Func<object>> body, Expression<Func<bool>> sysparmDisplayValue = null, Expression<Func<bool>> sysparmInputDisplayValue = null, Expression<Func<bool>> sysparmExcludeReferenceLink = null, Expression<Func<string>> sysparmFields = null)
+        public IBodyWorkflowAction<SingleRecordResponse, ApiConnectionActionConfiguration> CreateRecord(Expression<Func<string>> tableType, Expression<Func<object>> body, Expression<Func<bool>> sysparmDisplayValue = null, Expression<Func<bool>> sysparmExcludeReferenceLink = null, Expression<Func<string>> sysparmFields = null)
         {
             var __workflow_tableType = WorkflowExpression.Compile(tableType, nameof(tableType), required: true);
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
             var __workflow_sysparmDisplayValue = WorkflowExpression.Compile(sysparmDisplayValue, nameof(sysparmDisplayValue), required: false);
-            var __workflow_sysparmInputDisplayValue = WorkflowExpression.Compile(sysparmInputDisplayValue, nameof(sysparmInputDisplayValue), required: false);
             var __workflow_sysparmExcludeReferenceLink = WorkflowExpression.Compile(sysparmExcludeReferenceLink, nameof(sysparmExcludeReferenceLink), required: false);
             var __workflow_sysparmFields = WorkflowExpression.Compile(sysparmFields, nameof(sysparmFields), required: false);
             return new DeferredBodyAction<SingleRecordResponse, ApiConnectionActionConfiguration>(() =>
@@ -144,9 +143,6 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
                 callPayload.Queries["sysparm_display_value"] = Convert.ToString(false);
                 if (__workflow_sysparmDisplayValue != null)
                     callPayload.Queries["sysparm_display_value"] = ExpressionConverter.Convert(__workflow_sysparmDisplayValue);
-                callPayload.Queries["sysparm_input_display_value"] = Convert.ToString(false);
-                if (__workflow_sysparmInputDisplayValue != null)
-                    callPayload.Queries["sysparm_input_display_value"] = ExpressionConverter.Convert(__workflow_sysparmInputDisplayValue);
                 callPayload.Queries["sysparm_exclude_reference_link"] = Convert.ToString(true);
                 if (__workflow_sysparmExcludeReferenceLink != null)
                     callPayload.Queries["sysparm_exclude_reference_link"] = ExpressionConverter.Convert(__workflow_sysparmExcludeReferenceLink);
@@ -183,13 +179,12 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "service-now")]
-        public IBodyWorkflowAction<SingleRecordResponse, ApiConnectionActionConfiguration> UpdateRecord(Expression<Func<string>> tableType, Expression<Func<string>> sysid, Expression<Func<object>> body, Expression<Func<bool>> sysparmDisplayValue = null, Expression<Func<bool>> sysparmInputDisplayValue = null, Expression<Func<bool>> sysparmExcludeReferenceLink = null, Expression<Func<string>> sysparmFields = null)
+        public IBodyWorkflowAction<SingleRecordResponse, ApiConnectionActionConfiguration> UpdateRecord(Expression<Func<string>> tableType, Expression<Func<string>> sysid, Expression<Func<object>> body, Expression<Func<bool>> sysparmDisplayValue = null, Expression<Func<bool>> sysparmExcludeReferenceLink = null, Expression<Func<string>> sysparmFields = null)
         {
             var __workflow_tableType = WorkflowExpression.Compile(tableType, nameof(tableType), required: true);
             var __workflow_sysid = WorkflowExpression.Compile(sysid, nameof(sysid), required: true);
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
             var __workflow_sysparmDisplayValue = WorkflowExpression.Compile(sysparmDisplayValue, nameof(sysparmDisplayValue), required: false);
-            var __workflow_sysparmInputDisplayValue = WorkflowExpression.Compile(sysparmInputDisplayValue, nameof(sysparmInputDisplayValue), required: false);
             var __workflow_sysparmExcludeReferenceLink = WorkflowExpression.Compile(sysparmExcludeReferenceLink, nameof(sysparmExcludeReferenceLink), required: false);
             var __workflow_sysparmFields = WorkflowExpression.Compile(sysparmFields, nameof(sysparmFields), required: false);
             return new DeferredBodyAction<SingleRecordResponse, ApiConnectionActionConfiguration>(() =>
@@ -200,9 +195,6 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
                 callPayload.Queries["sysparm_display_value"] = Convert.ToString(false);
                 if (__workflow_sysparmDisplayValue != null)
                     callPayload.Queries["sysparm_display_value"] = ExpressionConverter.Convert(__workflow_sysparmDisplayValue);
-                callPayload.Queries["sysparm_input_display_value"] = Convert.ToString(false);
-                if (__workflow_sysparmInputDisplayValue != null)
-                    callPayload.Queries["sysparm_input_display_value"] = ExpressionConverter.Convert(__workflow_sysparmInputDisplayValue);
                 callPayload.Queries["sysparm_exclude_reference_link"] = Convert.ToString(true);
                 if (__workflow_sysparmExcludeReferenceLink != null)
                     callPayload.Queries["sysparm_exclude_reference_link"] = ExpressionConverter.Convert(__workflow_sysparmExcludeReferenceLink);
@@ -228,13 +220,22 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "service-now")]
-        public IBodyWorkflowAction<GetTypesResponse, ApiConnectionActionConfiguration> GetRecordTypes()
+        public IBodyWorkflowAction<GetTypesResponse, ApiConnectionActionConfiguration> GetRecordTypes(Expression<Func<string>> search = null, Expression<Func<int>> limit = null, Expression<Func<int>> offset = null)
         {
+            var __workflow_search = WorkflowExpression.Compile(search, nameof(search), required: false);
+            var __workflow_limit = WorkflowExpression.Compile(limit, nameof(limit), required: false);
+            var __workflow_offset = WorkflowExpression.Compile(offset, nameof(offset), required: false);
             return new DeferredBodyAction<GetTypesResponse, ApiConnectionActionConfiguration>(() =>
             {
                 var apiCallPath = "/api/now/doc/table/schema";
                 var apiCallHttpMethod = "get";
                 var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                if (__workflow_search != null)
+                    callPayload.Queries["search"] = ExpressionConverter.Convert(__workflow_search);
+                if (__workflow_limit != null)
+                    callPayload.Queries["limit"] = ExpressionConverter.Convert(__workflow_limit);
+                if (__workflow_offset != null)
+                    callPayload.Queries["offset"] = ExpressionConverter.Convert(__workflow_offset);
                 return new ApiConnectionAction<GetTypesResponse>(callPayload);
             });
         }
@@ -313,7 +314,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "service-now")]
-        public IBodyWorkflowAction<OrderItemResponse, ApiConnectionActionConfiguration> OrderItem(Expression<Func<string>> sysId, Expression<Func<BodyInput>> body)
+        public IBodyWorkflowAction<OrderItemResponse, ApiConnectionActionConfiguration> OrderItem(Expression<Func<string>> sysId, Expression<Func<OrderItemBodyInput>> body)
         {
             var __workflow_sysId = WorkflowExpression.Compile(sysId, nameof(sysId), required: true);
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -369,6 +370,38 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
                 if (__workflow_language != null)
                     callPayload.Queries["language"] = ExpressionConverter.Convert(__workflow_language);
                 return new ApiConnectionAction<GetArticleResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "service-now")]
+        public IBodyWorkflowAction<UpsertConfigurationItemsResponse, ApiConnectionActionConfiguration> UpsertConfigurationItems(Expression<Func<string>> sysparmDataSource, Expression<Func<UpsertConfigurationItemsBodyInput>> body)
+        {
+            var __workflow_sysparmDataSource = WorkflowExpression.Compile(sysparmDataSource, nameof(sysparmDataSource), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<UpsertConfigurationItemsResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = "/api/now/identifyreconcile";
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Queries["sysparm_data_source"] = ExpressionConverter.Convert(__workflow_sysparmDataSource);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<UpsertConfigurationItemsResponse>(callPayload);
+            });
+        }
+
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "service-now")]
+        public IBodyWorkflowAction<LinkConfigurationItemsResponse, ApiConnectionActionConfiguration> LinkConfigurationItems(Expression<Func<string>> className, Expression<Func<string>> sysId, Expression<Func<LinkConfigurationItemsBodyInput>> body)
+        {
+            var __workflow_className = WorkflowExpression.Compile(className, nameof(className), required: true);
+            var __workflow_sysId = WorkflowExpression.Compile(sysId, nameof(sysId), required: true);
+            var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
+            return new DeferredBodyAction<LinkConfigurationItemsResponse, ApiConnectionActionConfiguration>(() =>
+            {
+                var apiCallPath = ExpressionConverter.Convert(WorkflowExpression.GeneratedPath("/api/now/cmdb/instance/{0}/{1}/relation", __workflow_className.WithUrlEncoding(1), __workflow_sysId.WithUrlEncoding(1)));
+                var apiCallHttpMethod = "post";
+                var callPayload = new ApiConnectionActionInput(apiCallPath, apiCallHttpMethod, connectionId);
+                callPayload.Body = ExpressionConverter.ConvertO(__workflow_body);
+                return new ApiConnectionAction<LinkConfigurationItemsResponse>(callPayload);
             });
         }
     }
@@ -471,6 +504,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
     {
         [JsonProperty("result")]
         public GetTypesResponseResultTypeItem[] Result { get; set; }
+
+        [JsonProperty("meta")]
+        public GetTypesResponseMetaType Meta { get; set; }
     }
 
     public class GetTypesResponseResultTypeItem
@@ -480,6 +516,21 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
 
         [JsonProperty("value")]
         public string Value { get; set; }
+    }
+
+    public class GetTypesResponseMetaType
+    {
+        [JsonProperty("total")]
+        public int Total { get; set; }
+
+        [JsonProperty("offset")]
+        public int Offset { get; set; }
+
+        [JsonProperty("limit")]
+        public int Limit { get; set; }
+
+        [JsonProperty("hasMore")]
+        public bool HasMore { get; set; }
     }
 
     public class GetCatalogsResponse
@@ -869,9 +920,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         public string Table { get; set; }
     }
 
-    public class BodyInput
+    public class OrderItemBodyInput
     {
-        public BodyInput(int sysparmQuantity)
+        public OrderItemBodyInput(int sysparmQuantity)
         {
             this.SysparmQuantity = sysparmQuantity;
         }
@@ -897,6 +948,15 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
 
     public class GetArticlesResponseMetaType
     {
+        [JsonProperty("type")]
+        public string Type { get; set; }
+
+        [JsonProperty("properties")]
+        public GetArticlesResponseMetaTypePropertiesType Properties { get; set; }
+    }
+
+    public class GetArticlesResponseMetaTypePropertiesType
+    {
         [JsonProperty("count")]
         public int Count { get; set; }
 
@@ -909,7 +969,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         [JsonProperty("filter")]
         public string Filter { get; set; }
 
-        [JsonProperty("ts_query_id")]
+        [JsonProperty("kb")]
         public string Kb { get; set; }
 
         [JsonProperty("language")]
@@ -919,23 +979,25 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
         public string Query { get; set; }
 
         [JsonProperty("start")]
-        public string Start { get; set; }
+        public int Start { get; set; }
 
         [JsonProperty("status")]
-        public GetArticlesResponseMetaTypeStatusType Status { get; set; }
+        public GetArticlesResponseMetaTypePropertiesTypeStatusType Status { get; set; }
+
+        [JsonProperty("ts_query_id")]
+        public string TextSearchQueryId { get; set; }
     }
 
-    public class GetArticlesResponseMetaTypeStatusType
+    public class GetArticlesResponseMetaTypePropertiesTypeStatusType
     {
         [JsonProperty("code")]
-        public string Status { get; set; }
+        public int Status { get; set; }
     }
 
     public class GetArticlesResponseArticlesTypeItem
     {
         [JsonProperty("fields")]
-        public GetArticlesResponseArticlesTypeItemFieldsType Fields { get; set; }
-        public string Link { get; set; }
+        public JToken Fields { get; set; }
 
         [JsonProperty("id")]
         public string Id { get; set; }
@@ -954,24 +1016,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
 
         [JsonProperty("title")]
         public string Title { get; set; }
-    }
 
-    public class GetArticlesResponseArticlesTypeItemFieldsType
-    {
-        [JsonProperty("display_value")]
-        public string DisplayValue { get; set; }
-
-        [JsonProperty("label")]
-        public string Label { get; set; }
-
-        [JsonProperty("name")]
-        public string Name { get; set; }
-
-        [JsonProperty("type")]
-        public string Type { get; set; }
-
-        [JsonProperty("value")]
-        public string Value { get; set; }
+        [JsonProperty("link")]
+        public string Link { get; set; }
     }
 
     public class GetArticleResponse
@@ -1020,6 +1067,234 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.ServiceNow
 
         [JsonProperty("content")]
         public string Content { get; set; }
+    }
+
+    public class UpsertConfigurationItemsResponse
+    {
+        [JsonProperty("result")]
+        public UpsertConfigurationItemsResponseResultType Result { get; set; }
+
+        [JsonProperty("summary")]
+        public UpsertConfigurationItemsResponseSummaryType Summary { get; set; }
+    }
+
+    public class UpsertConfigurationItemsResponseResultType
+    {
+        [JsonProperty("items")]
+        public ReconciledItem[] Items { get; set; }
+
+        [JsonProperty("additionalCommittedItems")]
+        public ReconciledItem[] AdditionalItems { get; set; }
+
+        [JsonProperty("relations")]
+        public JToken[] Relations { get; set; }
+
+        [JsonProperty("additionalCommittedRelations")]
+        public JToken[] AdditionalRelations { get; set; }
+    }
+
+    public class ReconciledItem
+    {
+        [JsonProperty("className")]
+        public string CIClass { get; set; }
+
+        [JsonProperty("sysId")]
+        public string CIId { get; set; }
+
+        [JsonProperty("operation")]
+        public string Operation { get; set; }
+
+        [JsonProperty("errorCount")]
+        public int ErrorCount { get; set; }
+
+        [JsonProperty("errors")]
+        public ReconciledItemErrorsTypeItem[] Errors { get; set; }
+
+        [JsonProperty("inputIndices")]
+        public int[] InputIndices { get; set; }
+
+        [JsonProperty("markers")]
+        public string[] Markers { get; set; }
+    }
+
+    public class ReconciledItemErrorsTypeItem
+    {
+        [JsonProperty("error")]
+        public string Error { get; set; }
+
+        [JsonProperty("message")]
+        public string Message { get; set; }
+    }
+
+    public class UpsertConfigurationItemsResponseSummaryType
+    {
+        [JsonProperty("processedItems")]
+        public int ProcessedItems { get; set; }
+
+        [JsonProperty("failedItems")]
+        public int FailedItems { get; set; }
+
+        [JsonProperty("processedRelations")]
+        public int ProcessedRelations { get; set; }
+
+        [JsonProperty("failedRelations")]
+        public int FailedRelations { get; set; }
+
+        [JsonProperty("hasErrors")]
+        public bool HasErrors { get; set; }
+
+        [JsonProperty("failures")]
+        public UpsertConfigurationItemsResponseSummaryTypeFailuresTypeItem[] Failures { get; set; }
+    }
+
+    public class UpsertConfigurationItemsResponseSummaryTypeFailuresTypeItem
+    {
+        [JsonProperty("section")]
+        public string Section { get; set; }
+
+        [JsonProperty("className")]
+        public string CIClass { get; set; }
+
+        [JsonProperty("inputIndices")]
+        public int[] InputIndices { get; set; }
+
+        [JsonProperty("errors")]
+        public UpsertConfigurationItemsResponseSummaryTypeFailuresTypeItemErrorsTypeItem[] Errors { get; set; }
+    }
+
+    public class UpsertConfigurationItemsResponseSummaryTypeFailuresTypeItemErrorsTypeItem
+    {
+        [JsonProperty("error")]
+        public string Error { get; set; }
+
+        [JsonProperty("message")]
+        public string Message { get; set; }
+    }
+
+    public class UpsertConfigurationItemsBodyInput
+    {
+        public UpsertConfigurationItemsBodyInput(BodyInputItemsTypeItem[] items)
+        {
+            this.Items = items;
+        }
+
+        [JsonProperty("items", DefaultValueHandling = DefaultValueHandling.Include)]
+        public BodyInputItemsTypeItem[] Items { get; set; }
+    }
+
+    public class BodyInputItemsTypeItem
+    {
+        public BodyInputItemsTypeItem(string ciClass)
+        {
+            this.CIClass = ciClass;
+        }
+
+        [JsonProperty("className", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string CIClass { get; set; }
+
+        [JsonProperty("internal_id")]
+        public string InternalId { get; set; }
+
+        [JsonProperty("values")]
+        public JToken Values { get; set; }
+
+        [JsonProperty("lookup")]
+        public JToken[] Lookup { get; set; }
+
+        [JsonProperty("related")]
+        public JToken[] RelatedItems { get; set; }
+
+        [JsonProperty("settings")]
+        public JToken Settings { get; set; }
+
+        [JsonProperty("sys_object_source_info")]
+        public JToken SourceInformation { get; set; }
+    }
+
+    public class LinkConfigurationItemsResponse
+    {
+        [JsonProperty("result")]
+        public LinkConfigurationItemsResponseResultType Result { get; set; }
+    }
+
+    public class LinkConfigurationItemsResponseResultType
+    {
+        [JsonProperty("attributes")]
+        public JToken Attributes { get; set; }
+
+        [JsonProperty("inbound_relations")]
+        public CIRelation[] InboundRelations { get; set; }
+
+        [JsonProperty("outbound_relations")]
+        public CIRelation[] OutboundRelations { get; set; }
+    }
+
+    public class CIRelation
+    {
+        [JsonProperty("sys_id")]
+        public string RelationId { get; set; }
+
+        [JsonProperty("target")]
+        public CIRelationRelatedCIType RelatedCI { get; set; }
+
+        [JsonProperty("type")]
+        public CIRelationRelationshipTypeType RelationshipType { get; set; }
+    }
+
+    public class CIRelationRelatedCIType
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+
+        [JsonProperty("display_value")]
+        public string DisplayValue { get; set; }
+
+        [JsonProperty("link")]
+        public string Link { get; set; }
+    }
+
+    public class CIRelationRelationshipTypeType
+    {
+        [JsonProperty("value")]
+        public string Value { get; set; }
+
+        [JsonProperty("display_value")]
+        public string DisplayValue { get; set; }
+
+        [JsonProperty("link")]
+        public string Link { get; set; }
+    }
+
+    public class LinkConfigurationItemsBodyInput
+    {
+        public LinkConfigurationItemsBodyInput(string source)
+        {
+            this.Source = source;
+        }
+
+        [JsonProperty("source", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string Source { get; set; }
+
+        [JsonProperty("inbound_relations")]
+        public CIRelationInput[] InboundRelations { get; set; }
+
+        [JsonProperty("outbound_relations")]
+        public CIRelationInput[] OutboundRelations { get; set; }
+    }
+
+    public class CIRelationInput
+    {
+        public CIRelationInput(string relatedCIId, string relationshipTypeId)
+        {
+            this.RelatedCIId = relatedCIId;
+            this.RelationshipTypeId = relationshipTypeId;
+        }
+
+        [JsonProperty("target", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string RelatedCIId { get; set; }
+
+        [JsonProperty("type", DefaultValueHandling = DefaultValueHandling.Include)]
+        public string RelationshipTypeId { get; set; }
     }
 }
 

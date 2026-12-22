@@ -94,6 +94,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
 
     public class PrioritymatrixTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "prioritymatrix")]
         public IBodyWorkflowTrigger<ItemCompletedHookResponse, ApiConnectionPollingTriggerConfiguration> ItemCompletedHook(Expression<Func<ItemCompletedHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -107,6 +108,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "prioritymatrix")]
         public IBodyWorkflowTrigger<ItemCreatedHookResponse, ApiConnectionPollingTriggerConfiguration> ItemCreatedHook(Expression<Func<ItemCompletedHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -120,6 +122,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "prioritymatrix")]
         public IBodyWorkflowTrigger<ItemDelegatedHookResponse, ApiConnectionPollingTriggerConfiguration> ItemDelegatedHook(Expression<Func<ItemCompletedHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -133,6 +136,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "prioritymatrix")]
         public IBodyWorkflowTrigger<ItemDeletedHookResponse, ApiConnectionPollingTriggerConfiguration> ItemDeletedHook(Expression<Func<ItemCompletedHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -146,6 +150,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "prioritymatrix")]
         public IBodyWorkflowTrigger<ItemDueHookResponse, ApiConnectionPollingTriggerConfiguration> ItemDueHook(Expression<Func<ItemCompletedHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -159,6 +164,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "prioritymatrix")]
         public IBodyWorkflowTrigger<ItemStartHookResponse, ApiConnectionPollingTriggerConfiguration> ItemStartHook(Expression<Func<ItemCompletedHookBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -344,13 +350,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
         public string Creator { get; set; }
 
         [JsonProperty("creator_username")]
-        public string CreatorUsername { get; set; }
+        public string CreatorUserName { get; set; }
 
         [JsonProperty("editedByDevice")]
         public string EditedByDevice { get; set; }
 
         [JsonProperty("edited_by_username")]
-        public string EditedByUsername { get; set; }
+        public string EditedByUserName { get; set; }
 
         [JsonProperty("endDateObject")]
         public string EndDateObject { get; set; }
@@ -500,13 +506,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
         public string Creator { get; set; }
 
         [JsonProperty("creator_username")]
-        public string CreatorUsername { get; set; }
+        public string CreatorUserName { get; set; }
 
         [JsonProperty("editedByDevice")]
         public string EditedByDevice { get; set; }
 
         [JsonProperty("edited_by_username")]
-        public string EditedByUsername { get; set; }
+        public string EditedByUserName { get; set; }
 
         [JsonProperty("endDateObject")]
         public string EndDateObject { get; set; }
@@ -655,13 +661,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
         public string Creator { get; set; }
 
         [JsonProperty("creator_username")]
-        public string CreatorUsername { get; set; }
+        public string CreatorUserName { get; set; }
 
         [JsonProperty("editedByDevice")]
         public string EditedByDevice { get; set; }
 
         [JsonProperty("edited_by_username")]
-        public string EditedByUsername { get; set; }
+        public string EditedByUserName { get; set; }
 
         [JsonProperty("endDateObject")]
         public string EndDateObject { get; set; }
@@ -811,13 +817,13 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Prioritymatrix
         public string Creator { get; set; }
 
         [JsonProperty("creator_username")]
-        public string CreatorUsername { get; set; }
+        public string CreatorUserName { get; set; }
 
         [JsonProperty("editedByDevice")]
         public string EditedByDevice { get; set; }
 
         [JsonProperty("edited_by_username")]
-        public string EditedByUsername { get; set; }
+        public string EditedByUserName { get; set; }
 
         [JsonProperty("endDateObject")]
         public string EndDateObject { get; set; }

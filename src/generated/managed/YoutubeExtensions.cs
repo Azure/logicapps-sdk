@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Youtube
 
     public class YoutubeTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "youtube")]
         public IBodyWorkflowTrigger<VideoList, ApiConnectionPollingTriggerConfiguration> OnNewVideoInChannel(Expression<Func<string>> channelId)
         {
             var __workflow_channelId = WorkflowExpression.Compile(channelId, nameof(channelId), required: true);
@@ -29,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Youtube
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "youtube")]
         public IBodyWorkflowTrigger<VideoList, ApiConnectionPollingTriggerConfiguration> OnMyNewVideo()
         {
             return new DeferredBodyTrigger<VideoList, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -40,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Youtube
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "youtube")]
         public IBodyWorkflowTrigger<VideoList, ApiConnectionPollingTriggerConfiguration> OnNewVideoMatchingSearch(Expression<Func<string>> q)
         {
             var __workflow_q = WorkflowExpression.Compile(q, nameof(q), required: true);

@@ -44,6 +44,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Snapforms
 
     public class SnapformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "snapforms")]
         public IBodyWorkflowTrigger<WebhookCreationResource, ApiConnectionPollingTriggerConfiguration> WebhookTrigger(Expression<Func<string>> formSlug)
         {
             var __workflow_formSlug = WorkflowExpression.Compile(formSlug, nameof(formSlug), required: true);
@@ -64,7 +65,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Snapforms
         public string FileName { get; set; }
 
         [JsonProperty("url")]
-        public string FileURL { get; set; }
+        public string FileUrl { get; set; }
     }
 
     public class WebhookCreationResource

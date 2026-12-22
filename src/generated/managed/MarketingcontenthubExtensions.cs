@@ -223,6 +223,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Marketingcontenthub
 
     public class MarketingcontenthubTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "marketingcontenthub")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> OnEntitySaveTrigger(Expression<Func<AddSaveEntityTriggerSchemaInput>> addSaveEntityTriggerSchema)
         {
             var __workflow_addSaveEntityTriggerSchema = WorkflowExpression.Compile(addSaveEntityTriggerSchema, nameof(addSaveEntityTriggerSchema), required: true);

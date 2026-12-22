@@ -138,6 +138,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Rabbitmq
 
     public class RabbitmqTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "rabbitmq")]
         public IBodyWorkflowTrigger<ReceiveRabbitMQMessagesOutput, ReceiveRabbitMQMessagesTriggerConfiguration> ReceiveRabbitMQMessages(Expression<Func<object>> queueName)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);
@@ -154,6 +155,7 @@ namespace Microsoft.Azure.Workflows.Sdk.ServiceProviders.Rabbitmq
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ServiceProvider, ConnectorName = "rabbitmq")]
         public IBodyWorkflowTrigger<PeeklockRabbitMQMessagesOutput, PeeklockRabbitMQMessagesTriggerConfiguration> PeeklockRabbitMQMessages(Expression<Func<object>> queueName)
         {
             var __workflow_queueName = WorkflowExpression.Compile(queueName, nameof(queueName), required: true);

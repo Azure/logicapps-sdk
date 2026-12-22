@@ -174,6 +174,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Clicksendsms
 
     public class ClicksendsmsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "clicksendsms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SmsInboundAutomation()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

@@ -123,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teamforms
 
     public class TeamformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teamforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SubscribeResponse(Expression<Func<string>> groupId, Expression<Func<string>> formId = null, Expression<Func<EnvironmentInput>> environment = null, Expression<Func<TriggersInput>> triggers = null)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -146,6 +147,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teamforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "teamforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SubscribeResponseDeletion(Expression<Func<string>> groupId, Expression<Func<string>> formId = null)
         {
             var __workflow_groupId = WorkflowExpression.Compile(groupId, nameof(groupId), required: true);
@@ -254,7 +256,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Teamforms
         public FormMetaContentTypeType ContentType { get; set; }
 
         [JsonProperty("fields@odata.context")]
-        public string FieldsOdataContext { get; set; }
+        public string FieldsODataContext { get; set; }
 
         [JsonProperty("fields")]
         public FormMetaFieldsType Fields { get; set; }

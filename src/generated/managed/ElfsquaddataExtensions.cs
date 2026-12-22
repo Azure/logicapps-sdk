@@ -123,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Elfsquaddata
 
     public class ElfsquaddataTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "elfsquaddata")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateTrigger(Expression<Func<string>> triggerName)
         {
             var __workflow_triggerName = WorkflowExpression.Compile(triggerName, nameof(triggerName), required: true);

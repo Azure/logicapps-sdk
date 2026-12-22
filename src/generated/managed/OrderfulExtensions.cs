@@ -54,6 +54,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Orderful
 
     public class OrderfulTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "orderful")]
         public IBodyWorkflowTrigger<CommunicationChannelCreationResponse, ApiConnectionPollingTriggerConfiguration> CommunicationChannel(Expression<Func<CommunicationChannelRequestBodyInput>> communicationChannelRequestBody)
         {
             var __workflow_communicationChannelRequestBody = WorkflowExpression.Compile(communicationChannelRequestBody, nameof(communicationChannelRequestBody), required: true);

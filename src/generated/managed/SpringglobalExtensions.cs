@@ -49,6 +49,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Springglobal
 
     public class SpringglobalTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "springglobal")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OnSurveyExecution(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -81,7 +82,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Springglobal
         public string Surname { get; set; }
 
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("email")]
         public string Email { get; set; }

@@ -44,6 +44,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Bingsearch
 
     public class BingsearchTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "bingsearch")]
         public IBodyWorkflowTrigger<NewsArticle[], ApiConnectionPollingTriggerConfiguration> TrigNewNews(Expression<Func<string>> q, Expression<Func<MktInput>> mkt = null, Expression<Func<SafeSearchInput>> safeSearch = null, Expression<Func<string>> count = null, Expression<Func<string>> offset = null)
         {
             var __workflow_q = WorkflowExpression.Compile(q, nameof(q), required: true);
@@ -79,7 +80,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Bingsearch
         public string Name { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
 
         [JsonProperty("description")]
         public string Description { get; set; }

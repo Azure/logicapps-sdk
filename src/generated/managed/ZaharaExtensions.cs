@@ -73,6 +73,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
 
     public class ZaharaTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<CostCodeIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewCostCode()
         {
             return new DeferredBodyTrigger<CostCodeIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -84,6 +85,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<ProcessLogIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewApprovalComment()
         {
             return new DeferredBodyTrigger<ProcessLogIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -95,6 +97,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<ProcessLogIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewDocumentApproved(Expression<Func<DocumentTypeInput>> documentType)
         {
             var __workflow_documentType = WorkflowExpression.Compile(documentType, nameof(documentType), required: true);
@@ -108,6 +111,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<InvoiceIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewInvoice()
         {
             return new DeferredBodyTrigger<InvoiceIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -119,6 +123,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<InvoiceIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewInvoiceSetAsExported()
         {
             return new DeferredBodyTrigger<InvoiceIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -130,6 +135,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<NominalCodeIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewNominalCode()
         {
             return new DeferredBodyTrigger<NominalCodeIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -141,6 +147,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<ProjectIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewProject()
         {
             return new DeferredBodyTrigger<ProjectIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -152,6 +159,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<PurchaseOrderIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewPurchaseOrder()
         {
             return new DeferredBodyTrigger<PurchaseOrderIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -163,6 +171,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<PurchaseOrderIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewPurchaseOrderSentToSupplier()
         {
             return new DeferredBodyTrigger<PurchaseOrderIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -174,6 +183,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<PurchaseRequsitionIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewPurchaseRequsition()
         {
             return new DeferredBodyTrigger<PurchaseRequsitionIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -185,6 +195,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<SupplierIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewSupplier()
         {
             return new DeferredBodyTrigger<SupplierIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -196,6 +207,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<SupplierUpdateIntegrationModel[], ApiConnectionPollingTriggerConfiguration> SupplierAmended()
         {
             return new DeferredBodyTrigger<SupplierUpdateIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -207,6 +219,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Zahara
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "zahara")]
         public IBodyWorkflowTrigger<TaxCodeIntegrationModel[], ApiConnectionPollingTriggerConfiguration> NewTaxCode()
         {
             return new DeferredBodyTrigger<TaxCodeIntegrationModel[], ApiConnectionPollingTriggerConfiguration>(() =>

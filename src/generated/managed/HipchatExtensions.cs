@@ -70,6 +70,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hipchat
 
     public class HipchatTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "hipchat")]
         public IBodyWorkflowTrigger<HistoryResponse, ApiConnectionPollingTriggerConfiguration> OnNewMessage(Expression<Func<string>> roomId)
         {
             var __workflow_roomId = WorkflowExpression.Compile(roomId, nameof(roomId), required: true);
@@ -82,6 +83,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hipchat
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "hipchat")]
         public IBodyWorkflowTrigger<HistoryResponse, ApiConnectionPollingTriggerConfiguration> OnNewFile(Expression<Func<string>> roomId)
         {
             var __workflow_roomId = WorkflowExpression.Compile(roomId, nameof(roomId), required: true);
@@ -94,6 +96,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hipchat
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "hipchat")]
         public IBodyWorkflowTrigger<RoomList, ApiConnectionPollingTriggerConfiguration> OnNewRoom()
         {
             return new DeferredBodyTrigger<RoomList, ApiConnectionPollingTriggerConfiguration>(() =>
@@ -177,7 +180,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hipchat
         public HistoryResponseItemsTypeItemFileType File { get; set; }
 
         [JsonProperty("from")]
-        public JToken AuthorSInfo { get; set; }
+        public JToken AuthorInfo { get; set; }
 
         [JsonProperty("id")]
         public string MessageId { get; set; }
@@ -192,7 +195,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Hipchat
         public string FileName { get; set; }
 
         [JsonProperty("url")]
-        public string FileURL { get; set; }
+        public string FileUrl { get; set; }
     }
 
     public class RoomList

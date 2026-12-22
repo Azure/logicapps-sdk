@@ -30,6 +30,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pushcut
 
     public class PushcutTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pushcut")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ActionExecuted(Expression<Func<ActionExecutedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

@@ -269,6 +269,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Scriveesign
 
     public class ScriveesignTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "scriveesign")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> StartAndOnDocumentSign(Expression<Func<StartAndOnDocumentSignBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -282,6 +283,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Scriveesign
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "scriveesign")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> WebhookFromTemplateSign(Expression<Func<string>> templateIdDynamic)
         {
             var __workflow_templateIdDynamic = WorkflowExpression.Compile(templateIdDynamic, nameof(templateIdDynamic), required: true);
@@ -295,6 +297,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Scriveesign
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "scriveesign")]
         public IBodyWorkflowTrigger<PollSignedDocumentsResponse, ApiConnectionPollingTriggerConfiguration> PollSignedDocuments()
         {
             return new DeferredBodyTrigger<PollSignedDocumentsResponse, ApiConnectionPollingTriggerConfiguration>(() =>

@@ -168,6 +168,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dropbox
 
     public class DropboxTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dropbox")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> OnNewFile(Expression<Func<string>> folderId, Expression<Func<bool>> inferContentType = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -186,6 +187,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dropbox
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dropbox")]
         public IBodyWorkflowTrigger<string, ApiConnectionPollingTriggerConfiguration> OnUpdatedFile(Expression<Func<string>> folderId, Expression<Func<bool>> inferContentType = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -205,6 +207,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dropbox
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dropbox")]
         public IBodyWorkflowTrigger<BlobMetadata[], ApiConnectionPollingTriggerConfiguration> OnNewFiles(Expression<Func<string>> folderId, Expression<Func<int>> maxFileCount = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -222,6 +225,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Dropbox
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "dropbox")]
         public IBodyWorkflowTrigger<BlobMetadata[], ApiConnectionPollingTriggerConfiguration> OnUpdatedFiles(Expression<Func<string>> folderId, Expression<Func<int>> maxFileCount = null)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);

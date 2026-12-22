@@ -103,6 +103,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Iotcentral
 
     public class IotcentralTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "iotcentral")]
         public IBodyWorkflowTrigger<Action, ApiConnectionPollingTriggerConfiguration> ActionsCreate(Expression<Func<string>> applicationId, Expression<Func<ActionsCreateBodyInput>> body)
         {
             var __workflow_applicationId = WorkflowExpression.Compile(applicationId, nameof(applicationId), required: true);

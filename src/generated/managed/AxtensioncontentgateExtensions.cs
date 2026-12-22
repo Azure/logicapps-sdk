@@ -268,6 +268,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
 
     public class AxtensioncontentgateTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenContentAdded(Expression<Func<WhenContentAddedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -282,6 +283,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenContentUpdated(Expression<Func<WhenContentUpdatedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -296,6 +298,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenContentDeleted(Expression<Func<WhenContentDeletedBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -310,6 +313,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenContentRequirementAdded()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -323,6 +327,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenContentRequirementUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -336,6 +341,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenContentRequirementDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -349,6 +355,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Axtensioncontentgate
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "axtensioncontentgate")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WhenTemplateNotificationTriggered(Expression<Func<WhenTemplateNotificationTriggeredBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

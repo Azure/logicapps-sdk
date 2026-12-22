@@ -57,6 +57,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Serwersms
 
     public class SerwersmsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "serwersms")]
         public IBodyWorkflowTrigger<NewAnswerResponse, ApiConnectionPollingTriggerConfiguration> NewAnswer(Expression<Func<NewAnswerBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -206,18 +207,21 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Serwersms
     public class NewAnswerBodyInput
     {
         [JsonProperty("type", DefaultValueHandling = DefaultValueHandling.Include)]
-        public BodyInputTypeType Type { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Serwersms.BodyInputTypeType.NDI;
+        public BodyInputTypeType Type { get; set; } = global::Microsoft.Azure.Workflows.Sdk.Connectors.Serwersms.BodyInputTypeType.Ndi;
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum BodyInputTypeType
     {
-        ECO,
+        [EnumMember(Value = "ECO")]
+        Eco,
         ND,
-        NDI,
-        MMS,
+        [EnumMember(Value = "NDI")]
+        Ndi,
+        [EnumMember(Value = "MMS")]
+        Mms,
         [EnumMember(Value = "2WAY")]
-        _2WAY
+        _2Way
     }
 }
 

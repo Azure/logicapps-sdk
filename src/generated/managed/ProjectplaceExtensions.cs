@@ -45,6 +45,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectplace
 
     public class ProjectplaceTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectplace")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SetWebhookCardCreate(Expression<Func<SetWebhookCardCreateBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -58,6 +59,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectplace
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectplace")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SetWebhookPropertiesChange(Expression<Func<SetWebhookPropertiesChangeBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -71,6 +73,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Projectplace
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "projectplace")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> SetWebhookCardDueDate(Expression<Func<SetWebhookCardDueDateBodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

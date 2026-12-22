@@ -46,6 +46,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Infusionsoft
 
     public class InfusionsoftTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "infusionsoft")]
         public IBodyWorkflowTrigger<TaskResponse[], ApiConnectionPollingTriggerConfiguration> OnNewTask()
         {
             return new DeferredBodyTrigger<TaskResponse[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -58,6 +59,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Infusionsoft
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "infusionsoft")]
         public IBodyWorkflowTrigger<ListOrdersResponseItem[], ApiConnectionPollingTriggerConfiguration> OnNewOrder()
         {
             return new DeferredBodyTrigger<ListOrdersResponseItem[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -91,7 +93,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Infusionsoft
         public bool Completed { get; set; }
 
         [JsonProperty("url")]
-        public string URL { get; set; }
+        public string Url { get; set; }
 
         [JsonProperty("due_date")]
         public string DueDate { get; set; }
@@ -117,7 +119,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Infusionsoft
         public int? Priority { get; set; }
 
         [JsonProperty("due_date")]
-        public string DueDateFormatYYYYMMDdThhMmSsFffZ { get; set; }
+        public string DueDateFormatYyyyMMDdThhMmSsFffZ { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]

@@ -846,6 +846,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
 
     public class AcceptmissionTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerIdeaCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -858,6 +859,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerIdeaUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -870,6 +872,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerIdeaDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -882,6 +885,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerProjectCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -894,6 +898,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerProjectUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -906,6 +911,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerProjectDelete()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -918,6 +924,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggertaskCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -930,6 +937,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggercategoryCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -942,6 +950,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerCategoryUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -954,6 +963,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerCategoryDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -966,6 +976,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerdepartmentCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -978,6 +989,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerdepartmentUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -990,6 +1002,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerdepartmentDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1002,6 +1015,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerfunnellaneCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1014,6 +1028,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerfunnellaneUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1026,6 +1041,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerfunnellaneDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1038,6 +1054,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerfunnelCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1050,6 +1067,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerfunnelUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1062,6 +1080,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggerfunnelDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1074,6 +1093,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggermissionCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1086,6 +1106,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggermissionUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1098,6 +1119,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggermissionDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1110,6 +1132,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggertopicCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1122,6 +1145,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggertopicUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1134,6 +1158,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggertopicDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1146,6 +1171,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggertaskUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1158,6 +1184,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggertaskDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1170,6 +1197,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggeruserCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1182,6 +1210,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggeruserUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -1194,6 +1223,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Acceptmission
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "acceptmission")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TriggeruserDeleted()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>

@@ -207,6 +207,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ciresonservicemanage
 
     public class CiresonservicemanageTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ciresonservicemanage")]
         public IBodyWorkflowTrigger<WebhookSettings, ApiConnectionPollingTriggerConfiguration> CreateWebhook(Expression<Func<CreateWebhookBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -224,6 +225,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ciresonservicemanage
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "ciresonservicemanage")]
         public IBodyWorkflowTrigger<WebhookSettings, ApiConnectionPollingTriggerConfiguration> CreateActionLogWebhook(Expression<Func<CreateActionLogWebhookBodyInput>> body = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: false);
@@ -461,8 +463,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ciresonservicemanage
 
     public class WebhookSettings
     {
-        [JsonProperty("Guid")]
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
         public string Url { get; set; }
         public string ActionType { get; set; }
@@ -475,6 +476,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Ciresonservicemanage
         public string ModifiedDate { get; set; }
         public int CreatedById { get; set; }
         public string CreatedDate { get; set; }
+        public string Guid { get; set; }
     }
 
     public class CreateWebhookBodyInput

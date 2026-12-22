@@ -36,6 +36,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Rss
 
     public class RssTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "rss")]
         public IBodyWorkflowTrigger<TriggerBatchResponseFeedItem, ApiConnectionPollingTriggerConfiguration> OnNewFeed(Expression<Func<string>> feedUrl, Expression<Func<SincePropertyInput>> sinceProperty = null)
         {
             var __workflow_feedUrl = WorkflowExpression.Compile(feedUrl, nameof(feedUrl), required: true);

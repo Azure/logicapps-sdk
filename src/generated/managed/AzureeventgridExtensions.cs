@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azureeventgrid
 
     public class AzureeventgridTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "azureeventgrid")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> CreateSubscription(Expression<Func<string>> subscriptionId, Expression<Func<string>> resourceType, Expression<Func<BodyInput>> body, Expression<Func<string>> subscriptionName = null)
         {
             var __workflow_subscriptionId = WorkflowExpression.Compile(subscriptionId, nameof(subscriptionId), required: true);
@@ -76,7 +77,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Azureeventgrid
     public class BodyInputPropertiesTypeDestinationTypePropertiesType
     {
         [JsonProperty("endpointUrl", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string EndpointURL { get; set; } = "#{listCallbackUrl()}";
+        internal string EndpointUrl { get; set; } = "#{listCallbackUrl()}";
     }
 
     public class BodyInputPropertiesTypeFilterType

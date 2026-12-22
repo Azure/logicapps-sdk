@@ -39,6 +39,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workmobile
 
     public class WorkmobileTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "workmobile")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> FormDataHook(Expression<Func<BodyInput>> body)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -76,7 +77,9 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Workmobile
         public string CreatedBy { get; set; }
         public string Modified { get; set; }
         public string ModifiedBy { get; set; }
-        public string Username { get; set; }
+
+        [JsonProperty("Username")]
+        public string UserName { get; set; }
         public bool UserActive { get; set; }
     }
 

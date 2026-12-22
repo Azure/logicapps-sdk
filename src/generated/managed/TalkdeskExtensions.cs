@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
 
     public class TalkdeskTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ContactCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -28,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> ContactUpdated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -40,6 +42,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NoteCreated()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -52,6 +55,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AgentLogIn()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -64,6 +68,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> AgentLogOut()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -76,6 +81,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> OutboundCallEnds()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -88,6 +94,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> InboundCallReachesContactCenter()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -100,6 +107,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> InboundCallEnds()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -112,6 +120,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "talkdesk")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> InboundCallStarts()
         {
             return new DeferredWorkflowTrigger<ApiConnectionPollingTriggerConfiguration>(() =>
@@ -128,7 +137,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Talkdesk
     public class ContactCreatedBodyInput
     {
         [JsonProperty("callbackURL", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string CallbackURL { get; set; } = "#{listCallbackUrl()}";
+        internal string CallbackUrl { get; set; } = "#{listCallbackUrl()}";
 
         [JsonProperty("title", DefaultValueHandling = DefaultValueHandling.Include)]
         internal string Title { get; set; } = "When a contact is created";

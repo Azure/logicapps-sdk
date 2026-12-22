@@ -695,6 +695,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Trello
 
     public class TrelloTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "trello")]
         public IBodyWorkflowTrigger<CardInAction[], ApiConnectionTriggerConfiguration> OnNewCardInBoard(Expression<Func<string>> boardId)
         {
             var __workflow_boardId = WorkflowExpression.Compile(boardId, nameof(boardId), required: true);
@@ -730,6 +731,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Trello
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "trello")]
         public IBodyWorkflowTrigger<CardInAction[], ApiConnectionTriggerConfiguration> OnNewCardInList(Expression<Func<string>> boardId, Expression<Func<string>> listId)
         {
             var __workflow_boardId = WorkflowExpression.Compile(boardId, nameof(boardId), required: true);
@@ -1610,7 +1612,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Trello
         public string FullName { get; set; }
 
         [JsonProperty("username")]
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         [JsonProperty("initials")]
         public string Initials { get; set; }
@@ -1829,8 +1831,8 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Trello
 
     public class SubscriptionInput
     {
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string NotificationURL { get; set; } = "#{listCallbackUrl()}";
+        [JsonProperty("NotificationURL", DefaultValueHandling = DefaultValueHandling.Include)]
+        internal string NotificationUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

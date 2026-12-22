@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Okdokumentip
 
     public class OkdokumentipTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "okdokumentip")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> WaitForSignature(Expression<Func<string>> signatureRequestId)
         {
             var __workflow_signatureRequestId = WorkflowExpression.Compile(signatureRequestId, nameof(signatureRequestId), required: true);
@@ -34,7 +35,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Okdokumentip
     public class BodyInput
     {
         [JsonProperty("sendInfoURL", DefaultValueHandling = DefaultValueHandling.Include)]
-        internal string SendInfoURL { get; set; } = "#{listCallbackUrl()}";
+        internal string SendInfoUrl { get; set; } = "#{listCallbackUrl()}";
     }
 }
 

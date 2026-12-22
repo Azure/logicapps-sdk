@@ -41,6 +41,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Touchsmsv2documentat
 
     public class Touchsmsv2documentatTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "touchsmsv2documentat")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> InboundMessage(Expression<Func<ConfigInput>> config)
         {
             var __workflow_config = WorkflowExpression.Compile(config, nameof(config), required: true);

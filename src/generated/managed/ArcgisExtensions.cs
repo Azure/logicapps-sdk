@@ -356,7 +356,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         }
 
         [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
-        public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> EXIF(Expression<Func<string>> data)
+        public IBodyWorkflowAction<JToken, ApiConnectionActionConfiguration> Exif(Expression<Func<string>> data)
         {
             var __workflow_data = WorkflowExpression.Compile(data, nameof(data), required: true);
             return new DeferredBodyAction<JToken, ApiConnectionActionConfiguration>(() =>
@@ -524,6 +524,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
 
     public class ArcgisTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<JToken, ApiConnectionPollingTriggerConfiguration> AddData(Expression<Func<string>> surveyId, Expression<Func<AddWebhookBodyInput>> addWebhookBody)
         {
             var __workflow_surveyId = WorkflowExpression.Compile(surveyId, nameof(surveyId), required: true);
@@ -538,6 +539,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<WebhookAttachmentCreatedResponse, ApiConnectionPollingTriggerConfiguration> WebhookAttachmentCreated(Expression<Func<string>> contentFilter, Expression<Func<string>> userLayer)
         {
             var __workflow_contentFilter = WorkflowExpression.Compile(contentFilter, nameof(contentFilter), required: true);
@@ -554,6 +556,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<WebhookAttachmentDeletedResponse, ApiConnectionPollingTriggerConfiguration> WebhookAttachmentDeleted(Expression<Func<string>> contentFilter, Expression<Func<string>> userLayer)
         {
             var __workflow_contentFilter = WorkflowExpression.Compile(contentFilter, nameof(contentFilter), required: true);
@@ -570,6 +573,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<WebhookAttachmentUpdatedResponse, ApiConnectionPollingTriggerConfiguration> WebhookAttachmentUpdated(Expression<Func<string>> contentFilter, Expression<Func<string>> userLayer)
         {
             var __workflow_contentFilter = WorkflowExpression.Compile(contentFilter, nameof(contentFilter), required: true);
@@ -586,6 +590,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<WebhookFLCreatedResponse, ApiConnectionPollingTriggerConfiguration> WebhookFLCreated(Expression<Func<string>> contentFilter, Expression<Func<string>> userLayer)
         {
             var __workflow_contentFilter = WorkflowExpression.Compile(contentFilter, nameof(contentFilter), required: true);
@@ -602,6 +607,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<WebhookFLDeletedResponse, ApiConnectionPollingTriggerConfiguration> WebhookFLDeleted(Expression<Func<string>> contentFilter, Expression<Func<string>> userLayer)
         {
             var __workflow_contentFilter = WorkflowExpression.Compile(contentFilter, nameof(contentFilter), required: true);
@@ -618,6 +624,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "arcgis")]
         public IBodyWorkflowTrigger<WebhookFLEditedResponse, ApiConnectionPollingTriggerConfiguration> WebhookFLEdited(Expression<Func<string>> contentFilter, Expression<Func<string>> userLayer)
         {
             var __workflow_contentFilter = WorkflowExpression.Compile(contentFilter, nameof(contentFilter), required: true);
@@ -680,7 +687,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public string Keywords { get; set; }
 
         [JsonProperty("url")]
-        public string AttachmentURL { get; set; }
+        public string AttachmentUrl { get; set; }
     }
 
     public class DeleteAttachmentsResponseItem
@@ -867,7 +874,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public string Country { get; set; }
 
         [JsonProperty("Postal")]
-        public string ZIPOrPostalCode { get; set; }
+        public string ZipOrPostalCode { get; set; }
     }
 
     public class ReverseGeocodeResponseLocationType
@@ -1055,7 +1062,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public CreateFeatureReportBodyInputValueType Value { get; set; }
 
         [JsonProperty("utcOffset")]
-        public string UTCOffset { get; set; }
+        public string UtcOffset { get; set; }
 
         [JsonProperty("outputFileName")]
         public string ReportName { get; set; }
@@ -1073,7 +1080,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public string FeatureObjectId { get; set; }
 
         [JsonProperty("where")]
-        public string FeatureWHEREClause { get; set; }
+        public string FeatureWhereClause { get; set; }
     }
 
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
@@ -1194,7 +1201,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public double WebhookId { get; set; }
 
         [JsonProperty("url")]
-        public string TriggerURL { get; set; }
+        public string TriggerUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -1218,7 +1225,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public double WebhookId { get; set; }
 
         [JsonProperty("url")]
-        public string TriggerURL { get; set; }
+        public string TriggerUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -1230,7 +1237,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public double WebhookId { get; set; }
 
         [JsonProperty("url")]
-        public string TriggerURL { get; set; }
+        public string TriggerUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -1242,7 +1249,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public double WebhookId { get; set; }
 
         [JsonProperty("url")]
-        public string TriggerURL { get; set; }
+        public string TriggerUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -1254,7 +1261,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public double WebhookId { get; set; }
 
         [JsonProperty("url")]
-        public string TriggerURL { get; set; }
+        public string TriggerUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -1266,7 +1273,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Arcgis
         public double WebhookId { get; set; }
 
         [JsonProperty("url")]
-        public string TriggerURL { get; set; }
+        public string TriggerUrl { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }

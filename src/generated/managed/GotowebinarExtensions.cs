@@ -82,6 +82,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotowebinar
 
     public class GotowebinarTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gotowebinar")]
         public IBodyWorkflowTrigger<WebinarSummary[], ApiConnectionPollingTriggerConfiguration> OnNewWebinar()
         {
             return new DeferredBodyTrigger<WebinarSummary[], ApiConnectionPollingTriggerConfiguration>(() =>
@@ -93,6 +94,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Gotowebinar
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "gotowebinar")]
         public IBodyWorkflowTrigger<RegistrantSummary[], ApiConnectionPollingTriggerConfiguration> OnNewRegistration(Expression<Func<string>> webinarKey)
         {
             var __workflow_webinarKey = WorkflowExpression.Compile(webinarKey, nameof(webinarKey), required: true);

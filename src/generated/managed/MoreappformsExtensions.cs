@@ -71,6 +71,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Moreappforms
 
     public class MoreappformsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "moreappforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> NewSubmission(Expression<Func<NewSubmissionBodyInput>> body, Expression<Func<string>> formId = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);
@@ -87,6 +88,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Moreappforms
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "moreappforms")]
         public IWorkflowTrigger<ApiConnectionPollingTriggerConfiguration> TaskFulfilled(Expression<Func<TaskFulfilledBodyInput>> body, Expression<Func<string>> formId = null)
         {
             var __workflow_body = WorkflowExpression.Compile(body, nameof(body), required: true);

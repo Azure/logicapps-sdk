@@ -157,6 +157,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Todo
 
     public class TodoTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "todo")]
         public IBodyWorkflowTrigger<ToDoV2[], ApiConnectionPollingTriggerConfiguration> OnNewToDoInFolder(Expression<Func<string>> folderId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);
@@ -169,6 +170,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Todo
             });
         }
 
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "todo")]
         public IBodyWorkflowTrigger<ToDoV2[], ApiConnectionPollingTriggerConfiguration> OnUpdateToDoInFolder(Expression<Func<string>> folderId)
         {
             var __workflow_folderId = WorkflowExpression.Compile(folderId, nameof(folderId), required: true);

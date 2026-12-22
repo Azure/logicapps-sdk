@@ -29,6 +29,7 @@ namespace Microsoft.Azure.Workflows.Sdk.Connectors.Pureleads
 
     public class PureleadsTriggers([ConnectionName] string connectionId)
     {
+        [ConnectorOperation(Type = ConnectorType.ApiManagement, ConnectorName = "pureleads")]
         public IBodyWorkflowTrigger<CreatedLeadSubmissionResponse, ApiConnectionPollingTriggerConfiguration> CreatedLeadSubmission()
         {
             return new DeferredBodyTrigger<CreatedLeadSubmissionResponse, ApiConnectionPollingTriggerConfiguration>(() =>
